@@ -8,21 +8,19 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
     <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
     <style>
-        body {
-            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #0f172a;
-            color: #f8fafc;
-        }
+        body { font-family: 'Inter', 'Segoe UI', Tahoma, sans-serif; background-color: #020617; color: #f8fafc; }
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #0f172a; }
         ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
-        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+        .admin-only { display: none; }
+        body.is-admin .admin-only { display: block; }
+        body.is-admin .admin-only.flex { display: flex; }
+        .num { font-variant-numeric: tabular-nums; }
     </style>
 </head>
 <body class="min-h-screen bg-slate-950 text-slate-100 antialiased">
-    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 rounded-lg border border-slate-700 bg-slate-800 px-4 py-3 text-sm font-medium text-slate-100 shadow-xl transition-all">
-        <i data-lucide="check-circle-2" class="h-4 w-4 text-emerald-400"></i>
-        <span id="toastMsg">ดำเนินการเรียบร้อยแล้ว</span>
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 rounded-lg border border-slate-700 bg-slate-800 px-4 py-3 text-sm font-medium shadow-xl">
+        <i data-lucide="check-circle-2" class="h-4 w-4 text-emerald-400"></i><span id="toastMsg"></span>
     </div>
 
     <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
@@ -33,543 +31,421 @@
                         <i data-lucide="activity" class="h-6 w-6"></i>
                         Ledger Obscura · SET Smart Flow &amp; Short Scanner
                     </h1>
-                    <span id="dataDateBadge" class="inline-flex items-center gap-1.5 rounded-full border border-sky-500/30 bg-sky-500/10 px-3 py-1 text-xs font-medium text-sky-300">
-                        <i data-lucide="calendar" class="h-3.5 w-3.5"></i>
-                        ข้อมูล ณ 11 ธ.ค. 2569 (หมวด A–C)
-                    </span>
+                    <span id="dataDateBadge" class="inline-flex items-center gap-1.5 rounded-full border border-sky-500/30 bg-sky-500/10 px-3 py-1 text-xs font-medium text-sky-300">กำลังโหลดข้อมูล…</span>
                 </div>
                 <div class="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-slate-400">
-                    <span>แหล่งข้อมูล: ตลาดหลักทรัพย์แห่งประเทศไทย (set.or.th)</span>
+                    <span>แหล่งข้อมูล: ตลาดหลักทรัพย์ฯ (set.or.th) · ราคา: Yahoo Finance</span>
                     <span>อัปเดตอัตโนมัติทุกเช้าวันทำการ 08:30 น.</span>
+                    <span id="basisNote"></span>
                 </div>
             </div>
-
-            <div class="flex flex-wrap items-center gap-2.5">
-                <button id="openImportModalBtn" type="button" class="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-800 px-3.5 py-2 text-sm font-medium text-slate-200 transition hover:border-sky-500/50 hover:bg-slate-700">
-                    <i data-lucide="upload" class="h-4 w-4 text-sky-400"></i>
-                    นำเข้าข้อมูลรายวัน (CSV/JSON)
+            <div class="admin-only flex flex-wrap items-center gap-2.5">
+                <span class="rounded-md bg-amber-500/15 px-2 py-1 text-xs font-semibold text-amber-300">โหมดผู้ดูแล</span>
+                <button id="openImportModalBtn" type="button" class="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-800 px-3.5 py-2 text-sm font-medium text-slate-200 hover:bg-slate-700">
+                    <i data-lucide="upload" class="h-4 w-4 text-sky-400"></i> นำเข้าข้อมูล (CSV/JSON)
                 </button>
             </div>
         </header>
 
-        <section class="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-            <div class="rounded-xl border border-slate-800 bg-slate-900/90 p-4">
-                <div class="flex items-center justify-between text-xs text-slate-400">
-                    <span>หุ้นในระบบทั้งหมด</span>
-                    <i data-lucide="database" class="h-4 w-4 text-slate-500"></i>
-                </div>
-                <div id="kpiTotal" class="mt-2 text-2xl font-bold text-slate-100">0</div>
-                <div class="mt-1 text-xs text-slate-500">หลักทรัพย์ที่มีข้อมูล NVDR &amp; Short</div>
-            </div>
+        <div id="historyNotice" class="mb-4 hidden rounded-lg border border-violet-500/30 bg-violet-500/10 px-4 py-2.5 text-xs text-violet-200"></div>
 
-            <div class="rounded-xl border border-sky-500/20 bg-slate-900/90 p-4">
-                <div class="flex items-center justify-between text-xs text-sky-300">
-                    <span>Short Covering Rebound</span>
-                    <i data-lucide="trending-up" class="h-4 w-4 text-sky-400"></i>
-                </div>
-                <div id="kpiRebound" class="mt-2 text-2xl font-bold text-sky-400">0</div>
-                <div class="mt-1 text-xs text-slate-400">Short หนาแน่น แต่ NVDR ซื้อสวน</div>
-            </div>
+        <section id="kpiRow" class="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6"></section>
 
-            <div class="rounded-xl border border-emerald-500/20 bg-slate-900/90 p-4">
-                <div class="flex items-center justify-between text-xs text-emerald-300">
-                    <span>Smart Money Accum</span>
-                    <i data-lucide="gem" class="h-4 w-4 text-emerald-400"></i>
-                </div>
-                <div id="kpiAccum" class="mt-2 text-2xl font-bold text-emerald-400">0</div>
-                <div class="mt-1 text-xs text-slate-400">NVDR สะสมสูง แรง Short ต่ำ</div>
-            </div>
-
-            <div class="rounded-xl border border-rose-500/20 bg-slate-900/90 p-4">
-                <div class="flex items-center justify-between text-xs text-rose-300">
-                    <span>Heavy Distribution</span>
-                    <i data-lucide="alert-triangle" class="h-4 w-4 text-rose-400"></i>
-                </div>
-                <div id="kpiDanger" class="mt-2 text-2xl font-bold text-rose-400">0</div>
-                <div class="mt-1 text-xs text-slate-400">NVDR ขายหนัก + โดนซ้ำด้วย Short</div>
-            </div>
-        </section>
-
-        <section class="mb-6 rounded-xl border border-slate-800 bg-slate-900/80 p-4">
+        <section class="admin-only mb-6 rounded-xl border border-slate-800 bg-slate-900/80 p-4">
             <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
                 <h2 class="flex items-center gap-2 text-sm font-semibold text-slate-200">
-                    <i data-lucide="sliders-horizontal" class="h-4 w-4 text-sky-400"></i>
-                    ปรับเกณฑ์สแกนแบบ Real-time
+                    <i data-lucide="sliders-horizontal" class="h-4 w-4 text-sky-400"></i> ปรับเกณฑ์สแกน (ทดลองบนหน้าเว็บ — ค่าที่ใช้ส่ง LINE อยู่ใน config.json)
                 </h2>
-                <button id="resetThresholdsBtn" type="button" class="inline-flex items-center gap-1.5 rounded-md border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs text-slate-300 transition hover:bg-slate-700">
-                    <i data-lucide="rotate-ccw" class="h-3 w-3"></i>
-                    คืนค่าเริ่มต้น
+                <button id="resetThresholdsBtn" type="button" class="inline-flex items-center gap-1.5 rounded-md border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs text-slate-300 hover:bg-slate-700">
+                    <i data-lucide="rotate-ccw" class="h-3 w-3"></i> คืนค่าจาก config
                 </button>
             </div>
-            <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
-                <div class="rounded-lg border border-sky-500/20 bg-slate-950/60 p-3">
-                    <div class="mb-2 text-xs font-semibold text-sky-400">1. Short Covering Rebound</div>
-                    <div class="grid grid-cols-2 gap-2">
-                        <label class="text-xs text-slate-400">
-                            % Short ขั้นต่ำ (&ge;)
-                            <input id="reboundShortMin" type="number" step="0.5" min="0" value="5" class="mt-1 w-full rounded border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-slate-100 focus:border-sky-500 focus:outline-none">
-                        </label>
-                        <label class="text-xs text-slate-400">
-                            NVDR สุทธิ (&gt; หุ้น)
-                            <input id="reboundNvdrMin" type="number" step="100000" value="500000" class="mt-1 w-full rounded border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-slate-100 focus:border-sky-500 focus:outline-none">
-                        </label>
-                    </div>
-                </div>
-
-                <div class="rounded-lg border border-emerald-500/20 bg-slate-950/60 p-3">
-                    <div class="mb-2 text-xs font-semibold text-emerald-400">2. Smart Money Accumulation</div>
-                    <div class="grid grid-cols-2 gap-2">
-                        <label class="text-xs text-slate-400">
-                            NVDR สุทธิ (&gt; หุ้น)
-                            <input id="accumNvdrMin" type="number" step="100000" value="1000000" class="mt-1 w-full rounded border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-slate-100 focus:border-emerald-500 focus:outline-none">
-                        </label>
-                        <label class="text-xs text-slate-400">
-                            % Short น้อยกว่า (&lt;)
-                            <input id="accumShortMax" type="number" step="0.5" min="0" value="5" class="mt-1 w-full rounded border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-slate-100 focus:border-emerald-500 focus:outline-none">
-                        </label>
-                    </div>
-                </div>
-
-                <div class="rounded-lg border border-rose-500/20 bg-slate-950/60 p-3">
-                    <div class="mb-2 text-xs font-semibold text-rose-400">3. Heavy Distribution Alert</div>
-                    <div class="grid grid-cols-2 gap-2">
-                        <label class="text-xs text-slate-400">
-                            NVDR ขาย (&lt; หุ้น)
-                            <input id="dangerNvdrMax" type="number" step="100000" value="-1000000" class="mt-1 w-full rounded border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-slate-100 focus:border-rose-500 focus:outline-none">
-                        </label>
-                        <label class="text-xs text-slate-400">
-                            % Short ขั้นต่ำ (&ge;)
-                            <input id="dangerShortMin" type="number" step="0.5" min="0" value="8" class="mt-1 w-full rounded border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-slate-100 focus:border-rose-500 focus:outline-none">
-                        </label>
-                    </div>
-                </div>
-            </div>
+            <div id="thresholdGrid" class="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6"></div>
         </section>
 
-        <section class="mb-6 grid grid-cols-1 gap-5 lg:grid-cols-3">
-            <div class="flex flex-col rounded-xl border border-slate-800 bg-slate-900 p-5 shadow-lg">
-                <div class="mb-1 flex items-center justify-between">
-                    <h2 class="flex items-center gap-2 text-base font-bold text-sky-400">
-                        <i data-lucide="rocket" class="h-4 w-4"></i>
-                        1. Short Covering Rebound
-                    </h2>
-                    <span id="badgeCountRebound" class="rounded-full bg-sky-500/15 px-2.5 py-0.5 text-xs font-semibold text-sky-300">0</span>
-                </div>
-                <p id="descRebound" class="mb-4 text-xs text-slate-400"></p>
-                <div id="tableRebound" class="flex-1 overflow-x-auto"></div>
-            </div>
-
-            <div class="flex flex-col rounded-xl border border-slate-800 bg-slate-900 p-5 shadow-lg">
-                <div class="mb-1 flex items-center justify-between">
-                    <h2 class="flex items-center gap-2 text-base font-bold text-emerald-400">
-                        <i data-lucide="gem" class="h-4 w-4"></i>
-                        2. Smart Money Accumulation
-                    </h2>
-                    <span id="badgeCountAccum" class="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-semibold text-emerald-300">0</span>
-                </div>
-                <p id="descAccum" class="mb-4 text-xs text-slate-400"></p>
-                <div id="tableAccum" class="flex-1 overflow-x-auto"></div>
-            </div>
-
-            <div class="flex flex-col rounded-xl border border-slate-800 bg-slate-900 p-5 shadow-lg">
-                <div class="mb-1 flex items-center justify-between">
-                    <h2 class="flex items-center gap-2 text-base font-bold text-rose-400">
-                        <i data-lucide="alert-octagon" class="h-4 w-4"></i>
-                        3. Heavy Distribution Alert
-                    </h2>
-                    <span id="badgeCountDanger" class="rounded-full bg-rose-500/15 px-2.5 py-0.5 text-xs font-semibold text-rose-300">0</span>
-                </div>
-                <p id="descDanger" class="mb-4 text-xs text-slate-400"></p>
-                <div id="tableDanger" class="flex-1 overflow-x-auto"></div>
-            </div>
-        </section>
+        <section id="bucketCards" class="mb-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3"></section>
 
         <section class="mb-6 rounded-xl border border-slate-800 bg-slate-900 p-5 shadow-lg">
-            <div class="mb-3">
-                <h2 class="flex items-center gap-2 text-base font-bold text-slate-100">
-                    <i data-lucide="scatter-chart" class="h-4 w-4 text-sky-400"></i>
-                    แผนภาพกระจายตัว: % Short Sell vs NVDR Net Volume
-                </h2>
-                <p class="text-xs text-slate-400">มุมขวาบน = Short หนาแน่นแต่ NVDR ซื้อสวน (ลุ้น Rebound) | มุมขวาล่าง = NVDR ขาย + โดน Short ซ้ำ</p>
-            </div>
-            <div class="relative h-72 w-full">
-                <canvas id="flowScatterChart"></canvas>
-            </div>
+            <h2 class="flex items-center gap-2 text-base font-bold text-slate-100">
+                <i data-lucide="scatter-chart" class="h-4 w-4 text-sky-400"></i>
+                แผนภาพกระจายตัว: % Short Sell vs <span id="chartYLabel">NVDR สุทธิ</span>
+            </h2>
+            <p class="mb-3 text-xs text-slate-400">ขวาบน = Short หนาแน่นแต่ NVDR ซื้อสวน (ลุ้น Rebound) | ขวาล่าง = NVDR ขาย + โดน Short ซ้ำ</p>
+            <div class="relative h-72 w-full"><canvas id="flowScatterChart"></canvas></div>
         </section>
 
         <section class="rounded-xl border border-slate-800 bg-slate-900 p-5 shadow-lg">
             <div class="mb-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-                <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" data-filter="all" class="filter-btn rounded-lg bg-sky-600 px-3 py-1.5 text-xs font-medium text-white transition">ทั้งหมด</button>
-                    <button type="button" data-filter="rebound" class="filter-btn rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:bg-slate-700">Short Covering</button>
-                    <button type="button" data-filter="accum" class="filter-btn rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:bg-slate-700">Smart Money</button>
-                    <button type="button" data-filter="danger" class="filter-btn rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:bg-slate-700">Heavy Distribution</button>
-                </div>
+                <div id="filterBtns" class="flex flex-wrap items-center gap-2"></div>
                 <div class="relative w-full md:w-64">
                     <i data-lucide="search" class="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400"></i>
                     <input id="searchInput" type="text" placeholder="ค้นหาชื่อหุ้น เช่น AOT, BDMS..." class="w-full rounded-lg border border-slate-700 bg-slate-950 py-2 pl-9 pr-3 text-xs text-slate-100 placeholder-slate-500 focus:border-sky-500 focus:outline-none">
                 </div>
             </div>
-
             <div class="overflow-x-auto">
                 <table class="w-full border-collapse text-left text-xs sm:text-sm">
-                    <thead>
-                        <tr class="border-b border-slate-800 text-slate-400">
-                            <th class="cursor-pointer py-3 pr-4 font-semibold hover:text-slate-200" data-sort="symbol">ชื่อหุ้น</th>
-                            <th class="py-3 px-3 font-semibold">สถานะสแกน</th>
-                            <th class="cursor-pointer py-3 px-3 text-right font-semibold hover:text-slate-200" data-sort="nvdrNet">NVDR สุทธิ (หุ้น)</th>
-                            <th class="cursor-pointer py-3 px-3 text-right font-semibold hover:text-slate-200" data-sort="nvdrPct">% NVDR</th>
-                            <th class="cursor-pointer py-3 px-3 text-right font-semibold hover:text-slate-200" data-sort="shortVol">ปริมาณ Short (หุ้น)</th>
-                            <th class="cursor-pointer py-3 pl-3 text-right font-semibold hover:text-slate-200" data-sort="shortPct">% Short</th>
-                        </tr>
-                    </thead>
+                    <thead><tr id="fullTableHead" class="border-b border-slate-800 text-slate-400"></tr></thead>
                     <tbody id="fullTableBody" class="divide-y divide-slate-800/70"></tbody>
                 </table>
             </div>
         </section>
+
+        <footer class="mt-8 rounded-xl border border-slate-800 bg-slate-900/60 p-4 text-[11px] leading-relaxed text-slate-400">
+            <p class="mb-1 font-semibold text-slate-300">⚠️ ข้อจำกัดความรับผิดชอบ</p>
+            <p>ข้อมูลและผลสแกนในหน้านี้จัดทำเพื่อการศึกษาและเป็นข้อมูลประกอบเท่านั้น ไม่ใช่คำแนะนำหรือการชักชวนให้ซื้อหรือขายหลักทรัพย์ใด ๆ
+               ข้อมูลอาจคลาดเคลื่อนหรือล่าช้า การลงทุนมีความเสี่ยง ผู้ลงทุนควรศึกษาข้อมูลและตัดสินใจด้วยตนเอง</p>
+            <p class="mt-2 text-slate-500">✅ = ราคาปิดบวก และวอลุ่มสูงกว่าค่าเฉลี่ย 5 วัน · 🆕 = เพิ่งเข้าเงื่อนไขวันนี้ · มูลค่า NVDR (บาท) ประมาณจาก NVDR สุทธิ (หุ้น) × ราคาปิด</p>
+        </footer>
     </div>
 
     <div id="importModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm">
         <div class="w-full max-w-xl rounded-2xl border border-slate-700 bg-slate-900 p-6 shadow-2xl">
             <div class="mb-4 flex items-center justify-between">
-                <h3 class="flex items-center gap-2 text-lg font-bold text-slate-100">
-                    <i data-lucide="file-spreadsheet" class="h-5 w-5 text-sky-400"></i>
-                    นำเข้าข้อมูลรายวัน (CSV / JSON)
-                </h3>
-                <button id="closeImportModalBtn" type="button" class="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-slate-200">
-                    <i data-lucide="x" class="h-5 w-5"></i>
-                </button>
+                <h3 class="text-lg font-bold text-slate-100">นำเข้าข้อมูล (CSV / JSON)</h3>
+                <button id="closeImportModalBtn" type="button" class="rounded-lg p-1 text-slate-400 hover:bg-slate-800"><i data-lucide="x" class="h-5 w-5"></i></button>
             </div>
-            <p class="mb-3 text-xs text-slate-400">
-                อัปโหลดไฟล์ CSV/JSON หรือวางข้อมูลด้านล่าง (คอลัมน์: <code class="rounded bg-slate-800 px-1 py-0.5 text-sky-300">Symbol,NVDR_Net_Vol,Short_Vol,Short_Pct</code>)
-            </p>
-            <div class="mb-3">
-                <input id="csvFileInput" type="file" accept=".csv,.json,.txt" class="block w-full text-xs text-slate-300 file:mr-3 file:rounded-lg file:border-0 file:bg-slate-800 file:px-3 file:py-2 file:text-xs file:font-semibold file:text-sky-400 hover:file:bg-slate-700">
-            </div>
-            <textarea id="importTextArea" rows="6" placeholder="Symbol,NVDR_Net_Vol,Short_Vol,Short_Pct" class="mb-4 w-full rounded-lg border border-slate-700 bg-slate-950 p-3 font-mono text-xs text-slate-200 placeholder-slate-600 focus:border-sky-500 focus:outline-none"></textarea>
-            <div class="flex flex-wrap items-center justify-between gap-2">
-                <button id="loadSampleBtn" type="button" class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-medium text-slate-300 hover:bg-slate-700">
-                    โหลดข้อมูลตั้งต้นใหม่
-                </button>
-                <button id="applyImportBtn" type="button" class="rounded-lg bg-sky-600 px-4 py-2 text-xs font-semibold text-white hover:bg-sky-500">
-                    อัปเดต Dashboard ทันที
-                </button>
-            </div>
+            <p class="mb-3 text-xs text-slate-400">คอลัมน์: <code class="rounded bg-slate-800 px-1 text-sky-300">Symbol,NVDR_Net_Vol,Short_Vol,Short_Pct</code> หรือไฟล์ data.json</p>
+            <input id="csvFileInput" type="file" accept=".csv,.json,.txt" class="mb-3 block w-full text-xs text-slate-300 file:mr-3 file:rounded-lg file:border-0 file:bg-slate-800 file:px-3 file:py-2 file:text-sky-400">
+            <textarea id="importTextArea" rows="6" class="mb-4 w-full rounded-lg border border-slate-700 bg-slate-950 p-3 font-mono text-xs text-slate-200"></textarea>
+            <div class="flex justify-end"><button id="applyImportBtn" type="button" class="rounded-lg bg-sky-600 px-4 py-2 text-xs font-semibold text-white hover:bg-sky-500">อัปเดต Dashboard</button></div>
         </div>
     </div>
 
     <script>
-        const INITIAL_DATA = [
-            { symbol: "AOT", nvdrNet: 11368055, nvdrPct: 22.38, shortVol: 3525600, shortPct: 7.89 },
-            { symbol: "BEM", nvdrNet: 2826200, nvdrPct: 27.16, shortVol: 4148500, shortPct: 10.47 },
-            { symbol: "CPALL", nvdrNet: 2354530, nvdrPct: 34.03, shortVol: 1120700, shortPct: 5.00 },
-            { symbol: "BTS", nvdrNet: 1314800, nvdrPct: 13.76, shortVol: 2020200, shortPct: 10.97 },
-            { symbol: "AAV", nvdrNet: 4328700, nvdrPct: 16.26, shortVol: 206600, shortPct: 0.46 },
-            { symbol: "BA", nvdrNet: 3267500, nvdrPct: 19.64, shortVol: 233400, shortPct: 2.03 },
-            { symbol: "CENTEL", nvdrNet: 3097100, nvdrPct: 24.87, shortVol: 77100, shortPct: 0.88 },
-            { symbol: "AAI", nvdrNet: 1720200, nvdrPct: 16.57, shortVol: 0, shortPct: 0.00 },
-            { symbol: "BGRIM", nvdrNet: 1438700, nvdrPct: 18.81, shortVol: 1146600, shortPct: 3.15 },
-            { symbol: "CK", nvdrNet: 1111600, nvdrPct: 19.46, shortVol: 101500, shortPct: 2.17 },
-            { symbol: "BCP", nvdrNet: 1031375, nvdrPct: 34.23, shortVol: 233300, shortPct: 1.71 },
-            { symbol: "COM7", nvdrNet: 1029100, nvdrPct: 26.79, shortVol: 283600, shortPct: 3.04 },
-            { symbol: "CPAXT", nvdrNet: 1022200, nvdrPct: 17.40, shortVol: 0, shortPct: 0.00 },
-            { symbol: "BTG", nvdrNet: 736700, nvdrPct: 28.82, shortVol: 59700, shortPct: 2.44 },
-            { symbol: "AP", nvdrNet: 671900, nvdrPct: 24.10, shortVol: 66200, shortPct: 1.34 },
-            { symbol: "ADVANC", nvdrNet: 409868, nvdrPct: 30.15, shortVol: 170100, shortPct: 3.46 },
-            { symbol: "BAM", nvdrNet: 380500, nvdrPct: 11.63, shortVol: 529500, shortPct: 3.45 },
-            { symbol: "AMATA", nvdrNet: 64942, nvdrPct: 17.49, shortVol: 1337300, shortPct: 13.74 },
-            { symbol: "BH", nvdrNet: 36687, nvdrPct: 18.74, shortVol: 180800, shortPct: 7.26 },
-            { symbol: "AEONTS", nvdrNet: -50600, nvdrPct: 14.59, shortVol: 24600, shortPct: 9.33 },
-            { symbol: "CKP", nvdrNet: -177600, nvdrPct: 13.67, shortVol: 102400, shortPct: 5.37 },
-            { symbol: "BLA", nvdrNet: -232600, nvdrPct: 35.20, shortVol: 49800, shortPct: 8.39 },
-            { symbol: "BJC", nvdrNet: -264500, nvdrPct: 29.66, shortVol: 154900, shortPct: 4.04 },
-            { symbol: "CBG", nvdrNet: -322600, nvdrPct: 20.58, shortVol: 116900, shortPct: 2.78 },
-            { symbol: "BAY", nvdrNet: -340100, nvdrPct: 35.64, shortVol: 20900, shortPct: 2.85 },
-            { symbol: "BANPU", nvdrNet: -362100, nvdrPct: 21.86, shortVol: 1379500, shortPct: 9.27 },
-            { symbol: "BCH", nvdrNet: -373800, nvdrPct: 38.94, shortVol: 357300, shortPct: 3.45 },
-            { symbol: "BLAND", nvdrNet: -768300, nvdrPct: 8.36, shortVol: 125600, shortPct: 2.11 },
-            { symbol: "BCPG", nvdrNet: -853100, nvdrPct: 34.45, shortVol: 225900, shortPct: 3.43 },
-            { symbol: "AWC", nvdrNet: -1014200, nvdrPct: 24.09, shortVol: 760200, shortPct: 1.38 },
-            { symbol: "BDMS", nvdrNet: -1168300, nvdrPct: 26.14, shortVol: 11459000, shortPct: 21.00 },
-            { symbol: "BBL", nvdrNet: -1814770, nvdrPct: 25.40, shortVol: 346900, shortPct: 4.98 },
-            { symbol: "CCET", nvdrNet: -3718072, nvdrPct: 13.44, shortVol: 3466900, shortPct: 8.22 },
-            { symbol: "CHG", nvdrNet: -12632400, nvdrPct: 25.10, shortVol: 1278600, shortPct: 2.14 }
+        const IS_ADMIN = new URLSearchParams(location.search).has("admin");
+        if (IS_ADMIN) document.body.classList.add("is-admin");
+
+        const DEFAULT_CONFIG = {
+            thresholds: { reboundShortMin: 5, reboundNvdrMinM: 10, accumNvdrMinM: 20, accumShortMax: 5, dangerNvdrMaxM: -20, dangerShortMin: 8,
+                          flowStreakMin: 3, flowNvdr5MinM: 50, fadeStreakMin: 3, fadeShortMin: 3, confirmVolRatio: 1.0, minTradeValueM: 5 },
+            shareFallback: { reboundNvdrMinM: 0.5, accumNvdrMinM: 1, dangerNvdrMaxM: -1, flowNvdr5MinM: 3 }
+        };
+
+        const BUCKETS = [
+            { key: "rebound", icon: "rocket", title: "Short Covering Rebound", color: "sky", hex: "#38bdf8" },
+            { key: "accum", icon: "gem", title: "Smart Money Accum", color: "emerald", hex: "#34d399" },
+            { key: "flow", icon: "trending-up", title: "Multi-day Flow", color: "violet", hex: "#a78bfa" },
+            { key: "fade", icon: "trending-down", title: "Short ลดต่อเนื่อง", color: "amber", hex: "#fbbf24" },
+            { key: "danger", icon: "alert-octagon", title: "Heavy Distribution", color: "rose", hex: "#fb7185" }
+        ];
+        // Tailwind needs full class names present in source:
+        const C = {
+            sky: { text: "text-sky-400", bg: "bg-sky-600", soft: "bg-sky-500/15 text-sky-300", border: "border-sky-500/20" },
+            emerald: { text: "text-emerald-400", bg: "bg-emerald-600", soft: "bg-emerald-500/15 text-emerald-300", border: "border-emerald-500/20" },
+            violet: { text: "text-violet-400", bg: "bg-violet-600", soft: "bg-violet-500/15 text-violet-300", border: "border-violet-500/20" },
+            amber: { text: "text-amber-400", bg: "bg-amber-600", soft: "bg-amber-500/15 text-amber-300", border: "border-amber-500/20" },
+            rose: { text: "text-rose-400", bg: "bg-rose-600", soft: "bg-rose-500/15 text-rose-300", border: "border-rose-500/20" },
+            yellow: { text: "text-yellow-400", bg: "bg-yellow-600", soft: "bg-yellow-500/15 text-yellow-300", border: "border-yellow-500/20" }
+        };
+
+        const THRESHOLD_FIELDS = [
+            ["reboundShortMin", "Rebound: % Short ≥", 0.5], ["reboundNvdrMinM", "Rebound: NVDR >", 1],
+            ["accumNvdrMinM", "Smart Money: NVDR >", 1], ["accumShortMax", "Smart Money: % Short <", 0.5],
+            ["dangerNvdrMaxM", "Distribution: NVDR <", 1], ["dangerShortMin", "Distribution: % Short ≥", 0.5],
+            ["flowStreakMin", "Flow: ซื้อติดกัน ≥ วัน", 1], ["flowNvdr5MinM", "Flow: NVDR 5 วัน >", 5],
+            ["fadeStreakMin", "Short ลด: ติดกัน ≥ วัน", 1], ["fadeShortMin", "Short ลด: % เริ่มต้น ≥", 0.5],
+            ["confirmVolRatio", "✅ วอลุ่ม/เฉลี่ย5วัน ≥", 0.1], ["minTradeValueM", "สภาพคล่องขั้นต่ำ (M฿)", 1]
         ];
 
         const state = {
-            stocks: [...INITIAL_DATA],
-            filter: "all",
-            search: "",
-            sortKey: "nvdrNet",
-            sortDir: "desc",
-            thresholds: {
-                reboundShortMin: 5.0,
-                reboundNvdrMin: 500000,
-                accumNvdrMin: 1000000,
-                accumShortMax: 5.0,
-                dangerNvdrMax: -1000000,
-                dangerShortMin: 8.0
-            }
+            stocks: [], meta: {}, config: DEFAULT_CONFIG, thresholds: {}, watch: new Set(),
+            filter: "all", search: "", sortKey: "nvdr", sortDir: "desc"
         };
-
         let scatterChart = null;
+
         const fmtInt = n => Number(n || 0).toLocaleString("en-US", { maximumFractionDigits: 0 });
+        const fmtM = v => v == null ? "-" : (v > 0 ? "+" : "") + Number(v).toLocaleString("en-US", { maximumFractionDigits: Math.abs(v) >= 10 ? 0 : 1 });
+        const basis = () => state.meta.basis === "value" ? "value" : "shares";
+        const unit = () => basis() === "value" ? "M฿" : "M หุ้น";
+        const nvdrM = s => basis() === "value" ? s.nvdrValueM : (s.nvdrNet || 0) / 1e6;
+        const nvdr5M = s => basis() === "value" ? s.nvdr5ValueM : (s.nvdr5 || 0) / 1e6;
+
+        function effectiveThresholds() {
+            const t = { ...DEFAULT_CONFIG.thresholds, ...(state.config.thresholds || {}) };
+            if (basis() === "shares") Object.assign(t, DEFAULT_CONFIG.shareFallback, state.config.shareFallback || {});
+            return t;
+        }
+
+        // Mirrors classify() in scanner.py
+        function classify(s, t) {
+            const tags = [];
+            if (s.eligible === false) return tags;
+            const n = nvdrM(s), n5 = nvdr5M(s), sp = s.shortPct || 0;
+            if (n != null) {
+                if (sp >= t.reboundShortMin && n > t.reboundNvdrMinM) tags.push("rebound");
+                if (n > t.accumNvdrMinM && sp < t.accumShortMax) tags.push("accum");
+                if (n < t.dangerNvdrMaxM && sp >= t.dangerShortMin) tags.push("danger");
+            }
+            if (n5 != null && (s.nvdrStreak || 0) >= t.flowStreakMin && n5 > t.flowNvdr5MinM) tags.push("flow");
+            if ((s.shortFadeStreak || 0) >= t.fadeStreakMin && (s.prevShortPct || 0) >= t.fadeShortMin) tags.push("fade");
+            return tags;
+        }
+        const confirmed = (s, t) => s.chgPct != null && s.chgPct > 0 && s.volRatio != null && s.volRatio >= t.confirmVolRatio;
 
         function showToast(msg) {
             const toast = document.getElementById("toast");
             document.getElementById("toastMsg").textContent = msg;
-            toast.classList.remove("hidden");
-            toast.classList.add("flex");
-            clearTimeout(window.__toastTimer);
-            window.__toastTimer = setTimeout(() => {
-                toast.classList.add("hidden");
-                toast.classList.remove("flex");
-            }, 2600);
+            toast.classList.replace("hidden", "flex");
+            clearTimeout(window.__t);
+            window.__t = setTimeout(() => toast.classList.replace("flex", "hidden"), 2600);
         }
 
-        function renderCardTable(containerId, rows, badgeBg) {
-            const el = document.getElementById(containerId);
-            if (!rows.length) {
-                el.innerHTML = `<p class="py-6 text-center text-xs text-slate-500">ไม่พบหุ้นที่เข้าเงื่อนไข</p>`;
-                return;
+        function bucketDesc(key, t) {
+            const u = unit();
+            return {
+                rebound: `Short ≥ ${t.reboundShortMin}% แต่ NVDR ซื้อสุทธิ > ${t.reboundNvdrMinM} ${u}`,
+                accum: `NVDR ซื้อสุทธิ > ${t.accumNvdrMinM} ${u} และ Short < ${t.accumShortMax}%`,
+                flow: `NVDR ซื้อสุทธิติดกัน ≥ ${t.flowStreakMin} วัน และรวม 5 วัน > ${t.flowNvdr5MinM} ${u}`,
+                fade: `% Short ลดลงติดกัน ≥ ${t.fadeStreakMin} วัน (จากระดับ ≥ ${t.fadeShortMin}%)`,
+                danger: `NVDR ขายสุทธิ < ${t.dangerNvdrMaxM} ${u} และ Short ≥ ${t.dangerShortMin}%`
+            }[key];
+        }
+
+        function detailCols(key) {
+            if (key === "flow") return [["วันติด", s => s.nvdrStreak], [`5 วัน (${unit()})`, s => fmtM(nvdr5M(s))], ["ราคา%", s => pct(s.chgPct)]];
+            if (key === "fade") return [["% Short", s => `${(s.prevShortPct ?? 0).toFixed(1)}→${(s.shortPct || 0).toFixed(1)}`], ["ลดกี่วัน", s => s.shortFadeStreak], ["ราคา%", s => pct(s.chgPct)]];
+            return [[`NVDR (${unit()})`, s => fmtM(nvdrM(s))], ["% Short", s => (s.shortPct || 0).toFixed(2)], ["ราคา%", s => pct(s.chgPct)]];
+        }
+        const pct = v => v == null ? "-" : `<span class="${v > 0 ? "text-emerald-400" : v < 0 ? "text-rose-400" : ""}">${v > 0 ? "+" : ""}${v.toFixed(2)}%</span>`;
+
+        function renderCard(b, rows, t, needHistory) {
+            const c = C[b.color];
+            let inner;
+            if (needHistory) {
+                inner = `<p class="py-6 text-center text-xs text-slate-500">กำลังเก็บข้อมูลย้อนหลัง (${state.meta.history_days || 1}/3 วัน)<br>สูตรนี้จะเริ่มทำงานเมื่อครบ 3 วันทำการ</p>`;
+            } else if (!rows.length) {
+                inner = `<p class="py-6 text-center text-xs text-slate-500">ไม่พบหุ้นที่เข้าเงื่อนไข</p>`;
+            } else {
+                const cols = detailCols(b.key);
+                inner = `<table class="w-full border-collapse text-xs num"><thead><tr class="border-b border-slate-800 text-slate-400">
+                    <th class="py-2 pr-2 text-left font-medium">หุ้น</th>${cols.map(c => `<th class="py-2 px-1 text-right font-medium">${c[0]}</th>`).join("")}</tr></thead><tbody>
+                    ${rows.slice(0, 15).map(s => `<tr class="border-b border-slate-800/70 last:border-0">
+                        <td class="py-2 pr-2 whitespace-nowrap"><span class="inline-block rounded px-2 py-0.5 text-xs font-bold text-white ${c.bg}">${s.symbol}</span>
+                            ${(b.key === "rebound" || b.key === "accum") && confirmed(s, t) ? "✅" : ""}${(s.newTags || []).includes(b.key) ? " 🆕" : ""}</td>
+                        ${cols.map(col => `<td class="py-2 px-1 text-right text-slate-200">${col[1](s)}</td>`).join("")}</tr>`).join("")}
+                    </tbody></table>`;
             }
-            const body = rows.slice(0, 15).map(r => {
-                const nvdrCls = r.nvdrNet >= 0 ? "text-emerald-400" : "text-rose-400";
-                return `
-                    <tr class="border-b border-slate-800/70 last:border-0">
-                        <td class="py-2 pr-2"><span class="inline-block rounded px-2 py-0.5 text-xs font-bold text-white ${badgeBg}">${r.symbol}</span></td>
-                        <td class="py-2 px-2 text-right font-medium ${nvdrCls}">${fmtInt(r.nvdrNet)}</td>
-                        <td class="py-2 px-2 text-right text-slate-300">${fmtInt(r.shortVol)}</td>
-                        <td class="py-2 pl-2 text-right font-medium text-slate-200">${r.shortPct.toFixed(2)}%</td>
-                    </tr>
-                `;
-            }).join("");
-
-            el.innerHTML = `
-                <table class="w-full border-collapse text-xs">
-                    <thead>
-                        <tr class="border-b border-slate-800 text-slate-400">
-                            <th class="py-2 pr-2 text-left font-medium">หุ้น</th>
-                            <th class="py-2 px-2 text-right font-medium">NVDR สุทธิ</th>
-                            <th class="py-2 px-2 text-right font-medium">Short (หุ้น)</th>
-                            <th class="py-2 pl-2 text-right font-medium">% Short</th>
-                        </tr>
-                    </thead>
-                    <tbody>${body}</tbody>
-                </table>
-            `;
+            return `<div class="flex flex-col rounded-xl border border-slate-800 bg-slate-900 p-5 shadow-lg">
+                <div class="mb-1 flex items-center justify-between">
+                    <h2 class="flex items-center gap-2 text-base font-bold ${c.text}"><i data-lucide="${b.icon}" class="h-4 w-4"></i>${b.title}</h2>
+                    <span class="rounded-full px-2.5 py-0.5 text-xs font-semibold ${c.soft}">${needHistory ? "-" : rows.length}</span>
+                </div>
+                <p class="mb-4 text-xs text-slate-400">${bucketDesc(b.key, t)}</p>
+                <div class="flex-1 overflow-x-auto">${inner}</div></div>`;
         }
 
-        function renderChart(reboundSet, accumSet, dangerSet) {
+        function renderWatchCard(t) {
+            const rows = state.stocks.filter(s => state.watch.has(s.symbol));
+            const missing = [...state.watch].filter(w => !state.stocks.some(s => s.symbol === w));
+            const body = !state.watch.size
+                ? `<p class="py-6 text-center text-xs text-slate-500">ยังไม่มีหุ้นใน watchlist.json</p>`
+                : `<table class="w-full border-collapse text-xs num"><thead><tr class="border-b border-slate-800 text-slate-400">
+                    <th class="py-2 pr-2 text-left font-medium">หุ้น</th><th class="py-2 px-1 text-left font-medium">สถานะ</th>
+                    <th class="py-2 px-1 text-right font-medium">NVDR (${unit()})</th><th class="py-2 px-1 text-right font-medium">% Short</th></tr></thead><tbody>
+                    ${rows.map(s => `<tr class="border-b border-slate-800/70 last:border-0">
+                        <td class="py-2 pr-2 font-bold text-yellow-300">${s.symbol}</td>
+                        <td class="py-2 px-1">${tagBadges(s._tags) || '<span class="text-slate-500">—</span>'}</td>
+                        <td class="py-2 px-1 text-right">${fmtM(nvdrM(s))}</td><td class="py-2 px-1 text-right">${(s.shortPct || 0).toFixed(2)}</td></tr>`).join("")}
+                    ${missing.map(m => `<tr><td class="py-2 pr-2 font-bold text-slate-500">${m}</td><td colspan="3" class="py-2 px-1 text-slate-500">ไม่มีข้อมูล NVDR/Short วันนี้</td></tr>`).join("")}
+                   </tbody></table>`;
+            return `<div class="flex flex-col rounded-xl border border-yellow-500/20 bg-slate-900 p-5 shadow-lg">
+                <div class="mb-1 flex items-center justify-between">
+                    <h2 class="flex items-center gap-2 text-base font-bold text-yellow-400"><i data-lucide="star" class="h-4 w-4"></i>Watchlist</h2>
+                    <span class="rounded-full px-2.5 py-0.5 text-xs font-semibold ${C.yellow.soft}">${state.watch.size}</span>
+                </div>
+                <p class="mb-4 text-xs text-slate-400">หุ้นที่ติดตามเป็นพิเศษ และสถานะสแกนวันนี้</p>
+                <div class="flex-1 overflow-x-auto">${body}</div></div>`;
+        }
+
+        function tagBadges(tags) {
+            return (tags || []).map(k => {
+                const b = BUCKETS.find(x => x.key === k);
+                return `<span class="mr-1 inline-block rounded px-1.5 py-0.5 text-[11px] font-medium ${C[b.color].soft}">${b.title.split(" ")[0]}</span>`;
+            }).join("");
+        }
+
+        function renderChart(t) {
             const canvas = document.getElementById("flowScatterChart");
             if (!canvas || typeof Chart === "undefined") return;
-
-            const points = { rebound: [], accum: [], danger: [], other: [] };
+            document.getElementById("chartYLabel").textContent = `NVDR สุทธิ (${unit()})`;
+            const groups = Object.fromEntries([...BUCKETS.map(b => [b.key, []]), ["other", []]]);
             state.stocks.forEach(s => {
-                const pt = { x: s.shortPct, y: +(s.nvdrNet / 1e6).toFixed(2), symbol: s.symbol };
-                if (reboundSet.has(s.symbol)) points.rebound.push(pt);
-                else if (accumSet.has(s.symbol)) points.accum.push(pt);
-                else if (dangerSet.has(s.symbol)) points.danger.push(pt);
-                else points.other.push(pt);
+                const y = nvdrM(s);
+                if (y == null || s.eligible === false) return;
+                const pt = { x: s.shortPct || 0, y: +y.toFixed(2), symbol: s.symbol };
+                const k = ["rebound", "accum", "danger", "flow", "fade"].find(k => s._tags.includes(k)) || "other";
+                groups[k].push(pt);
             });
-
-            const datasets = [
-                { label: "Short Covering Rebound", data: points.rebound, backgroundColor: "#38bdf8", pointRadius: 7, pointHoverRadius: 9 },
-                { label: "Smart Money Accum", data: points.accum, backgroundColor: "#34d399", pointRadius: 7, pointHoverRadius: 9 },
-                { label: "Heavy Distribution", data: points.danger, backgroundColor: "#fb7185", pointRadius: 7, pointHoverRadius: 9 },
-                { label: "หุ้นทั่วไป", data: points.other, backgroundColor: "rgba(148, 163, 184, 0.45)", pointRadius: 5, pointHoverRadius: 7 }
-            ];
-
-            if (scatterChart) {
-                scatterChart.data.datasets = datasets;
-                scatterChart.update();
-                return;
-            }
-
+            const datasets = [...BUCKETS.map(b => ({ label: b.title, data: groups[b.key], backgroundColor: b.hex, pointRadius: 6 })),
+                { label: "หุ้นทั่วไป", data: groups.other, backgroundColor: "rgba(148,163,184,0.4)", pointRadius: 4 }];
+            if (scatterChart) { scatterChart.data.datasets = datasets; scatterChart.options.scales.y.title.text = `NVDR (${unit()})`; scatterChart.update(); return; }
             scatterChart = new Chart(canvas, {
-                type: "scatter",
-                data: { datasets },
+                type: "scatter", data: { datasets },
                 options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: { labels: { color: "#cbd5e1", font: { size: 11 } } },
-                        tooltip: {
-                            callbacks: {
-                                label: ctx => `${ctx.raw.symbol}: Short ${ctx.raw.x.toFixed(2)}% | NVDR ${ctx.raw.y.toFixed(2)}M หุ้น`
-                            }
-                        }
-                    },
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { legend: { labels: { color: "#cbd5e1", font: { size: 11 } } },
+                        tooltip: { callbacks: { label: ctx => `${ctx.raw.symbol}: Short ${ctx.raw.x.toFixed(2)}% | NVDR ${ctx.raw.y} ${unit()}` } } },
                     scales: {
-                        x: { title: { display: true, text: "% Short Sell", color: "#94a3b8", font: { size: 11 } }, grid: { color: "#1e293b" }, ticks: { color: "#94a3b8" } },
-                        y: { title: { display: true, text: "NVDR Net (ล้านหุ้น)", color: "#94a3b8", font: { size: 11 } }, grid: { color: "#1e293b" }, ticks: { color: "#94a3b8" } }
+                        x: { title: { display: true, text: "% Short Sell", color: "#94a3b8" }, grid: { color: "#1e293b" }, ticks: { color: "#94a3b8" } },
+                        y: { title: { display: true, text: `NVDR (${unit()})`, color: "#94a3b8" }, grid: { color: "#1e293b" }, ticks: { color: "#94a3b8" } }
                     }
                 }
             });
         }
 
+        const TABLE_COLS = [
+            ["symbol", "ชื่อหุ้น", s => `<span class="font-bold ${state.watch.has(s.symbol) ? "text-yellow-300" : "text-slate-100"}">${s.symbol}</span>`, "left"],
+            ["tags", "สถานะสแกน", s => tagBadges(s._tags) || '<span class="text-[11px] text-slate-500">-</span>', "left", false],
+            ["close", "ราคาปิด", s => s.close == null ? "-" : s.close.toFixed(2)],
+            ["chgPct", "เปลี่ยนแปลง", s => pct(s.chgPct)],
+            ["nvdr", "NVDR สุทธิ", s => `<span class="${(nvdrM(s) || 0) > 0 ? "text-emerald-400" : (nvdrM(s) || 0) < 0 ? "text-rose-400" : ""}">${fmtM(nvdrM(s))}</span>`],
+            ["nvdrPct", "% NVDR", s => s.nvdrPct ? s.nvdrPct.toFixed(2) + "%" : "-"],
+            ["nvdrStreak", "ซื้อติดกัน", s => s.nvdrStreak ? s.nvdrStreak + " วัน" : "-"],
+            ["shortPct", "% Short", s => (s.shortPct || 0).toFixed(2) + "%"],
+            ["volRatio", "Vol/เฉลี่ย5", s => s.volRatio == null ? "-" : s.volRatio.toFixed(2) + "x"]
+        ];
+        const sortVal = (s, k) => k === "nvdr" ? (nvdrM(s) ?? -Infinity) : k === "symbol" ? s.symbol : (s[k] ?? -Infinity);
+
         function renderAll() {
             const t = state.thresholds;
-            const rebound = state.stocks.filter(s => s.shortPct >= t.reboundShortMin && s.nvdrNet > t.reboundNvdrMin).sort((a, b) => b.nvdrNet - a.nvdrNet);
-            const accum = state.stocks.filter(s => s.nvdrNet > t.accumNvdrMin && s.shortPct < t.accumShortMax).sort((a, b) => b.nvdrNet - a.nvdrNet);
-            const danger = state.stocks.filter(s => s.nvdrNet < t.dangerNvdrMax && s.shortPct >= t.dangerShortMin).sort((a, b) => a.nvdrNet - b.nvdrNet);
+            state.stocks.forEach(s => s._tags = classify(s, t));
+            const lists = {};
+            BUCKETS.forEach(b => {
+                const rows = state.stocks.filter(s => s._tags.includes(b.key));
+                if (b.key === "danger") rows.sort((a, c) => nvdrM(a) - nvdrM(c));
+                else if (b.key === "flow") rows.sort((a, c) => nvdr5M(c) - nvdr5M(a));
+                else if (b.key === "fade") rows.sort((a, c) => c.shortFadeStreak - a.shortFadeStreak || (c.prevShortPct || 0) - (a.prevShortPct || 0));
+                else rows.sort((a, c) => (confirmed(c, t) - confirmed(a, t)) || (nvdrM(c) - nvdrM(a)));
+                lists[b.key] = rows;
+            });
+            const needHistory = (state.meta.history_days || 1) < 3;
 
-            document.getElementById("kpiTotal").textContent = state.stocks.length;
-            document.getElementById("kpiRebound").textContent = rebound.length;
-            document.getElementById("kpiAccum").textContent = accum.length;
-            document.getElementById("kpiDanger").textContent = danger.length;
-            document.getElementById("badgeCountRebound").textContent = rebound.length;
-            document.getElementById("badgeCountAccum").textContent = accum.length;
-            document.getElementById("badgeCountDanger").textContent = danger.length;
+            document.getElementById("kpiRow").innerHTML =
+                `<div class="rounded-xl border border-slate-800 bg-slate-900/90 p-4"><div class="text-xs text-slate-400">หุ้นในระบบ</div>
+                 <div class="mt-2 text-2xl font-bold">${state.stocks.length}</div><div class="mt-1 text-[11px] text-slate-500">มีข้อมูล NVDR/Short</div></div>` +
+                BUCKETS.map(b => {
+                    const multi = b.key === "flow" || b.key === "fade";
+                    return `<div class="rounded-xl border ${C[b.color].border} bg-slate-900/90 p-4"><div class="text-xs ${C[b.color].text}">${b.title}</div>
+                     <div class="mt-2 text-2xl font-bold ${C[b.color].text}">${multi && needHistory ? "-" : lists[b.key].length}</div></div>`;
+                }).join("");
 
-            document.getElementById("descRebound").textContent = `Short >= ${t.reboundShortMin}% แต่ NVDR ซื้อสุทธิ > ${fmtInt(t.reboundNvdrMin)} หุ้น`;
-            document.getElementById("descAccum").textContent = `NVDR ซื้อสุทธิ > ${fmtInt(t.accumNvdrMin)} หุ้น และ Short < ${t.accumShortMax}%`;
-            document.getElementById("descDanger").textContent = `NVDR ขาย < ${fmtInt(t.dangerNvdrMax)} หุ้น และ Short >= ${t.dangerShortMin}%`;
+            document.getElementById("bucketCards").innerHTML =
+                BUCKETS.map(b => renderCard(b, lists[b.key], t, needHistory && (b.key === "flow" || b.key === "fade"))).join("") + renderWatchCard(t);
 
-            renderCardTable("tableRebound", rebound, "bg-sky-600");
-            renderCardTable("tableAccum", accum, "bg-emerald-600");
-            renderCardTable("tableDanger", danger, "bg-rose-600");
+            renderChart(t);
 
-            const reboundSet = new Set(rebound.map(r => r.symbol));
-            const accumSet = new Set(accum.map(r => r.symbol));
-            const dangerSet = new Set(danger.map(r => r.symbol));
-            renderChart(reboundSet, accumSet, dangerSet);
+            document.getElementById("filterBtns").innerHTML = [["all", "ทั้งหมด"], ...BUCKETS.map(b => [b.key, b.title]), ["watch", "⭐ Watchlist"]]
+                .map(([k, label]) => `<button type="button" data-filter="${k}" class="filter-btn rounded-lg px-3 py-1.5 text-xs font-medium transition ${state.filter === k ? "bg-sky-600 text-white" : "border border-slate-700 bg-slate-800 text-slate-300 hover:bg-slate-700"}">${label}</button>`).join("");
 
-            const query = state.search.trim().toUpperCase();
-            let filtered = state.stocks.filter(s => {
-                if (query && !s.symbol.toUpperCase().includes(query)) return false;
-                if (state.filter === "rebound") return reboundSet.has(s.symbol);
-                if (state.filter === "accum") return accumSet.has(s.symbol);
-                if (state.filter === "danger") return dangerSet.has(s.symbol);
+            document.getElementById("fullTableHead").innerHTML = TABLE_COLS.map(([k, label, , align, sortable]) =>
+                `<th ${sortable === false ? "" : `data-sort="${k}"`} class="${sortable === false ? "" : "cursor-pointer hover:text-slate-200"} whitespace-nowrap py-3 px-2 font-semibold ${align === "left" ? "text-left" : "text-right"}">${label}${state.sortKey === k ? (state.sortDir === "desc" ? " ↓" : " ↑") : ""}</th>`).join("");
+
+            const q = state.search.trim().toUpperCase();
+            const rows = state.stocks.filter(s => {
+                if (q && !s.symbol.toUpperCase().includes(q)) return false;
+                if (state.filter === "watch") return state.watch.has(s.symbol);
+                if (state.filter !== "all") return s._tags.includes(state.filter);
                 return true;
+            }).sort((a, b) => {
+                const va = sortVal(a, state.sortKey), vb = sortVal(b, state.sortKey);
+                const d = typeof va === "string" ? va.localeCompare(vb) : va - vb;
+                return state.sortDir === "asc" ? d : -d;
             });
+            document.getElementById("fullTableBody").innerHTML = rows.length
+                ? rows.map(s => `<tr class="hover:bg-slate-800/40 num ${s.eligible === false ? "opacity-50" : ""}">${TABLE_COLS.map(([, , fn, align]) =>
+                    `<td class="whitespace-nowrap py-2.5 px-2 ${align === "left" ? "" : "text-right text-slate-300"}">${fn(s)}</td>`).join("")}</tr>`).join("")
+                : `<tr><td colspan="${TABLE_COLS.length}" class="py-8 text-center text-slate-500">ไม่พบหลักทรัพย์ที่ตรงกับเงื่อนไข</td></tr>`;
 
-            filtered.sort((a, b) => {
-                const va = a[state.sortKey], vb = b[state.sortKey];
-                return typeof va === "string"
-                    ? (state.sortDir === "asc" ? va.localeCompare(vb) : vb.localeCompare(va))
-                    : (state.sortDir === "asc" ? va - vb : vb - va);
-            });
+            if (typeof lucide !== "undefined") lucide.createIcons();
+        }
 
-            const tbody = document.getElementById("fullTableBody");
-            if (!filtered.length) {
-                tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-500">ไม่พบหลักทรัพย์ที่ตรงกับเงื่อนไข</td></tr>`;
-                return;
-            }
-            tbody.innerHTML = filtered.map(s => {
-                const badges = [];
-                if (reboundSet.has(s.symbol)) badges.push(`<span class="rounded bg-sky-500/20 px-2 py-0.5 text-[11px] font-medium text-sky-300">Rebound</span>`);
-                if (accumSet.has(s.symbol)) badges.push(`<span class="rounded bg-emerald-500/20 px-2 py-0.5 text-[11px] font-medium text-emerald-300">Smart Money</span>`);
-                if (dangerSet.has(s.symbol)) badges.push(`<span class="rounded bg-rose-500/20 px-2 py-0.5 text-[11px] font-medium text-rose-300">Distribution</span>`);
-                if (!badges.length) badges.push(`<span class="text-[11px] text-slate-500">-</span>`);
-                const nvdrCls = s.nvdrNet > 0 ? "text-emerald-400" : s.nvdrNet < 0 ? "text-rose-400" : "text-slate-400";
-                return `
-                    <tr class="hover:bg-slate-800/40">
-                        <td class="py-2.5 pr-4 font-bold text-slate-100">${s.symbol}</td>
-                        <td class="py-2.5 px-3"><div class="flex flex-wrap gap-1">${badges.join("")}</div></td>
-                        <td class="py-2.5 px-3 text-right font-medium ${nvdrCls}">${fmtInt(s.nvdrNet)}</td>
-                        <td class="py-2.5 px-3 text-right text-slate-300">${s.nvdrPct ? s.nvdrPct.toFixed(2) + "%" : "-"}</td>
-                        <td class="py-2.5 px-3 text-right text-slate-300">${fmtInt(s.shortVol)}</td>
-                        <td class="py-2.5 pl-3 text-right font-medium text-slate-200">${s.shortPct.toFixed(2)}%</td>
-                    </tr>
-                `;
+        function renderThresholdInputs() {
+            const t = state.thresholds;
+            document.getElementById("thresholdGrid").innerHTML = THRESHOLD_FIELDS.map(([id, label, step]) => {
+                const u = /NvdrM|Nvdr5M/.test(id) ? ` (${unit()})` : "";
+                return `<label class="text-xs text-slate-400">${label}${u}
+                    <input data-th="${id}" type="number" step="${step}" value="${t[id]}" class="mt-1 w-full rounded border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-slate-100 focus:border-sky-500 focus:outline-none"></label>`;
             }).join("");
+        }
+
+        function applyMeta() {
+            const m = state.meta;
+            document.getElementById("dataDateBadge").textContent =
+                m.data_date_th ? `ข้อมูลวันที่ ${m.data_date_th} · อัปเดต ${m.updated_at || ""}` : `ข้อมูล ณ ${m.updated_at || "ล่าสุด"}`;
+            document.getElementById("basisNote").textContent = basis() === "value"
+                ? "เกณฑ์ NVDR คิดเป็นมูลค่า (ล้านบาท)" : "เกณฑ์ NVDR คิดเป็นจำนวนหุ้น (ยังไม่มีข้อมูลราคา)";
+            const n = document.getElementById("historyNotice");
+            if ((m.history_days || 1) < 3) {
+                n.textContent = `📈 สูตร Multi-day Flow และ Short ลดต่อเนื่อง กำลังเก็บข้อมูลย้อนหลัง (${m.history_days || 1}/3 วันทำการ) จะเริ่มแสดงผลเมื่อครบ 3 วัน`;
+                n.classList.remove("hidden");
+            } else n.classList.add("hidden");
         }
 
         function parseImportedText(raw) {
             const text = raw.trim();
-            if (!text) return [];
+            if (!text) return null;
             if (text.startsWith("[") || text.startsWith("{")) {
                 const parsed = JSON.parse(text);
-                const arr = Array.isArray(parsed) ? parsed : (parsed.stocks || []);
-                return arr.map(item => ({
-                    symbol: String(item.Symbol || item.symbol || "").trim(),
-                    nvdrNet: Number(item.NVDR_Net_Vol ?? item.nvdrNet ?? 0) || 0,
-                    nvdrPct: Number(item.NVDR_Pct ?? item.nvdrPct ?? 0) || 0,
-                    shortVol: Number(item.Short_Vol ?? item.shortVol ?? 0) || 0,
-                    shortPct: Number(item.Short_Pct ?? item.shortPct ?? 0) || 0
-                })).filter(x => x.symbol);
+                if (parsed.stocks) return { meta: parsed, stocks: parsed.stocks };
+                return { meta: { basis: "shares" }, stocks: parsed.map(i => ({ symbol: String(i.Symbol || i.symbol), nvdrNet: +(i.NVDR_Net_Vol ?? i.nvdrNet ?? 0), nvdrPct: +(i.nvdrPct ?? 0), shortVol: +(i.Short_Vol ?? i.shortVol ?? 0), shortPct: +(i.Short_Pct ?? i.shortPct ?? 0) })) };
             }
             const lines = text.split(/\r?\n/).filter(l => l.trim());
-            if (lines.length < 2) return [];
-            const headers = lines[0].split(",").map(h => h.trim().toLowerCase());
-            const idxSym = headers.findIndex(h => h.includes("symbol") || h.includes("หลักทรัพย์"));
-            const idxNvdr = headers.findIndex(h => h.includes("nvdr"));
-            const idxShortVol = headers.findIndex(h => h.includes("short_vol") || h.includes("vol"));
-            const idxShortPct = headers.findIndex(h => h.includes("pct") || h.includes("%"));
-            return lines.slice(1).map(l => {
-                const cols = l.split(",").map(c => c.trim().replace(/["%]/g, ""));
-                const sym = cols[idxSym >= 0 ? idxSym : 0];
-                return sym ? { symbol: sym, nvdrNet: Number(cols[idxNvdr >= 0 ? idxNvdr : 1]) || 0, nvdrPct: 0, shortVol: Number(cols[idxShortVol >= 0 ? idxShortVol : 2]) || 0, shortPct: Number(cols[idxShortPct >= 0 ? idxShortPct : 3]) || 0 } : null;
-            }).filter(Boolean);
+            return { meta: { basis: "shares" }, stocks: lines.slice(1).map(l => {
+                const c = l.split(",").map(x => x.trim().replace(/["%]/g, ""));
+                return c[0] ? { symbol: c[0], nvdrNet: +c[1] || 0, nvdrPct: 0, shortVol: +c[2] || 0, shortPct: +c[3] || 0 } : null;
+            }).filter(Boolean) };
+        }
+
+        async function getJSON(url) {
+            try { const r = await fetch(url + "?t=" + Date.now()); return r.ok ? await r.json() : null; } catch (e) { return null; }
         }
 
         document.addEventListener("DOMContentLoaded", async () => {
-            if (typeof lucide !== "undefined") lucide.createIcons();
-            const thresholdIds = ["reboundShortMin", "reboundNvdrMin", "accumNvdrMin", "accumShortMax", "dangerNvdrMax", "dangerShortMin"];
-            thresholdIds.forEach(id => document.getElementById(id).addEventListener("input", e => { state.thresholds[id] = Number(e.target.value) || 0; renderAll(); }));
-            document.getElementById("resetThresholdsBtn").addEventListener("click", () => {
-                state.thresholds = { reboundShortMin: 5.0, reboundNvdrMin: 500000, accumNvdrMin: 1000000, accumShortMax: 5.0, dangerNvdrMax: -1000000, dangerShortMin: 8.0 };
-                thresholdIds.forEach(id => { document.getElementById(id).value = state.thresholds[id]; });
-                renderAll();
-                showToast("คืนค่าเกณฑ์สแกนเริ่มต้นแล้ว");
+            const [data, cfg, wl] = await Promise.all([getJSON("./data.json"), getJSON("./config.json"), getJSON("./watchlist.json")]);
+            if (cfg) state.config = cfg;
+            if (wl && Array.isArray(wl.symbols)) state.watch = new Set(wl.symbols.map(s => String(s).toUpperCase()));
+            if (data && Array.isArray(data.stocks)) { state.stocks = data.stocks; state.meta = data; }
+            else document.getElementById("dataDateBadge").textContent = "โหลดข้อมูลไม่สำเร็จ";
+            state.thresholds = effectiveThresholds();
+            applyMeta();
+            renderThresholdInputs();
+            renderAll();
+
+            document.getElementById("thresholdGrid").addEventListener("input", e => {
+                const id = e.target.dataset.th; if (!id) return;
+                state.thresholds[id] = Number(e.target.value) || 0; renderAll();
             });
-            document.querySelectorAll(".filter-btn").forEach(btn => btn.addEventListener("click", () => {
-                state.filter = btn.dataset.filter;
-                document.querySelectorAll(".filter-btn").forEach(b => { b.className = "filter-btn rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:bg-slate-700"; });
-                btn.className = "filter-btn rounded-lg bg-sky-600 px-3 py-1.5 text-xs font-medium text-white transition";
-                renderAll();
-            }));
-            document.getElementById("searchInput").addEventListener("input", e => { state.search = e.target.value; renderAll(); });
-            document.querySelectorAll("th[data-sort]").forEach(th => th.addEventListener("click", () => {
-                const k = th.dataset.sort;
+            document.getElementById("resetThresholdsBtn").addEventListener("click", () => {
+                state.thresholds = effectiveThresholds(); renderThresholdInputs(); renderAll(); showToast("คืนค่าเกณฑ์จาก config แล้ว");
+            });
+            document.getElementById("filterBtns").addEventListener("click", e => {
+                const k = e.target.closest("[data-filter]")?.dataset.filter; if (!k) return;
+                state.filter = k; renderAll();
+            });
+            document.getElementById("fullTableHead").addEventListener("click", e => {
+                const k = e.target.closest("[data-sort]")?.dataset.sort; if (!k) return;
                 state.sortDir = state.sortKey === k && state.sortDir === "desc" ? "asc" : "desc";
-                state.sortKey = k;
-                renderAll();
-            }));
-            const importModal = document.getElementById("importModal");
-            document.getElementById("openImportModalBtn").addEventListener("click", () => { importModal.classList.remove("hidden"); importModal.classList.add("flex"); });
-            document.getElementById("closeImportModalBtn").addEventListener("click", () => { importModal.classList.add("hidden"); importModal.classList.remove("flex"); });
+                state.sortKey = k; renderAll();
+            });
+            document.getElementById("searchInput").addEventListener("input", e => { state.search = e.target.value; renderAll(); });
+
+            const modal = document.getElementById("importModal");
+            document.getElementById("openImportModalBtn").addEventListener("click", () => modal.classList.replace("hidden", "flex"));
+            document.getElementById("closeImportModalBtn").addEventListener("click", () => modal.classList.replace("flex", "hidden"));
             document.getElementById("csvFileInput").addEventListener("change", e => {
-                const file = e.target.files[0];
-                if (!file) return;
-                const reader = new FileReader();
-                reader.onload = ev => { document.getElementById("importTextArea").value = ev.target.result; };
-                reader.readAsText(file);
+                const f = e.target.files[0]; if (!f) return;
+                const r = new FileReader(); r.onload = ev => document.getElementById("importTextArea").value = ev.target.result; r.readAsText(f);
             });
             document.getElementById("applyImportBtn").addEventListener("click", () => {
                 try {
-                    const imported = parseImportedText(document.getElementById("importTextArea").value);
-                    if (!imported.length) { showToast("ไม่พบข้อมูลที่ถูกต้อง"); return; }
-                    state.stocks = imported;
-                    document.getElementById("dataDateBadge").textContent = `อัปเดตข้อมูลนำเข้า (${imported.length} หุ้น)`;
-                    importModal.classList.add("hidden");
-                    importModal.classList.remove("flex");
-                    renderAll();
-                    showToast(`นำเข้าข้อมูลสำเร็จ ${imported.length} หลักทรัพย์`);
+                    const res = parseImportedText(document.getElementById("importTextArea").value);
+                    if (!res || !res.stocks.length) { showToast("ไม่พบข้อมูลที่ถูกต้อง"); return; }
+                    state.stocks = res.stocks; state.meta = res.meta;
+                    state.thresholds = effectiveThresholds(); applyMeta(); renderThresholdInputs();
+                    modal.classList.replace("flex", "hidden"); renderAll();
+                    showToast(`นำเข้าข้อมูลสำเร็จ ${res.stocks.length} หลักทรัพย์`);
                 } catch (err) { showToast("รูปแบบ JSON/CSV ไม่ถูกต้อง"); }
             });
-            document.getElementById("loadSampleBtn").addEventListener("click", () => {
-                state.stocks = [...INITIAL_DATA];
-                document.getElementById("dataDateBadge").textContent = "ข้อมูล ณ 11 ธ.ค. 2569 (หมวด A–C)";
-                importModal.classList.add("hidden");
-                importModal.classList.remove("flex");
-                renderAll();
-                showToast("โหลดข้อมูลตั้งต้นแล้ว");
-            });
-
-            try {
-                const res = await fetch("./data.json?t=" + Date.now());
-                if (res.ok) {
-                    const data = await res.json();
-                    if (data && Array.isArray(data.stocks) && data.stocks.length) {
-                        state.stocks = data.stocks;
-                        document.getElementById("dataDateBadge").textContent = "ข้อมูล ณ " + (data.updated_at || "ล่าสุด");
-                    }
-                }
-            } catch (e) {}
-
-            renderAll();
         });
     </script>
 </body>
