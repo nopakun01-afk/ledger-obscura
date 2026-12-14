@@ -14,6 +14,7 @@ DASHBOARD_URL = "https://nopakun01-afk.github.io/ledger-obscura/"
 
 CONFIG_PATH = "config.json"
 WATCHLIST_PATH = "watchlist.json"
+WATCHLIST_TXT = "watchlist.txt"
 DATA_PATH = "data.json"
 HISTORY_DIR = "history"
 
@@ -107,35 +108,58 @@ def extract_table_rows(page, url, min_tables=1):
     page.evaluate("window.scrollTo(0, document.body.scrollHeight / 2)")
     page.wait_for_timeout(2500)
 
-    for label in ("All", "ทั้งหมด"):
-        try:
-            btn = page.get_by_text(label, exact=True).first
-            if btn.is_visible(timeout=2000):
-                btn.click(timeout=3000)
-                page.wait_for_timeout(2000)
-                break
-        except Exception:
-            pass
-
     # SET tables nest a small Local/NVDR/Total table inside some cells.
     # Read only each table's OWN rows and cells (":scope >"), otherwise the
     # nested <td>s get mixed in and every column after them shifts.
-    tables = page.evaluate(
-        """() => Array.from(document.querySelectorAll('table')).map(tbl =>
-            Array.from(tbl.querySelectorAll(':scope > tbody > tr')).map(tr =>
-                Array.from(tr.querySelectorAll(':scope > td')).map(td => td.innerText.trim())
-            ).filter(r => r.length >= 3)
-        )"""
-    )
+    def best_table_rows():
+        tables = page.evaluate(
+            """() => Array.from(document.querySelectorAll('table')).map(tbl =>
+                Array.from(tbl.querySelectorAll(':scope > tbody > tr')).map(tr =>
+                    Array.from(tr.querySelectorAll(':scope > td')).map(td => td.innerText.trim())
+                ).filter(r => r.length >= 3)
+            )"""
+        )
+        best, best_score = [], 0
+        for rows in tables:
+            score = sum(1 for r in rows if is_valid_symbol(r[0].splitlines()[0]))
+            if score > best_score:
+                best_score, best = score, rows
+        return best, len(tables)
+
     header_text = page.evaluate(
-        "() => Array.from(document.querySelectorAll('thead, h1, h2, h3')).map(e => e.innerText).join(' ')"
+        "() => Array.from(document.querySelectorAll('thead, h1, h2, h3, .set-pagination')).map(e => e.innerText).join(' ')"
     )
 
-    best_rows, best_score = [], 0
-    for rows in tables:
-        score = sum(1 for r in rows if is_valid_symbol(r[0].splitlines()[0]))
-        if score > best_score:
-            best_score, best_rows = score, rows
+    # Some SET tables are paginated (e.g. NVDR: 100 rows/page). Click "next" until the last page.
+    best_rows, n_tables = best_table_rows()
+    seen = {r[0].splitlines()[0].strip() for r in best_rows}
+    for _ in range(30):
+        nxt = page.locator(".page-item.page-link__next").first
+        try:
+            if nxt.count() == 0 or "disabled" in (nxt.get_attribute("class") or ""):
+                break
+            before = best_rows[-1][0] if best_rows else ""
+            first_before = page.evaluate(
+                "() => (document.querySelector('table > tbody > tr > td') || {}).innerText || ''")
+            target = nxt.locator("button, a").first
+            (target if target.count() else nxt).click(timeout=5000)
+            page.wait_for_function(
+                "(prev) => ((document.querySelector('table > tbody > tr > td') || {}).innerText || '') !== prev",
+                arg=first_before, timeout=15000)
+            page.wait_for_timeout(500)
+        except Exception as e:
+            print("Pagination stopped:", e)
+            break
+        rows, _ = best_table_rows()
+        new_rows = [r for r in rows if r[0].splitlines()[0].strip() not in seen]
+        if not new_rows:
+            break
+        seen.update(r[0].splitlines()[0].strip() for r in new_rows)
+        best_rows += new_rows
+    m = re.search(r"จาก\s*([\d,]+)\s*รายการ|of\s*([\d,]+)", header_text or "")
+    expected = int((m.group(1) or m.group(2)).replace(",", "")) if m else None
+    print(f"{url}: {len(best_rows)} rows" + (f" (page says {expected})" if expected else ""))
+    tables = [None] * n_tables
 
     if not best_rows:
         raise ValueError(f"Stock table rows not found on {url} (tables={len(tables)})")
@@ -464,7 +488,7 @@ def build_flex(lists, stocks, watch, basis, cfg, date_str, history_days):
     }
 
 
-def build_text(lists, cfg, date_str):
+def build_short_text(lists, cfg, date_str):
     top = cfg.get("lineTopN", 5)
     lines = [f"📊 Ledger Obscura SET Scan ({date_str})"]
     for b, emoji, title, _ in BUCKETS:
@@ -472,6 +496,43 @@ def build_text(lists, cfg, date_str):
         lines.append(f"{emoji} {title}: {', '.join(syms) or '-'}")
     lines.append(f"🔗 ดูทั้งหมด: {DASHBOARD_URL}")
     return "\n".join(lines)
+
+
+def build_rich_text(lists, stocks, watch, basis, cfg, date_str, history_days):
+    """Plain-text version of the card: forwardable/shareable in LINE."""
+    top = cfg.get("lineTopN", 5)
+    out = ["📊 Ledger Obscura · SET Scan", f"ข้อมูลวันที่ {date_str}", ""]
+    for b, emoji, title, _ in BUCKETS:
+        if b in ("flow", "fade") and history_days < 3:
+            continue
+        out.append(f"{emoji} {title} ({len(lists[b])})")
+        rows = lists[b][:top]
+        if not rows:
+            out.append("  – ไม่มีหุ้นเข้าเงื่อนไข")
+        for s in rows:
+            new = " 🆕" if b in s["newTags"] else ""
+            out.append(f"• {s['symbol']}{new}  {row_detail(s, b, basis)}")
+        out.append("")
+
+    wl = [s for s in stocks if s["symbol"] in watch]
+    if wl:
+        icons = {b: e for b, e, *_ in BUCKETS}
+        unit = "฿" if basis == "value" else "หุ้น"
+        out.append("⭐ Watchlist")
+        for s in wl:
+            tag_icons = "".join(icons[x] for x in s["tags"]) or "–"
+            out.append(f"• {s['symbol']} {tag_icons}  NVDR {fmt_m(nvdr_metric(s, basis), unit)} · S {s['shortPct']:.1f}%")
+        missing = sorted(watch - {s["symbol"] for s in stocks})
+        if missing:
+            out.append(f"  (ไม่มีข้อมูลวันนี้: {', '.join(missing)})")
+        out.append("")
+
+    if history_days < 3:
+        out.append(f"📈 สูตรสะสมหลายวัน: กำลังเก็บข้อมูล {history_days}/3 วัน")
+    out.append("✅ = ราคาบวก + วอลุ่มเกินค่าเฉลี่ย 5 วัน | 🆕 = เพิ่งเข้าเงื่อนไขวันนี้")
+    out.append(f"🔗 ดูทั้งหมด: {DASHBOARD_URL}")
+    out.append("ข้อมูลเพื่อการศึกษา ไม่ใช่คำแนะนำการลงทุน")
+    return "\n".join(out)[:4900]
 
 
 def line_push(messages):
@@ -491,20 +552,39 @@ def line_push(messages):
 
 
 def send_line_summary(lists, stocks, watch, basis, cfg, date_str, history_days):
+    """cfg lineFormat: "text" (shareable, default) | "flex" (card) | "both" (card + text)."""
+    fmt = cfg.get("lineFormat", "text")
+    text = build_rich_text(lists, stocks, watch, basis, cfg, date_str, history_days)
+    if fmt == "text":
+        return line_push([{"type": "text", "text": text}])
     flex = build_flex(lists, stocks, watch, basis, cfg, date_str, history_days)
-    alt = build_text(lists, cfg, date_str)
-    status = line_push([{"type": "flex", "altText": alt[:400], "contents": flex}])
+    card = {"type": "flex", "altText": build_short_text(lists, cfg, date_str)[:400], "contents": flex}
+    msgs = [card, {"type": "text", "text": text}] if fmt == "both" else [card]
+    status = line_push(msgs)
     if status not in (None, 200):
         print("Flex message rejected; falling back to plain text")
-        status = line_push([{"type": "text", "text": alt}])
+        status = line_push([{"type": "text", "text": text}])
     return status
+
+
+def load_watchlist():
+    """watchlist.txt: one symbol per line (commas/spaces also fine, # = comment). Falls back to watchlist.json."""
+    try:
+        with open(WATCHLIST_TXT, encoding="utf-8") as f:
+            syms = []
+            for line in f:
+                line = line.split("#", 1)[0]
+                syms += [p.strip().upper() for p in re.split(r"[,\s]+", line) if p.strip()]
+            return set(syms)
+    except FileNotFoundError:
+        return set(s.upper() for s in load_json(WATCHLIST_PATH, {}).get("symbols", []))
 
 
 # ----------------------------------------------------------------- main
 
 def run():
     cfg = load_json(CONFIG_PATH, {})
-    watch = set(s.upper() for s in load_json(WATCHLIST_PATH, {}).get("symbols", []))
+    watch = load_watchlist()
     now_bkk = datetime.datetime.now(BKK_TZ)
 
     nvdr_clean, short_clean, data_date = fetch_set_tables()
