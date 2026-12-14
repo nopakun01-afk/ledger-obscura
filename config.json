@@ -1,0 +1,26 @@
+{
+  "_note": "เกณฑ์สแกน ใช้ร่วมกันทั้ง scanner.py (LINE) และหน้าเว็บ แก้ที่ไฟล์นี้ที่เดียว | หน่วย ...M = ล้านบาท (ถ้าไม่มีข้อมูลราคา ระบบจะใช้ shareFallback ซึ่งหน่วยเป็นล้านหุ้น)",
+  "thresholds": {
+    "reboundShortMin": 5,
+    "reboundNvdrMinM": 10,
+    "accumNvdrMinM": 20,
+    "accumShortMax": 5,
+    "dangerNvdrMaxM": -20,
+    "dangerShortMin": 8,
+    "flowStreakMin": 3,
+    "flowNvdr5MinM": 50,
+    "fadeStreakMin": 3,
+    "fadeShortMin": 3,
+    "confirmVolRatio": 1.0,
+    "minTradeValueM": 5
+  },
+  "shareFallback": {
+    "reboundNvdrMinM": 0.5,
+    "accumNvdrMinM": 1,
+    "dangerNvdrMaxM": -1,
+    "flowNvdr5MinM": 3
+  },
+  "lineTopN": 5,
+  "historyDays": 10,
+  "minNvdrRows": 50
+}
