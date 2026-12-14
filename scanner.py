@@ -1,0 +1,101 @@
+import datetime
+import io
+import json
+import pandas as pd
+from playwright.sync_api import sync_playwright
+
+NVDR_URL = "https://www.set.or.th/th/market/statistics/nvdr/trading-by-stock"
+SHORT_URL = "https://www.set.or.th/th/market/statistics/short-sales/total-short-sales"
+
+def flatten_columns(df):
+    if isinstance(df.columns, pd.MultiIndex):
+        df.columns = [
+            " ".join(dict.fromkeys(str(l).strip() for l in col if "Unnamed" not in str(l)))
+            for col in df.columns
+        ]
+    else:
+        df.columns = [str(c).strip() for c in df.columns]
+    return df
+
+def find_stock_table(html):
+    for tbl in pd.read_html(io.StringIO(html)):
+        tbl = flatten_columns(tbl)
+        joined = " ".join(tbl.columns)
+        if "Symbol" in joined or "หลักทรัพย์" in joined:
+            return tbl
+    raise ValueError("Stock table not found")
+
+def to_number(series):
+    cleaned = (
+        series.astype(str)
+        .str.replace(",", "", regex=False)
+        .str.replace("%", "", regex=False)
+        .str.strip()
+        .replace({"-": "0", "": "0", "nan": "0"})
+    )
+    return pd.to_numeric(cleaned, errors="coerce").fillna(0)
+
+def fetch_set_tables():
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        try:
+            context = browser.new_context(
+                user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+            )
+            page = context.new_page()
+            page.goto(NVDR_URL, wait_until="networkidle")
+            page.wait_for_selector("table", timeout=20000)
+            try:
+                page.get_by_text("All", exact=True).first.click(timeout=3000)
+                page.wait_for_timeout(1500)
+            except Exception:
+                pass
+            df_nvdr = find_stock_table(page.content())
+
+            page.goto(SHORT_URL, wait_until="networkidle")
+            page.wait_for_selector("table", timeout=20000)
+            df_short = find_stock_table(page.content())
+        finally:
+            browser.close()
+    return df_nvdr, df_short
+
+def main():
+    df_nvdr, df_short = fetch_set_tables()
+    sym_n = next(c for c in df_nvdr.columns if "Symbol" in c or "หลักทรัพย์" in c)
+    net_n = next(c for c in df_nvdr.columns if "Net" in c or "สุทธิ" in c)
+    pct_n = next((c for c in df_nvdr.columns if "%" in c), None)
+
+    nvdr_clean = pd.DataFrame({
+        "symbol": df_nvdr[sym_n].astype(str).str.strip(),
+        "nvdrNet": to_number(df_nvdr[net_n]).astype(int),
+        "nvdrPct": to_number(df_nvdr[pct_n]).round(2) if pct_n else 0.0,
+    })
+
+    sym_s = next(c for c in df_short.columns if "หลักทรัพย์" in c or "Symbol" in c)
+    vol_cands = [c for c in df_short.columns if ("ปริมาณ" in c or "Volume" in c) and "%" not in c]
+    vol_s = next((c for c in vol_cands if "ทั้งหมด" in c or "Total" in c), vol_cands[-1])
+    pct_s = next(c for c in df_short.columns if "%" in c)
+
+    short_clean = pd.DataFrame({
+        "symbol": df_short[sym_s].astype(str).str.strip(),
+        "shortVol": to_number(df_short[vol_s]).astype(int),
+        "shortPct": to_number(df_short[pct_s]).round(2),
+    })
+
+    merged = pd.merge(nvdr_clean, short_clean, on="symbol", how="outer").fillna(0)
+    merged = merged[~merged["symbol"].str.contains("รวม|Total|nan", case=False, na=False)]
+
+    bkk_tz = datetime.timezone(datetime.timedelta(hours=7))
+    now_bkk = datetime.datetime.now(bkk_tz)
+    thai_year = now_bkk.year + 543
+    updated_str = f"{now_bkk.strftime('%d/%m')}/{thai_year} {now_bkk.strftime('%H:%M')}"
+
+    payload = {
+        "updated_at": updated_str,
+        "stocks": merged.to_dict(orient="records"),
+    }
+    with open("data.json", "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=2)
+
+if __name__ == "__main__":
+    main()
