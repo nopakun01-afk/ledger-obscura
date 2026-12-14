@@ -1,5 +1,7 @@
 {
   "_note": "เกณฑ์สแกน ใช้ร่วมกันทั้ง scanner.py (LINE) และหน้าเว็บ แก้ที่ไฟล์นี้ที่เดียว | หน่วย ...M = ล้านบาท (ถ้าไม่มีข้อมูลราคา ระบบจะใช้ shareFallback ซึ่งหน่วยเป็นล้านหุ้น)",
+  "lineFormat": "text",
+  "_lineFormat": "text = ข้อความตัวอักษร แชร์ต่อได้ | flex = การ์ดสี | both = ส่งทั้งการ์ดและข้อความ",
   "thresholds": {
     "reboundShortMin": 5,
     "reboundNvdrMinM": 10,
