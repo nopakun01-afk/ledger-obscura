@@ -1,0 +1,28 @@
+name: Update SET Scanner Daily
+on:
+  schedule:
+    - cron: '30 1 * * 1-5'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          pip install pandas playwright lxml html5lib requests
+          playwright install chromium
+      - env:
+          LINE_CHANNEL_TOKEN: ${{ secrets.LINE_CHANNEL_TOKEN }}
+          LINE_TARGET_ID: ${{ secrets.LINE_TARGET_ID }}
+        run: python scanner.py
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add data.json
+          git commit -m "Update SET scan $(date +'%Y-%m-%d')" || exit 0
+          git push

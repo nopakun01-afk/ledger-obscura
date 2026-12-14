@@ -1,11 +1,15 @@
 import datetime
 import io
 import json
+import os
 import pandas as pd
+import requests
 from playwright.sync_api import sync_playwright
 
 NVDR_URL = "https://www.set.or.th/th/market/statistics/nvdr/trading-by-stock"
 SHORT_URL = "https://www.set.or.th/th/market/statistics/short-sales/total-short-sales"
+DASHBOARD_URL = "https://nopakun01-afk.github.io/ledger-obscura/"
+
 
 def flatten_columns(df):
     if isinstance(df.columns, pd.MultiIndex):
@@ -17,6 +21,7 @@ def flatten_columns(df):
         df.columns = [str(c).strip() for c in df.columns]
     return df
 
+
 def find_stock_table(html):
     for tbl in pd.read_html(io.StringIO(html)):
         tbl = flatten_columns(tbl)
@@ -24,6 +29,7 @@ def find_stock_table(html):
         if "Symbol" in joined or "หลักทรัพย์" in joined:
             return tbl
     raise ValueError("Stock table not found")
+
 
 def to_number(series):
     cleaned = (
@@ -34,6 +40,7 @@ def to_number(series):
         .replace({"-": "0", "": "0", "nan": "0"})
     )
     return pd.to_numeric(cleaned, errors="coerce").fillna(0)
+
 
 def fetch_set_tables():
     with sync_playwright() as p:
@@ -58,6 +65,49 @@ def fetch_set_tables():
         finally:
             browser.close()
     return df_nvdr, df_short
+
+
+def send_line_summary(merged, updated_str):
+    token = os.environ.get("LINE_CHANNEL_TOKEN", "").strip()
+    target_id = os.environ.get("LINE_TARGET_ID", "").strip()
+    if not token or not target_id:
+        print("LINE secrets not set; skipping LINE notification.")
+        return
+
+    rebound = (
+        merged[(merged["shortPct"] >= 5.0) & (merged["nvdrNet"] > 500000)]
+        .sort_values("nvdrNet", ascending=False)["symbol"]
+        .head(5)
+        .tolist()
+    )
+    accum = (
+        merged[(merged["nvdrNet"] > 1000000) & (merged["shortPct"] < 5.0)]
+        .sort_values("nvdrNet", ascending=False)["symbol"]
+        .head(5)
+        .tolist()
+    )
+    danger = (
+        merged[(merged["nvdrNet"] < -1000000) & (merged["shortPct"] >= 8.0)]
+        .sort_values("nvdrNet", ascending=True)["symbol"]
+        .head(5)
+        .tolist()
+    )
+
+    msg = (
+        f"📊 Ledger Obscura SET Scan ({updated_str})\n"
+        f"🚀 Rebound: {', '.join(rebound) or '-'}\n"
+        f"💎 Smart Money: {', '.join(accum) or '-'}\n"
+        f"⚠️ Distribution: {', '.join(danger) or '-'}\n"
+        f"🔗 ดูทั้งหมด: {DASHBOARD_URL}"
+    )
+    resp = requests.post(
+        "https://api.line.me/v2/bot/message/push",
+        headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+        json={"to": target_id, "messages": [{"type": "text", "text": msg}]},
+        timeout=15,
+    )
+    print("LINE API status:", resp.status_code)
+
 
 def main():
     df_nvdr, df_short = fetch_set_tables()
@@ -90,12 +140,12 @@ def main():
     thai_year = now_bkk.year + 543
     updated_str = f"{now_bkk.strftime('%d/%m')}/{thai_year} {now_bkk.strftime('%H:%M')}"
 
-    payload = {
-        "updated_at": updated_str,
-        "stocks": merged.to_dict(orient="records"),
-    }
+    payload = {"updated_at": updated_str, "stocks": merged.to_dict(orient="records")}
     with open("data.json", "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
+
+    send_line_summary(merged, updated_str)
+
 
 if __name__ == "__main__":
     main()
