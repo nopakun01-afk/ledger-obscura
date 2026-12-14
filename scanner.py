@@ -39,20 +39,39 @@ def is_symbol_series(s):
     vals = vals[(vals != "") & (vals != "-") & (vals.str.lower() != "nan")]
     if vals.empty:
         return False
-    return vals.str.contains(r"^[A-Za-z0-9&.-]{1,15}$", regex=True).mean() >= 0.5 and (
-        vals.str.contains(r"[A-Za-z]", regex=True).mean() >= 0.5
+    return (
+        vals.str.contains(r"^[A-Za-z0-9&._-]{1,20}$", regex=True).mean() >= 0.4
+        and vals.str.contains(r"[A-Za-z]", regex=True).mean() >= 0.4
     )
 
 
+def find_symbol_col(df):
+    bad_words = ("ปริมาณ", "มูลค่า", "Volume", "Value", "ซื้อ", "ขาย", "สุทธิ", "Buy", "Sell", "Net", "%")
+    for c in df.columns:
+        if ("Symbol" in c or "หลักทรัพย์" in c) and not any(w in c for w in bad_words):
+            if is_symbol_series(df[c]):
+                return c
+    for c in df.columns:
+        if is_symbol_series(df[c]):
+            return c
+    return None
+
+
 def find_stock_table(html):
+    tables = pd.read_html(io.StringIO(html))
     candidates = []
-    for tbl in pd.read_html(io.StringIO(html)):
+    for idx, tbl in enumerate(tables):
         tbl = flatten_columns(tbl)
-        if len(tbl) >= 5 and is_symbol_series(tbl.iloc[:, 0]):
-            candidates.append(tbl)
+        sym_col = find_symbol_col(tbl)
+        if len(tbl) >= 5 and sym_col is not None:
+            candidates.append((tbl, sym_col))
     if candidates:
-        return max(candidates, key=len)
-    raise ValueError("Stock table not found")
+        return max(candidates, key=lambda item: len(item[0]))
+    for idx, tbl in enumerate(tables):
+        tbl = flatten_columns(tbl)
+        print(f"Table {idx} shape={tbl.shape} cols={list(tbl.columns)}")
+        print(tbl.head(2))
+    raise ValueError(f"Stock table not found among {len(tables)} tables")
 
 
 def to_number(series):
@@ -66,10 +85,19 @@ def to_number(series):
     return pd.to_numeric(cleaned, errors="coerce").fillna(0)
 
 
-def load_set_page(page, url):
+def load_set_page(page, url, min_tables=1):
     page.goto(url, wait_until="domcontentloaded", timeout=60000)
-    page.wait_for_selector("table", timeout=45000)
-    page.wait_for_timeout(2000)
+    page.wait_for_selector("table tbody tr", timeout=45000)
+    if min_tables > 1:
+        try:
+            page.wait_for_function(
+                f"() => document.querySelectorAll('table').length >= {min_tables}",
+                timeout=15000,
+            )
+        except Exception:
+            pass
+    page.evaluate("window.scrollTo(0, document.body.scrollHeight / 2)")
+    page.wait_for_timeout(2500)
     for label in ("All", "ทั้งหมด"):
         try:
             btn = page.get_by_text(label, exact=True).first
@@ -94,11 +122,11 @@ def fetch_set_tables():
                 user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
             )
             page = context.new_page()
-            df_nvdr = load_set_page(page, NVDR_URL)
-            df_short = load_set_page(page, SHORT_URL)
+            df_nvdr, sym_n = load_set_page(page, NVDR_URL, min_tables=1)
+            df_short, sym_s = load_set_page(page, SHORT_URL, min_tables=2)
         finally:
             browser.close()
-    return df_nvdr, df_short
+    return df_nvdr, sym_n, df_short, sym_s
 
 
 def send_line_summary(merged, updated_str):
@@ -144,11 +172,10 @@ def send_line_summary(merged, updated_str):
 
 
 def main():
-    df_nvdr, df_short = fetch_set_tables()
-    print("NVDR columns:", list(df_nvdr.columns))
-    print("Short columns:", list(df_short.columns))
+    df_nvdr, sym_n, df_short, sym_s = fetch_set_tables()
+    print("NVDR columns:", list(df_nvdr.columns), "sym:", sym_n)
+    print("Short columns:", list(df_short.columns), "sym:", sym_s)
 
-    sym_n = df_nvdr.columns[0]
     net_cands = [c for c in df_nvdr.columns if "Net" in c or "สุทธิ" in c]
     net_n = next((c for c in net_cands if "ปริมาณ" in c or "Volume" in c or "หุ้น" in c or "Shares" in c), net_cands[0])
     pct_n = next((c for c in df_nvdr.columns if "%" in c), None)
@@ -159,7 +186,6 @@ def main():
         "nvdrPct": to_number(df_nvdr[pct_n]).round(2) if pct_n else 0.0,
     })
 
-    sym_s = df_short.columns[0]
     vol_cands = [
         c for c in df_short.columns
         if ("ปริมาณ" in c or "Volume" in c)
