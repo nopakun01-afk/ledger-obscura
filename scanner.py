@@ -1,7 +1,7 @@
 import datetime
-import io
 import json
 import os
+import re
 import pandas as pd
 import requests
 from playwright.sync_api import sync_playwright
@@ -10,82 +10,27 @@ NVDR_URL = "https://www.set.or.th/th/market/statistics/nvdr/trading-by-stock"
 SHORT_URL = "https://www.set.or.th/th/market/statistics/short-sales/total-short-sales"
 DASHBOARD_URL = "https://nopakun01-afk.github.io/ledger-obscura/"
 
-
-def flatten_columns(df):
-    if isinstance(df.columns, pd.MultiIndex):
-        raw_cols = [
-            " ".join(dict.fromkeys(str(l).strip() for l in col if "Unnamed" not in str(l)))
-            for col in df.columns
-        ]
-    else:
-        raw_cols = [str(c).strip() for c in df.columns]
-
-    seen = {}
-    unique_cols = []
-    for c in raw_cols:
-        name = c or "col"
-        if name in seen:
-            seen[name] += 1
-            unique_cols.append(f"{name} ({seen[name]})")
-        else:
-            seen[name] = 1
-            unique_cols.append(name)
-    df.columns = unique_cols
-    return df
+BAD_SYMBOLS = {"NVDR", "LOCAL", "TOTAL", "BUY", "SELL", "NET", "SYMBOL", "NAN", "NONE"}
 
 
-def is_symbol_series(s):
-    vals = s.dropna().astype(str).str.strip()
-    vals = vals[(vals != "") & (vals != "-") & (vals.str.lower() != "nan")]
-    if vals.empty:
+def is_valid_symbol(val):
+    s = str(val).strip()
+    if not s or s.upper() in BAD_SYMBOLS:
         return False
-    return (
-        vals.str.contains(r"^[A-Za-z0-9&._-]{1,20}$", regex=True).mean() >= 0.4
-        and vals.str.contains(r"[A-Za-z]", regex=True).mean() >= 0.4
-    )
+    return bool(re.match(r"^[A-Za-z0-9&._-]{1,15}$", s) and re.search(r"[A-Za-z]", s))
 
 
-def find_symbol_col(df):
-    bad_words = ("ปริมาณ", "มูลค่า", "Volume", "Value", "ซื้อ", "ขาย", "สุทธิ", "Buy", "Sell", "Net", "%")
-    for c in df.columns:
-        if ("Symbol" in c or "หลักทรัพย์" in c) and not any(w in c for w in bad_words):
-            if is_symbol_series(df[c]):
-                return c
-    for c in df.columns:
-        if is_symbol_series(df[c]):
-            return c
-    return None
+def parse_num(val):
+    s = str(val).replace(",", "").replace("%", "").strip()
+    if s in ("", "-", "nan", "None"):
+        return 0.0
+    try:
+        return float(s)
+    except ValueError:
+        return 0.0
 
 
-def find_stock_table(html):
-    tables = pd.read_html(io.StringIO(html))
-    candidates = []
-    for idx, tbl in enumerate(tables):
-        tbl = flatten_columns(tbl)
-        sym_col = find_symbol_col(tbl)
-        if len(tbl) >= 5 and sym_col is not None:
-            candidates.append((tbl, sym_col))
-    if candidates:
-        return max(candidates, key=lambda item: len(item[0]))
-    for idx, tbl in enumerate(tables):
-        tbl = flatten_columns(tbl)
-        print(f"Table {idx} shape={tbl.shape} cols={list(tbl.columns)}")
-        print(tbl.head(2))
-    raise ValueError(f"Stock table not found among {len(tables)} tables")
-
-
-def to_number(series):
-    cleaned = (
-        series.astype(str)
-        .str.replace(",", "", regex=False)
-        .str.replace("%", "", regex=False)
-        .str.strip()
-        .replace({"-": "0", "": "0", "nan": "0"})
-    )
-    return pd.to_numeric(cleaned, errors="coerce").fillna(0)
-
-
-def load_set_page(page, url, min_tables=1):
+def extract_table_rows(page, url, min_tables=1):
     page.goto(url, wait_until="domcontentloaded", timeout=60000)
     page.wait_for_selector("table tbody tr", timeout=45000)
     if min_tables > 1:
@@ -98,16 +43,92 @@ def load_set_page(page, url, min_tables=1):
             pass
     page.evaluate("window.scrollTo(0, document.body.scrollHeight / 2)")
     page.wait_for_timeout(2500)
+
     for label in ("All", "ทั้งหมด"):
         try:
             btn = page.get_by_text(label, exact=True).first
             if btn.is_visible(timeout=2000):
                 btn.click(timeout=3000)
-                page.wait_for_timeout(1500)
+                page.wait_for_timeout(2000)
                 break
         except Exception:
             pass
-    return find_stock_table(page.content())
+
+    tables = page.evaluate(
+        """() => Array.from(document.querySelectorAll('table')).map(tbl =>
+            Array.from(tbl.querySelectorAll('tbody tr')).map(tr =>
+                Array.from(tr.querySelectorAll('td')).map(td => td.innerText.trim())
+            ).filter(r => r.length >= 3)
+        )"""
+    )
+
+    best_rows = []
+    best_score = 0
+    for rows in tables:
+        score = sum(1 for r in rows if is_valid_symbol(r[0].splitlines()[0]))
+        if score > best_score:
+            best_score = score
+            best_rows = rows
+
+    if not best_rows:
+        raise ValueError(f"Stock table rows not found on {url} (tables={len(tables)})")
+    return best_rows
+
+
+def parse_nvdr_rows(rows):
+    records = []
+    for r in rows:
+        sym = r[0].splitlines()[0].strip()
+        if not is_valid_symbol(sym):
+            continue
+        # Flatten any multiline numbers inside cells after symbol
+        nums = []
+        for cell in r[1:]:
+            for part in re.split(r"[\s\n]+", cell.strip()):
+                if part:
+                    nums.append(part)
+        # SET NVDR order: BuyVol, SellVol, TotalVol, NetVol, BuyVal, SellVal, TotalVal, NetVal, %Total
+        net_vol = parse_num(nums[3]) if len(nums) >= 4 else parse_num(r[-1])
+        pct_val = parse_num(nums[8]) if len(nums) >= 9 else (parse_num(nums[-1]) if len(nums) >= 5 else 0.0)
+        records.append({
+            "symbol": sym,
+            "nvdrNet": int(round(net_vol)),
+            "nvdrPct": round(pct_val, 2),
+        })
+    df = pd.DataFrame(records).drop_duplicates(subset=["symbol"])
+    return df
+
+
+def parse_short_rows(rows):
+    records = []
+    for r in rows:
+        sym = r[0].splitlines()[0].strip()
+        if not is_valid_symbol(sym):
+            continue
+        # Short Volume cell may contain Local / NVDR / Total lines -> take last numeric value
+        vol_parts = [p for p in re.split(r"[\s\n]+", r[1].strip()) if p]
+        short_vol = parse_num(vol_parts[-1]) if vol_parts else 0.0
+
+        # Find % Short in remaining cells (prefer cell containing '%' or index 3)
+        short_pct = 0.0
+        for cell in r[2:5]:
+            if "%" in cell or re.match(r"^\d+(\.\d+)?$", cell.strip()):
+                # On SET Short Sales: r[2] is Value (Baht), r[3] is % Short
+                pass
+        if len(r) >= 4:
+            pct_parts = [p for p in re.split(r"[\s\n]+", r[3].strip()) if p]
+            short_pct = parse_num(pct_parts[-1]) if pct_parts else 0.0
+        elif len(r) == 3:
+            pct_parts = [p for p in re.split(r"[\s\n]+", r[2].strip()) if p]
+            short_pct = parse_num(pct_parts[-1]) if pct_parts else 0.0
+
+        records.append({
+            "symbol": sym,
+            "shortVol": int(round(short_vol)),
+            "shortPct": round(short_pct, 2),
+        })
+    df = pd.DataFrame(records).drop_duplicates(subset=["symbol"])
+    return df
 
 
 def fetch_set_tables():
@@ -119,14 +140,17 @@ def fetch_set_tables():
         try:
             context = browser.new_context(
                 locale="th-TH",
+                viewport={"width": 1440, "height": 900},
                 user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
             )
             page = context.new_page()
-            df_nvdr, sym_n = load_set_page(page, NVDR_URL, min_tables=1)
-            df_short, sym_s = load_set_page(page, SHORT_URL, min_tables=2)
+            nvdr_rows = extract_table_rows(page, NVDR_URL, min_tables=1)
+            short_rows = extract_table_rows(page, SHORT_URL, min_tables=2)
+            print("NVDR sample row:", nvdr_rows[0] if nvdr_rows else None)
+            print("Short sample row:", short_rows[0] if short_rows else None)
         finally:
             browser.close()
-    return df_nvdr, sym_n, df_short, sym_s
+    return parse_nvdr_rows(nvdr_rows), parse_short_rows(short_rows)
 
 
 def send_line_summary(merged, updated_str):
@@ -172,40 +196,13 @@ def send_line_summary(merged, updated_str):
 
 
 def main():
-    df_nvdr, sym_n, df_short, sym_s = fetch_set_tables()
-    print("NVDR columns:", list(df_nvdr.columns), "sym:", sym_n)
-    print("Short columns:", list(df_short.columns), "sym:", sym_s)
-
-    net_cands = [c for c in df_nvdr.columns if "Net" in c or "สุทธิ" in c]
-    net_n = next((c for c in net_cands if "ปริมาณ" in c or "Volume" in c or "หุ้น" in c or "Shares" in c), net_cands[0])
-    pct_n = next((c for c in df_nvdr.columns if "%" in c), None)
-
-    nvdr_clean = pd.DataFrame({
-        "symbol": df_nvdr[sym_n].astype(str).str.strip(),
-        "nvdrNet": to_number(df_nvdr[net_n]).astype(int),
-        "nvdrPct": to_number(df_nvdr[pct_n]).round(2) if pct_n else 0.0,
-    })
-
-    vol_cands = [
-        c for c in df_short.columns
-        if ("ปริมาณ" in c or "Volume" in c)
-        and "%" not in c
-        and "มูลค่า" not in c
-        and "Value" not in c
-        and "ยังไม่ได้ซื้อคืน" not in c
-        and "Outstanding" not in c
-    ]
-    vol_s = next((c for c in vol_cands if "ทั้งหมด" in c or "Total" in c), vol_cands[0] if vol_cands else df_short.columns[1])
-    pct_s = next(c for c in df_short.columns if "%" in c)
-
-    short_clean = pd.DataFrame({
-        "symbol": df_short[sym_s].astype(str).str.strip(),
-        "shortVol": to_number(df_short[vol_s]).astype(int),
-        "shortPct": to_number(df_short[pct_s]).round(2),
-    })
-
+    nvdr_clean, short_clean = fetch_set_tables()
     merged = pd.merge(nvdr_clean, short_clean, on="symbol", how="outer").fillna(0)
-    merged = merged[~merged["symbol"].str.contains("รวม|Total|nan", case=False, na=False)]
+    for col in ("nvdrNet", "shortVol"):
+        merged[col] = merged[col].astype(int)
+    for col in ("nvdrPct", "shortPct"):
+        merged[col] = merged[col].astype(float).round(2)
+
     print(f"Merged {len(merged)} symbols; sample: {merged['symbol'].head(5).tolist()}")
 
     bkk_tz = datetime.timezone(datetime.timedelta(hours=7))
