@@ -12,7 +12,7 @@
     "flowStreakMin": 3,
     "flowNvdr5MinM": 50,
     "fadeStreakMin": 3,
-    "fadeShortMin": 3,
+    "fadeOutPctMin": 0.3,
     "confirmVolRatio": 1.0,
     "minTradeValueM": 5
   },
