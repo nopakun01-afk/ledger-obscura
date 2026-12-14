@@ -13,21 +13,45 @@ DASHBOARD_URL = "https://nopakun01-afk.github.io/ledger-obscura/"
 
 def flatten_columns(df):
     if isinstance(df.columns, pd.MultiIndex):
-        df.columns = [
+        raw_cols = [
             " ".join(dict.fromkeys(str(l).strip() for l in col if "Unnamed" not in str(l)))
             for col in df.columns
         ]
     else:
-        df.columns = [str(c).strip() for c in df.columns]
+        raw_cols = [str(c).strip() for c in df.columns]
+
+    seen = {}
+    unique_cols = []
+    for c in raw_cols:
+        name = c or "col"
+        if name in seen:
+            seen[name] += 1
+            unique_cols.append(f"{name} ({seen[name]})")
+        else:
+            seen[name] = 1
+            unique_cols.append(name)
+    df.columns = unique_cols
     return df
 
 
+def is_symbol_series(s):
+    vals = s.dropna().astype(str).str.strip()
+    vals = vals[(vals != "") & (vals != "-") & (vals.str.lower() != "nan")]
+    if vals.empty:
+        return False
+    return vals.str.contains(r"^[A-Za-z0-9&.-]{1,15}$", regex=True).mean() >= 0.5 and (
+        vals.str.contains(r"[A-Za-z]", regex=True).mean() >= 0.5
+    )
+
+
 def find_stock_table(html):
+    candidates = []
     for tbl in pd.read_html(io.StringIO(html)):
         tbl = flatten_columns(tbl)
-        joined = " ".join(tbl.columns)
-        if "Symbol" in joined or "หลักทรัพย์" in joined:
-            return tbl
+        if len(tbl) >= 5 and is_symbol_series(tbl.iloc[:, 0]):
+            candidates.append(tbl)
+    if candidates:
+        return max(candidates, key=len)
     raise ValueError("Stock table not found")
 
 
@@ -40,26 +64,6 @@ def to_number(series):
         .replace({"-": "0", "": "0", "nan": "0"})
     )
     return pd.to_numeric(cleaned, errors="coerce").fillna(0)
-
-
-def is_symbol_series(s):
-    vals = s.dropna().astype(str).str.strip()
-    vals = vals[(vals != "") & (vals != "-") & (vals.str.lower() != "nan")]
-    if vals.empty:
-        return False
-    return vals.str.contains(r"[A-Za-z]", regex=True).mean() >= 0.5
-
-
-def find_symbol_col(df):
-    bad_words = ("ปริมาณ", "มูลค่า", "Volume", "Value", "ซื้อ", "ขาย", "สุทธิ", "Buy", "Sell", "Net", "%")
-    for c in df.columns:
-        if ("Symbol" in c or "หลักทรัพย์" in c) and not any(w in c for w in bad_words):
-            if is_symbol_series(df[c]):
-                return c
-    for c in df.columns:
-        if is_symbol_series(df[c]):
-            return c
-    return df.columns[0]
 
 
 def load_set_page(page, url):
@@ -144,7 +148,7 @@ def main():
     print("NVDR columns:", list(df_nvdr.columns))
     print("Short columns:", list(df_short.columns))
 
-    sym_n = find_symbol_col(df_nvdr)
+    sym_n = df_nvdr.columns[0]
     net_cands = [c for c in df_nvdr.columns if "Net" in c or "สุทธิ" in c]
     net_n = next((c for c in net_cands if "ปริมาณ" in c or "Volume" in c or "หุ้น" in c or "Shares" in c), net_cands[0])
     pct_n = next((c for c in df_nvdr.columns if "%" in c), None)
@@ -155,9 +159,17 @@ def main():
         "nvdrPct": to_number(df_nvdr[pct_n]).round(2) if pct_n else 0.0,
     })
 
-    sym_s = find_symbol_col(df_short)
-    vol_cands = [c for c in df_short.columns if ("ปริมาณ" in c or "Volume" in c) and "%" not in c and "มูลค่า" not in c and "Value" not in c]
-    vol_s = next((c for c in vol_cands if "ทั้งหมด" in c or "Total" in c), vol_cands[-1] if vol_cands else df_short.columns[1])
+    sym_s = df_short.columns[0]
+    vol_cands = [
+        c for c in df_short.columns
+        if ("ปริมาณ" in c or "Volume" in c)
+        and "%" not in c
+        and "มูลค่า" not in c
+        and "Value" not in c
+        and "ยังไม่ได้ซื้อคืน" not in c
+        and "Outstanding" not in c
+    ]
+    vol_s = next((c for c in vol_cands if "ทั้งหมด" in c or "Total" in c), vol_cands[0] if vol_cands else df_short.columns[1])
     pct_s = next(c for c in df_short.columns if "%" in c)
 
     short_clean = pd.DataFrame({
