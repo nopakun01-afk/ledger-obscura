@@ -41,9 +41,6 @@
             </div>
             <div class="admin-only flex flex-wrap items-center gap-2.5">
                 <span class="rounded-md bg-amber-500/15 px-2 py-1 text-xs font-semibold text-amber-300">โหมดผู้ดูแล</span>
-                <a href="https://github.com/nopakun01-afk/ledger-obscura/edit/main/watchlist.txt" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-lg border border-yellow-500/40 bg-yellow-500/10 px-3.5 py-2 text-sm font-medium text-yellow-200 hover:bg-yellow-500/20">
-                    <i data-lucide="star" class="h-4 w-4 text-yellow-400"></i> แก้ Watchlist
-                </a>
                 <a href="https://github.com/nopakun01-afk/ledger-obscura/edit/main/config.json" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-800 px-3.5 py-2 text-sm font-medium text-slate-200 hover:bg-slate-700">
                     <i data-lucide="settings" class="h-4 w-4 text-sky-400"></i> แก้เกณฑ์ LINE
                 </a>
@@ -240,27 +237,105 @@
                 <div class="flex-1 overflow-x-auto">${inner}</div></div>`;
         }
 
+        const REPO_API = "https://api.github.com/repos/nopakun01-afk/ledger-obscura/contents/watchlist.txt";
+        const TOKEN_KEY = "lo_gh_token";
+        const getToken = () => { try { return localStorage.getItem(TOKEN_KEY) || ""; } catch (e) { return ""; } };
+        const setToken = v => { try { v ? localStorage.setItem(TOKEN_KEY, v) : localStorage.removeItem(TOKEN_KEY); } catch (e) {} };
+        const watchEdit = { open: false, dirty: false, saving: false, showToken: false, msg: "" };
+
+        function renderWatchEditor() {
+            if (!IS_ADMIN || !watchEdit.open) return "";
+            const tokenForm = watchEdit.showToken ? `
+                <div class="mt-3 rounded-lg border border-yellow-500/30 bg-slate-950 p-3 text-[11px] leading-relaxed text-slate-300">
+                    <p class="mb-1 font-semibold text-yellow-300">ตั้งค่าครั้งแรก (ทำครั้งเดียวต่อเครื่อง)</p>
+                    <p>1. เปิด <a class="text-sky-300 underline" target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new">หน้าสร้าง token ของ GitHub</a></p>
+                    <p>2. Repository access → <b>Only select repositories</b> → เลือก <b>ledger-obscura</b></p>
+                    <p>3. Permissions → Repository → <b>Contents: Read and write</b> → กด Generate token</p>
+                    <p class="mb-2">4. คัดลอก token มาวางด้านล่าง (เก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น)</p>
+                    <div class="flex gap-2">
+                        <input id="tokenInput" type="password" placeholder="github_pat_..." class="flex-1 rounded border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-slate-100 focus:border-yellow-500 focus:outline-none">
+                        <button data-wl="saveToken" class="rounded bg-yellow-600 px-3 py-1 text-xs font-semibold text-white hover:bg-yellow-500">บันทึก token</button>
+                    </div>
+                </div>` : "";
+            return `<div class="mt-4 border-t border-slate-800 pt-3">
+                <div class="flex gap-2">
+                    <input id="watchAddInput" type="text" placeholder="พิมพ์ชื่อหุ้น เช่น KBANK" class="flex-1 rounded border border-slate-700 bg-slate-950 px-2 py-1.5 text-xs uppercase text-slate-100 placeholder-slate-500 focus:border-yellow-500 focus:outline-none">
+                    <button data-wl="add" class="rounded border border-yellow-500/40 bg-yellow-500/10 px-3 py-1.5 text-xs font-semibold text-yellow-200 hover:bg-yellow-500/20">+ เพิ่ม</button>
+                </div>
+                <div class="mt-2 flex items-center justify-between gap-2">
+                    <span class="text-[11px] ${watchEdit.dirty ? "text-amber-300" : "text-slate-500"}">${watchEdit.msg || (watchEdit.dirty ? "มีการแก้ไขที่ยังไม่บันทึก" : "กด ✕ เพื่อลบ · บันทึกแล้วมีผลกับ LINE รอบถัดไป")}</span>
+                    <div class="flex gap-2">
+                        ${getToken() ? `<button data-wl="forget" class="text-[11px] text-slate-500 underline hover:text-slate-300">ลบ token</button>` : ""}
+                        <button data-wl="save" ${watchEdit.saving ? "disabled" : ""} class="rounded bg-yellow-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-yellow-500 disabled:opacity-50">${watchEdit.saving ? "กำลังบันทึก…" : "💾 บันทึก Watchlist"}</button>
+                    </div>
+                </div>${tokenForm}</div>`;
+        }
+
         function renderWatchCard(t) {
-            const rows = state.stocks.filter(s => state.watch.has(s.symbol));
-            const missing = [...state.watch].filter(w => !state.stocks.some(s => s.symbol === w));
-            const body = !state.watch.size
+            const list = [...state.watch];
+            const bySym = Object.fromEntries(state.stocks.map(s => [s.symbol, s]));
+            const del = sym => IS_ADMIN && watchEdit.open ? `<button data-wl="remove" data-sym="${sym}" title="ลบ ${sym}" class="ml-1 rounded px-1 text-slate-500 hover:bg-rose-500/20 hover:text-rose-300">✕</button>` : "";
+            const body = !list.length
                 ? `<p class="py-6 text-center text-xs text-slate-500">ยังไม่มีหุ้นใน Watchlist</p>`
                 : `<table class="w-full border-collapse text-xs num"><thead><tr class="border-b border-slate-800 text-slate-400">
                     <th class="py-2 pr-2 text-left font-medium">หุ้น</th><th class="py-2 px-1 text-left font-medium">สถานะ</th>
                     <th class="py-2 px-1 text-right font-medium">NVDR (${unit()})</th><th class="py-2 px-1 text-right font-medium">% Short</th></tr></thead><tbody>
-                    ${rows.map(s => `<tr class="border-b border-slate-800/70 last:border-0">
-                        <td class="py-2 pr-2 font-bold text-yellow-300">${s.symbol}</td>
-                        <td class="py-2 px-1">${tagBadges(s._tags) || '<span class="text-slate-500">—</span>'}</td>
-                        <td class="py-2 px-1 text-right">${fmtM(nvdrM(s))}</td><td class="py-2 px-1 text-right">${(s.shortPct || 0).toFixed(2)}</td></tr>`).join("")}
-                    ${missing.map(m => `<tr><td class="py-2 pr-2 font-bold text-slate-500">${m}</td><td colspan="3" class="py-2 px-1 text-slate-500">ไม่มีข้อมูล NVDR/Short วันนี้</td></tr>`).join("")}
+                    ${list.map(sym => { const s = bySym[sym]; return s
+                        ? `<tr class="border-b border-slate-800/70 last:border-0">
+                            <td class="whitespace-nowrap py-2 pr-2 font-bold text-yellow-300">${sym}${del(sym)}</td>
+                            <td class="py-2 px-1">${tagBadges(s._tags) || '<span class="text-slate-500">—</span>'}</td>
+                            <td class="py-2 px-1 text-right">${fmtM(nvdrM(s))}</td><td class="py-2 px-1 text-right">${(s.shortPct || 0).toFixed(2)}</td></tr>`
+                        : `<tr class="border-b border-slate-800/70 last:border-0"><td class="whitespace-nowrap py-2 pr-2 font-bold text-slate-500">${sym}${del(sym)}</td><td colspan="3" class="py-2 px-1 text-slate-500">ไม่มีข้อมูล NVDR/Short วันนี้</td></tr>`; }).join("")}
                    </tbody></table>`;
-            return `<div class="flex flex-col rounded-xl border border-yellow-500/20 bg-slate-900 p-5 shadow-lg">
+            return `<div id="watchCard" class="flex flex-col rounded-xl border border-yellow-500/20 bg-slate-900 p-5 shadow-lg">
                 <div class="mb-1 flex items-center justify-between">
                     <h2 class="flex items-center gap-2 text-base font-bold text-yellow-400"><i data-lucide="star" class="h-4 w-4"></i>Watchlist</h2>
-                    <span class="rounded-full px-2.5 py-0.5 text-xs font-semibold ${C.yellow.soft}">${state.watch.size}</span>
+                    <div class="flex items-center gap-2">
+                        ${IS_ADMIN ? `<button data-wl="toggle" class="rounded-md border px-2.5 py-1 text-xs font-semibold ${watchEdit.open ? "border-yellow-500 bg-yellow-500/20 text-yellow-200" : "border-slate-700 bg-slate-800 text-slate-300 hover:bg-slate-700"}">${watchEdit.open ? "✓ เสร็จ" : "✏️ แก้ไข"}</button>` : ""}
+                        <span class="rounded-full px-2.5 py-0.5 text-xs font-semibold ${C.yellow.soft}">${state.watch.size}</span>
+                    </div>
                 </div>
-                <p class="mb-4 text-xs text-slate-400">หุ้นที่ติดตามเป็นพิเศษ และสถานะสแกนวันนี้${IS_ADMIN ? ' · <a class="text-yellow-300 underline" target="_blank" rel="noopener" href="https://github.com/nopakun01-afk/ledger-obscura/edit/main/watchlist.txt">✏️ แก้รายชื่อ</a>' : ""}</p>
-                <div class="flex-1 overflow-x-auto">${body}</div></div>`;
+                <p class="mb-4 text-xs text-slate-400">หุ้นที่ติดตามเป็นพิเศษ และสถานะสแกนวันนี้</p>
+                <div class="flex-1 overflow-x-auto">${body}</div>${renderWatchEditor()}</div>`;
+        }
+
+        function addWatch() {
+            const el = document.getElementById("watchAddInput");
+            const syms = (el?.value || "").toUpperCase().split(/[\s,]+/).filter(Boolean);
+            const bad = syms.filter(x => !/^[A-Z0-9&.\-]{1,15}$/.test(x));
+            if (bad.length) { showToast(`ชื่อหุ้นไม่ถูกต้อง: ${bad.join(", ")}`); return; }
+            const added = syms.filter(x => !state.watch.has(x));
+            if (!added.length) return;
+            added.forEach(x => state.watch.add(x));
+            watchEdit.dirty = true; watchEdit.msg = "";
+            renderAll();
+            const unknown = added.filter(x => !state.stocks.some(s => s.symbol === x));
+            if (unknown.length) showToast(`เพิ่มแล้ว (วันนี้ยังไม่มีข้อมูล ${unknown.join(", ")} — ตรวจชื่อหุ้นอีกครั้ง)`);
+            document.getElementById("watchAddInput")?.focus();
+        }
+
+        async function saveWatchlist() {
+            const token = getToken();
+            if (!token) { watchEdit.showToken = true; renderAll(); document.getElementById("tokenInput")?.focus(); return; }
+            watchEdit.saving = true; watchEdit.msg = ""; renderAll();
+            const headers = { Authorization: "Bearer " + token, Accept: "application/vnd.github+json" };
+            try {
+                const cur = await fetch(REPO_API + "?ref=main&t=" + Date.now(), { headers, cache: "no-store" });
+                if (cur.status === 401 || cur.status === 403) throw new Error("token");
+                const sha = cur.ok ? (await cur.json()).sha : undefined;
+                const text = "# Watchlist — ใส่ชื่อหุ้นบรรทัดละ 1 ตัว (บรรทัดที่ขึ้นต้นด้วย # จะถูกข้าม)\n# แก้จากหน้า Dashboard (?admin=1) หรือแก้ไฟล์นี้ตรง ๆ ก็ได้ มีผลตั้งแต่รอบสแกนถัดไป\n" + [...state.watch].join("\n") + "\n";
+                const content = btoa(unescape(encodeURIComponent(text)));
+                const put = await fetch(REPO_API, { method: "PUT", headers, body: JSON.stringify({ message: "Update watchlist from dashboard", content, sha, branch: "main" }) });
+                if (put.status === 401 || put.status === 403) throw new Error("token");
+                if (!put.ok) throw new Error("HTTP " + put.status);
+                watchEdit.dirty = false; watchEdit.showToken = false;
+                watchEdit.msg = "✅ บันทึกแล้ว · มีผลกับ LINE รอบถัดไป";
+                showToast("บันทึก Watchlist เรียบร้อย");
+            } catch (e) {
+                if (e.message === "token") { watchEdit.showToken = true; watchEdit.msg = "token ใช้ไม่ได้หรือไม่มีสิทธิ์เขียน กรุณาใส่ token ใหม่"; }
+                else watchEdit.msg = "บันทึกไม่สำเร็จ (" + e.message + ") ลองใหม่อีกครั้ง";
+            }
+            watchEdit.saving = false; renderAll();
         }
 
         function tagBadges(tags) {
@@ -444,6 +519,19 @@
                 state.sortKey = k; renderAll();
             });
             document.getElementById("searchInput").addEventListener("input", e => { state.search = e.target.value; renderAll(); });
+            const cards = document.getElementById("bucketCards");
+            cards.addEventListener("click", e => {
+                const btn = e.target.closest("[data-wl]"); if (!btn) return;
+                const act = btn.dataset.wl;
+                if (act === "toggle") { watchEdit.open = !watchEdit.open; renderAll(); if (watchEdit.open) document.getElementById("watchAddInput")?.focus(); }
+                else if (act === "add") addWatch();
+                else if (act === "remove") { state.watch.delete(btn.dataset.sym); watchEdit.dirty = true; watchEdit.msg = ""; renderAll(); }
+                else if (act === "save") saveWatchlist();
+                else if (act === "saveToken") { const v = document.getElementById("tokenInput")?.value.trim(); if (!v) return; setToken(v); watchEdit.showToken = false; saveWatchlist(); }
+                else if (act === "forget") { setToken(""); watchEdit.msg = "ลบ token ออกจากเครื่องนี้แล้ว"; renderAll(); }
+            });
+            cards.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "watchAddInput") addWatch(); });
+            window.addEventListener("beforeunload", e => { if (watchEdit.dirty) { e.preventDefault(); e.returnValue = ""; } });
 
             const modal = document.getElementById("importModal");
             document.getElementById("openImportModalBtn").addEventListener("click", () => modal.classList.replace("hidden", "flex"));
