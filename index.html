@@ -116,7 +116,9 @@
     </div>
 
     <script>
-        const IS_ADMIN = new URLSearchParams(location.search).has("admin");
+        // Admin mode lives at /admin/ (protected by Cloudflare Access). ?admin=1 is no longer accepted.
+        const IS_ADMIN = /\/admin\/?$/.test(location.pathname);
+        const BASE = location.pathname.replace(/admin\/?$/, "").replace(/[^/]*$/, "");
         if (IS_ADMIN) document.body.classList.add("is-admin");
 
         const DEFAULT_CONFIG = {
@@ -326,7 +328,7 @@
                 const cur = await fetch(REPO_API + "?ref=main&t=" + Date.now(), { headers, cache: "no-store" });
                 if (cur.status === 401 || cur.status === 403) throw new Error("token");
                 const sha = cur.ok ? (await cur.json()).sha : undefined;
-                const text = "# Watchlist — ใส่ชื่อหุ้นบรรทัดละ 1 ตัว (บรรทัดที่ขึ้นต้นด้วย # จะถูกข้าม)\n# แก้จากหน้า Dashboard (?admin=1) หรือแก้ไฟล์นี้ตรง ๆ ก็ได้ มีผลตั้งแต่รอบสแกนถัดไป\n" + [...state.watch].join("\n") + "\n";
+                const text = "# Watchlist — ใส่ชื่อหุ้นบรรทัดละ 1 ตัว (บรรทัดที่ขึ้นต้นด้วย # จะถูกข้าม)\n# แก้จากหน้า Dashboard (/admin/) หรือแก้ไฟล์นี้ตรง ๆ ก็ได้ มีผลตั้งแต่รอบสแกนถัดไป\n" + [...state.watch].join("\n") + "\n";
                 const content = btoa(unescape(encodeURIComponent(text)));
                 const put = await fetch(REPO_API, { method: "PUT", headers, body: JSON.stringify({ message: "Update watchlist from dashboard", content, sha, branch: "main" }) });
                 if (put.status === 401 || put.status === 403) throw new Error("token");
@@ -485,11 +487,11 @@
 
         async function getWatchlist() {
             try {
-                const r = await fetch("./watchlist.txt?t=" + Date.now());
+                const r = await fetch(BASE + "watchlist.txt?t=" + Date.now());
                 if (r.ok) return (await r.text()).split(/\r?\n/).map(l => l.split("#")[0]).join(" ")
                     .split(/[\s,]+/).map(x => x.trim().toUpperCase()).filter(Boolean);
             } catch (e) {}
-            const j = await getJSON("./watchlist.json");
+            const j = await getJSON(BASE + "watchlist.json");
             return j && Array.isArray(j.symbols) ? j.symbols.map(x => String(x).toUpperCase()) : [];
         }
 
@@ -498,7 +500,7 @@
         }
 
         document.addEventListener("DOMContentLoaded", async () => {
-            const [data, cfg, wl] = await Promise.all([getJSON("./data.json"), getJSON("./config.json"), getWatchlist()]);
+            const [data, cfg, wl] = await Promise.all([getJSON(BASE + "data.json"), getJSON(BASE + "config.json"), getWatchlist()]);
             if (cfg) state.config = cfg;
             state.watch = new Set(wl);
             if (data && Array.isArray(data.stocks)) { state.stocks = data.stocks; state.meta = data; }
