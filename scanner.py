@@ -194,12 +194,20 @@ def parse_short_rows(rows):
         short_pct = parse_num(r[3])
         if short_pct > 100:
             raise ValueError(f"Short % out of range for {sym}: {r} (table layout changed?)")
+        out_parts = split_parts(r[4]) if len(r) >= 6 else []
+        out_pct = parse_num(r[5]) if len(r) >= 6 else 0.0
+        if out_pct > 100:
+            raise ValueError(f"Short interest % out of range for {sym}: {r} (table layout changed?)")
         records.append({
             "symbol": sym,
             "shortVol": int(round(parse_num(vol_parts[-1]) if vol_parts else 0.0)),
             "shortPct": round(short_pct, 2),
+            # Short interest: outstanding (not yet covered) short shares at day end, and % of paid-up shares
+            "shortOutVol": int(round(parse_num(out_parts[-1]) if out_parts else 0.0)),
+            "shortOutPct": round(out_pct, 2),
         })
-    return pd.DataFrame(records, columns=["symbol", "shortVol", "shortPct"]).drop_duplicates(subset=["symbol"])
+    cols = ["symbol", "shortVol", "shortPct", "shortOutVol", "shortOutPct"]
+    return pd.DataFrame(records, columns=cols).drop_duplicates(subset=["symbol"])
 
 
 def fetch_set_tables():
@@ -260,12 +268,15 @@ def fetch_prices(symbols, data_date):
                 vol = float(last["Volume"] or 0)
                 prior_vol = sub["Volume"].iloc[-6:-1]
                 avg5 = float(prior_vol.mean()) if len(prior_vol) else 0.0
+                vol20 = sub["Volume"].iloc[-20:]
+                avg20 = float(vol20.mean()) if len(vol20) else 0.0
                 close = float(last["Close"])
                 out[tickers[t]] = {
                     "close": round(close, 2),
                     "chgPct": round((close / float(prev["Close"]) - 1) * 100, 2) if prev["Close"] else None,
                     "volume": int(vol),
                     "volRatio": round(vol / avg5, 2) if avg5 > 0 else None,
+                    "avgVol20": int(avg20),
                     "tradeValueM": round(vol * close / 1e6, 2),
                     "priceDate": sub.index[-1].date().isoformat(),
                 }
@@ -304,7 +315,7 @@ def add_multiday_metrics(stocks, history):
         fade = 0
         for i in range(len(series) - 1, 0, -1):
             cur, prev = series[i], series[i - 1]
-            if cur and prev and prev.get("shortPct", 0) > 0 and cur.get("shortPct", 0) < prev["shortPct"]:
+            if cur and prev and prev.get("shortOutVol", 0) > 0 and cur.get("shortOutVol", 0) < prev["shortOutVol"]:
                 fade += 1
             else:
                 break
@@ -320,6 +331,7 @@ def add_multiday_metrics(stocks, history):
             "nvdr5": int(nvdr5),
             "nvdr5ValueM": r2(val5),
             "prevShortPct": prev.get("shortPct") if prev else None,
+            "fadeFromOutPct": series[-1 - fade].get("shortOutPct") if fade and series[-1 - fade] else None,
             "prevTags": prev.get("tags", []) if prev else [],
         })
 
@@ -351,7 +363,7 @@ def classify(s, t, basis):
             tags.append("danger")
     if n5 is not None and s["nvdrStreak"] >= t["flowStreakMin"] and n5 > t["flowNvdr5MinM"]:
         tags.append("flow")
-    if s["shortFadeStreak"] >= t["fadeStreakMin"] and (s.get("prevShortPct") or 0) >= t["fadeShortMin"]:
+    if s["shortFadeStreak"] >= t["fadeStreakMin"] and (s.get("fadeFromOutPct") or 0) >= t["fadeOutPctMin"]:
         tags.append("fade")
     return tags
 
@@ -370,7 +382,10 @@ def build_stocks(merged, prices, history, cfg):
     stocks = []
     for rec in merged.to_dict(orient="records"):
         p = prices.get(rec["symbol"], {})
-        s = {**rec, **{k: p.get(k) for k in ("close", "chgPct", "volume", "volRatio", "tradeValueM")}}
+        s = {**rec, **{k: p.get(k) for k in ("close", "chgPct", "volume", "volRatio", "tradeValueM", "avgVol20")}}
+        # Days to cover = outstanding short shares / average daily volume (20 days)
+        s["daysToCover"] = (round(s["shortOutVol"] / s["avgVol20"], 2)
+                            if s.get("avgVol20") and s.get("shortOutVol") else None)
         s["nvdrValueM"] = r2(s["nvdrNet"] * s["close"] / 1e6) if s.get("close") is not None else None
         liquid = s.get("tradeValueM") is None or s["tradeValueM"] >= t["minTradeValueM"]
         s["eligible"] = (not is_derivative(s["symbol"])) and liquid
@@ -397,7 +412,10 @@ def bucket_lists(stocks, basis):
         elif b == "flow":
             rows.sort(key=lambda s: -(nvdr5_metric(s, basis) or 0))
         elif b == "fade":
-            rows.sort(key=lambda s: (-s["shortFadeStreak"], -(s.get("prevShortPct") or 0)))
+            rows.sort(key=lambda s: (-s["shortFadeStreak"], -(s.get("fadeFromOutPct") or 0)))
+        elif b == "rebound":
+            # price-confirmed first, then the most crowded shorts (days to cover), then NVDR size
+            rows.sort(key=lambda s: (not s["confirmed"], -(s.get("daysToCover") or 0), -key(s)))
         else:
             # price-confirmed first, then by NVDR size
             rows.sort(key=lambda s: (not s["confirmed"], -key(s)))
@@ -418,14 +436,21 @@ def row_detail(s, bucket, basis):
     if bucket == "flow":
         parts = [f"ซื้อ {s['nvdrStreak']} วันติด", f"5วัน {fmt_m(nvdr5_metric(s, basis), unit)}"]
     elif bucket == "fade":
-        parts = [f"S {s.get('prevShortPct') or 0:.1f}→{s['shortPct']:.1f}%", f"ลด {s['shortFadeStreak']} วัน"]
+        parts = [f"SI {s.get('fadeFromOutPct') or 0:.2f}→{s.get('shortOutPct') or 0:.2f}%", f"ลด {s['shortFadeStreak']} วัน", fmt_dtc(s)]
     else:
         parts = [f"NVDR {fmt_m(nvdr_metric(s, basis), unit)}", f"S {s['shortPct']:.1f}%"]
+        if bucket in ("rebound", "danger"):
+            parts += [f"SI {s.get('shortOutPct') or 0:.2f}%", fmt_dtc(s)]
     if s.get("chgPct") is not None:
         parts.append(f"{s['chgPct']:+.1f}%")
     if bucket in ("rebound", "accum") and s["confirmed"]:
         parts.append("✅")
-    return " · ".join(parts)
+    return " · ".join(p for p in parts if p)
+
+
+def fmt_dtc(s):
+    d = s.get("daysToCover")
+    return f"DTC {d:.1f}d" if d is not None else ""
 
 
 def flex_text(text, **kw):
@@ -462,7 +487,7 @@ def build_flex(lists, stocks, watch, basis, cfg, date_str, history_days):
             tag_icons = "".join(icons[x] for x in s["tags"]) or "—"
             body.append({"type": "box", "layout": "horizontal", "margin": "sm", "contents": [
                 flex_text(s["symbol"], weight="bold", size="sm", flex=3),
-                flex_text(f"{tag_icons}  NVDR {fmt_m(nvdr_metric(s, basis), unit)} · S {s['shortPct']:.1f}%",
+                flex_text(f"{tag_icons}  NVDR {fmt_m(nvdr_metric(s, basis), unit)} · S {s['shortPct']:.1f}% · SI {s.get('shortOutPct') or 0:.2f}%",
                           size="xs", color="#475569", flex=7, align="end"),
             ]})
 
@@ -521,7 +546,7 @@ def build_rich_text(lists, stocks, watch, basis, cfg, date_str, history_days):
         out.append("⭐ Watchlist")
         for s in wl:
             tag_icons = "".join(icons[x] for x in s["tags"]) or "–"
-            out.append(f"• {s['symbol']} {tag_icons}  NVDR {fmt_m(nvdr_metric(s, basis), unit)} · S {s['shortPct']:.1f}%")
+            out.append(f"• {s['symbol']} {tag_icons}  NVDR {fmt_m(nvdr_metric(s, basis), unit)} · S {s['shortPct']:.1f}% · SI {s.get('shortOutPct') or 0:.2f}%")
         missing = sorted(watch - {s["symbol"] for s in stocks})
         if missing:
             out.append(f"  (ไม่มีข้อมูลวันนี้: {', '.join(missing)})")
@@ -530,8 +555,9 @@ def build_rich_text(lists, stocks, watch, basis, cfg, date_str, history_days):
     if history_days < 3:
         out.append(f"📈 สูตรสะสมหลายวัน: กำลังเก็บข้อมูล {history_days}/3 วัน")
     out.append("✅ = ราคาบวก + วอลุ่มเกินค่าเฉลี่ย 5 วัน | 🆕 = เพิ่งเข้าเงื่อนไขวันนี้")
+    out.append("S = % Short ของมูลค่าซื้อขายวันนั้น | SI = Short คงค้าง % ของหุ้นชำระแล้ว | DTC = Short คงค้าง ÷ วอลุ่มเฉลี่ย 20 วัน")
     out.append(f"🔗 ดูทั้งหมด: {DASHBOARD_URL}")
-    out.append("ข้อมูลเพื่อการศึกษา ไม่ใช่คำแนะนำการลงทุน")
+    out.append("ข้อมูลเพื่อการศึกษา ไม่ใช่คำแนะนำการลงทุน | ผู้จัดทำอาจมีสถานะในหลักทรัพย์ที่กล่าวถึง")
     return "\n".join(out)[:4900]
 
 
@@ -595,9 +621,9 @@ def run():
         data_date = now_bkk.date()
 
     merged = pd.merge(nvdr_clean, short_clean, on="symbol", how="outer").fillna(0)
-    for col in ("nvdrNet", "shortVol"):
+    for col in ("nvdrNet", "shortVol", "shortOutVol"):
         merged[col] = merged[col].astype(int)
-    for col in ("nvdrPct", "shortPct"):
+    for col in ("nvdrPct", "shortPct", "shortOutPct"):
         merged[col] = merged[col].astype(float).round(2)
 
     scan_syms = [s for s in merged["symbol"] if not is_derivative(s)]
@@ -612,7 +638,7 @@ def run():
 
     # snapshot for multi-day formulas
     os.makedirs(HISTORY_DIR, exist_ok=True)
-    keep = ("symbol", "nvdrNet", "nvdrPct", "shortVol", "shortPct", "close", "tags")
+    keep = ("symbol", "nvdrNet", "nvdrPct", "shortVol", "shortPct", "shortOutVol", "shortOutPct", "close", "tags")
     with open(os.path.join(HISTORY_DIR, f"{data_date.isoformat()}.json"), "w", encoding="utf-8") as f:
         json.dump({"date": data_date.isoformat(), "stocks": [{k: s.get(k) for k in keep} for s in stocks]},
                   f, ensure_ascii=False)
