@@ -1,0 +1,4 @@
+{
+  "_note": "ใส่ชื่อหุ้นที่ต้องการติดตามเป็นพิเศษ เช่น [\"AOT\", \"CPALL\", \"BDMS\"] จะแสดงในการ์ด Watchlist ทั้งใน LINE และหน้าเว็บ",
+  "symbols": ["AOT", "CPALL", "ADVANC", "BDMS", "PTT"]
+}
