@@ -41,6 +41,12 @@
             </div>
             <div class="admin-only flex flex-wrap items-center gap-2.5">
                 <span class="rounded-md bg-amber-500/15 px-2 py-1 text-xs font-semibold text-amber-300">โหมดผู้ดูแล</span>
+                <a href="https://github.com/nopakun01-afk/ledger-obscura/edit/main/watchlist.txt" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-lg border border-yellow-500/40 bg-yellow-500/10 px-3.5 py-2 text-sm font-medium text-yellow-200 hover:bg-yellow-500/20">
+                    <i data-lucide="star" class="h-4 w-4 text-yellow-400"></i> แก้ Watchlist
+                </a>
+                <a href="https://github.com/nopakun01-afk/ledger-obscura/edit/main/config.json" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-800 px-3.5 py-2 text-sm font-medium text-slate-200 hover:bg-slate-700">
+                    <i data-lucide="settings" class="h-4 w-4 text-sky-400"></i> แก้เกณฑ์ LINE
+                </a>
                 <button id="openImportModalBtn" type="button" class="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-800 px-3.5 py-2 text-sm font-medium text-slate-200 hover:bg-slate-700">
                     <i data-lucide="upload" class="h-4 w-4 text-sky-400"></i> นำเข้าข้อมูล (CSV/JSON)
                 </button>
@@ -238,7 +244,7 @@
             const rows = state.stocks.filter(s => state.watch.has(s.symbol));
             const missing = [...state.watch].filter(w => !state.stocks.some(s => s.symbol === w));
             const body = !state.watch.size
-                ? `<p class="py-6 text-center text-xs text-slate-500">ยังไม่มีหุ้นใน watchlist.json</p>`
+                ? `<p class="py-6 text-center text-xs text-slate-500">ยังไม่มีหุ้นใน Watchlist</p>`
                 : `<table class="w-full border-collapse text-xs num"><thead><tr class="border-b border-slate-800 text-slate-400">
                     <th class="py-2 pr-2 text-left font-medium">หุ้น</th><th class="py-2 px-1 text-left font-medium">สถานะ</th>
                     <th class="py-2 px-1 text-right font-medium">NVDR (${unit()})</th><th class="py-2 px-1 text-right font-medium">% Short</th></tr></thead><tbody>
@@ -253,7 +259,7 @@
                     <h2 class="flex items-center gap-2 text-base font-bold text-yellow-400"><i data-lucide="star" class="h-4 w-4"></i>Watchlist</h2>
                     <span class="rounded-full px-2.5 py-0.5 text-xs font-semibold ${C.yellow.soft}">${state.watch.size}</span>
                 </div>
-                <p class="mb-4 text-xs text-slate-400">หุ้นที่ติดตามเป็นพิเศษ และสถานะสแกนวันนี้</p>
+                <p class="mb-4 text-xs text-slate-400">หุ้นที่ติดตามเป็นพิเศษ และสถานะสแกนวันนี้${IS_ADMIN ? ' · <a class="text-yellow-300 underline" target="_blank" rel="noopener" href="https://github.com/nopakun01-afk/ledger-obscura/edit/main/watchlist.txt">✏️ แก้รายชื่อ</a>' : ""}</p>
                 <div class="flex-1 overflow-x-auto">${body}</div></div>`;
         }
 
@@ -396,14 +402,24 @@
             }).filter(Boolean) };
         }
 
+        async function getWatchlist() {
+            try {
+                const r = await fetch("./watchlist.txt?t=" + Date.now());
+                if (r.ok) return (await r.text()).split(/\r?\n/).map(l => l.split("#")[0]).join(" ")
+                    .split(/[\s,]+/).map(x => x.trim().toUpperCase()).filter(Boolean);
+            } catch (e) {}
+            const j = await getJSON("./watchlist.json");
+            return j && Array.isArray(j.symbols) ? j.symbols.map(x => String(x).toUpperCase()) : [];
+        }
+
         async function getJSON(url) {
             try { const r = await fetch(url + "?t=" + Date.now()); return r.ok ? await r.json() : null; } catch (e) { return null; }
         }
 
         document.addEventListener("DOMContentLoaded", async () => {
-            const [data, cfg, wl] = await Promise.all([getJSON("./data.json"), getJSON("./config.json"), getJSON("./watchlist.json")]);
+            const [data, cfg, wl] = await Promise.all([getJSON("./data.json"), getJSON("./config.json"), getWatchlist()]);
             if (cfg) state.config = cfg;
-            if (wl && Array.isArray(wl.symbols)) state.watch = new Set(wl.symbols.map(s => String(s).toUpperCase()));
+            state.watch = new Set(wl);
             if (data && Array.isArray(data.stocks)) { state.stocks = data.stocks; state.meta = data; }
             else document.getElementById("dataDateBadge").textContent = "โหลดข้อมูลไม่สำเร็จ";
             state.thresholds = effectiveThresholds();
