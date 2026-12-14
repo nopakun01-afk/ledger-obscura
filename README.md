@@ -1,1 +1,188 @@
-# ledger-obscura
+# Ledger Obscura · SET Smart Flow & Short Scanner
+
+ระบบสแกนหุ้น SET จากข้อมูล **NVDR** + **Short Sales** ของตลาดหลักทรัพย์ฯ ทุกเช้าวันทำการ
+ส่งสรุปเข้า **LINE** และแสดงผลบน **Dashboard**
+
+- เว็บหลัก: https://ledgerobscura.com/ (Cloudflare Pages)
+- สำรอง: https://ledger-obscura.pages.dev/ · https://nopakun01-afk.github.io/ledger-obscura/ (GitHub Pages เดิม)
+- โหมดผู้ดูแล: https://ledgerobscura.com/admin/ (ล็อกด้วย Cloudflare Access · ล็อกอินด้วยบัญชี Cloudflare nopakun01@gmail.com)
+- Repo: https://github.com/nopakun01-afk/ledger-obscura
+
+> อัปเดตล่าสุด: 14 ธ.ค. 2569 (2026-12-14) 17:30
+
+---
+
+## 1. ภาพรวมการทำงาน
+
+```
+08:30 (จ–ศ)  GitHub Actions รัน scanner.py
+   │
+   ├─ Playwright เปิดเว็บ SET
+   │    • NVDR trading-by-stock   (แบ่งหน้า 100 แถว/หน้า → วนกด "ถัดไป" จนครบ ~474 ตัว)
+   │    • Short sales total       (หน้าเดียว ~236 ตัว)
+   ├─ yfinance ดึงราคา/วอลุ่ม (.BK) ย้อนหลัง ~45 วัน
+   ├─ อ่าน history/*.json ย้อนหลัง (สูงสุด 10 วัน) → คำนวณสูตรหลายวัน
+   ├─ จัดกลุ่ม 5 กลุ่ม (เกณฑ์จาก config.json)
+   ├─ เขียน data.json + history/YYYY-MM-DD.json → commit กลับเข้า repo
+   └─ ส่ง LINE (ถ้าวันที่ข้อมูลนี้ยังไม่เคยส่ง)
+
+commit ใหม่ → Cloudflare Pages + GitHub Pages deploy หน้าเว็บอัตโนมัติ
+```
+
+ข้อมูลเป็นของ **วันทำการก่อนหน้า** (T-1) วันที่ข้อมูลอ่านจากหัวตารางของ SET
+
+---
+
+## 2. ไฟล์ใน repo
+
+| ไฟล์ | หน้าที่ |
+|---|---|
+| `scanner.py` | ดึงข้อมูล, คำนวณ, จัดกลุ่ม, เขียน data.json/history, ส่ง LINE |
+| `index.html` | Dashboard (Tailwind + Chart.js + Lucide จาก CDN) |
+| `config.json` | **เกณฑ์สแกนที่เดียว** ใช้ทั้ง LINE และเว็บ + รูปแบบข้อความ LINE |
+| `watchlist.txt` | รายชื่อหุ้น Watchlist บรรทัดละ 1 ตัว (`#` = คอมเมนต์) |
+| `watchlist.json` | ของเก่า **ไม่ได้ใช้แล้ว** (ใช้เมื่อไม่มี watchlist.txt) |
+| `data.json` | ผลสแกนล่าสุด (bot เขียน) |
+| `history/YYYY-MM-DD.json` | snapshot รายวัน สำหรับสูตรหลายวัน/backtest (bot เขียน) |
+| `.github/workflows/update_set.yml` | ตั้งเวลา 08:30 จ–ศ (cron `30 1 * * 1-5` UTC), ปุ่ม Run workflow มีตัวเลือก `force_alert` |
+| `update_set.yml` (root) | สำเนาเก่า ไม่ได้ใช้ |
+| `_redirects` | Cloudflare Pages: `/admin/` → แสดง index.html (โหมดผู้ดูแล) |
+
+Secrets ใน GitHub: `LINE_CHANNEL_TOKEN`, `LINE_TARGET_ID`
+
+---
+
+## 3. ข้อมูลที่เก็บต่อหุ้น (data.json)
+
+| field | ความหมาย |
+|---|---|
+| `nvdrNet` | NVDR ซื้อสุทธิ (หุ้น) |
+| `nvdrPct` | % มูลค่า NVDR เทียบมูลค่าซื้อขายรวม |
+| `nvdrValueM` | NVDR สุทธิเป็น **ล้านบาท** (ประมาณ = nvdrNet × ราคาปิด) |
+| `shortVol` / `shortPct` | ปริมาณ Short วันนั้น / % มูลค่า Short เทียบมูลค่าซื้อขายวันนั้น (**S**) |
+| `shortOutVol` / `shortOutPct` | **Short คงค้าง** ณ สิ้นวัน / % ของหุ้นชำระแล้ว (**SI = Short Interest**) |
+| `daysToCover` | **DTC** = shortOutVol ÷ วอลุ่มเฉลี่ย 20 วัน |
+| `close`, `chgPct`, `volume`, `volRatio`, `avgVol20`, `tradeValueM` | ราคา/วอลุ่มจาก Yahoo |
+| `nvdrStreak` | NVDR ซื้อสุทธิติดต่อกันกี่วัน |
+| `nvdr5`, `nvdr5ValueM` | NVDR สะสม 5 วัน (หุ้น / ล้านบาท) |
+| `shortFadeStreak`, `fadeFromOutPct` | Short คงค้างลดลงติดกันกี่วัน / SI ณ วันเริ่มลด |
+| `eligible` | false = warrant/DR/-F/-R/-P หรือมูลค่าซื้อขาย < เกณฑ์ (ไม่เข้ากลุ่มใด) |
+| `tags`, `newTags`, `confirmed` | กลุ่มที่เข้า / เพิ่งเข้าวันนี้ (🆕) / ราคา+วอลุ่มยืนยัน (✅) |
+
+---
+
+## 4. สูตรสแกน 5 กลุ่ม (ค่าเริ่มต้นใน config.json)
+
+หน่วย `...M` = **ล้านบาท** (ถ้าดึงราคาไม่ได้ ระบบใช้ `shareFallback` เป็นล้านหุ้นแทน)
+
+| กลุ่ม | เงื่อนไข | เรียงลำดับ |
+|---|---|---|
+| 🚀 **Short Covering Rebound** | S ≥ 5% **และ** NVDR > +10M฿ | ✅ ก่อน → DTC สูง → NVDR มาก |
+| 💎 **Smart Money Accum** | NVDR > +20M฿ **และ** S < 5% | ✅ ก่อน → NVDR มาก |
+| 📈 **Multi-day Flow** | NVDR ซื้อติดกัน ≥ 3 วัน **และ** NVDR 5 วัน > +50M฿ | NVDR 5 วัน |
+| 📉 **Short ลดต่อเนื่อง** | Short คงค้างลดลงติดกัน ≥ 3 วัน จาก SI ≥ 0.3% | จำนวนวันที่ลด |
+| ⚠️ **Heavy Distribution** | NVDR < −20M฿ **และ** S ≥ 8% | NVDR ขายมากสุด |
+
+- ✅ **ยืนยันราคา**: ราคาปิดบวก และวอลุ่ม ≥ 1.0× ค่าเฉลี่ย 5 วัน (`confirmVolRatio`)
+- กรองสภาพคล่อง: มูลค่าซื้อขาย ≥ 5M฿ (`minTradeValueM`)
+- สูตรหลายวัน (Flow / Short ลด) เริ่มแสดงเมื่อมีประวัติ ≥ 3 วัน
+- **เกณฑ์ทั้งหมดยังไม่ผ่าน backtest** — เป็นค่าตั้งต้น
+
+**แก้เกณฑ์:** แก้ `config.json` (มีปุ่ม "แก้เกณฑ์ LINE" ในโหมดผู้ดูแล) · ช่องปรับเกณฑ์บนหน้าเว็บเป็นการทดลองดูเท่านั้น ไม่มีผลกับ LINE
+
+---
+
+## 5. LINE
+
+- `config.json → lineFormat`: `"text"` (ค่าปัจจุบัน · ข้อความตัวอักษร **แชร์ต่อได้**) | `"flex"` (การ์ดสี แชร์ต่อไม่ได้) | `"both"`
+- `lineTopN`: แสดงกี่ตัวต่อกลุ่ม (5)
+- ไม่ส่งซ้ำถ้าวันที่ข้อมูลเดิมเคยส่งแล้ว (`alerted_date` ใน data.json) · ส่งซ้ำได้ด้วย Run workflow + ติ๊ก `force_alert`
+- ถ้าสแกนพัง → ส่งข้อความ "❗ สแกนวันนี้ล้มเหลว" เข้า LINE
+- ท้ายข้อความมีคำอธิบาย S / SI / DTC + "ข้อมูลเพื่อการศึกษา ไม่ใช่คำแนะนำการลงทุน | ผู้จัดทำอาจมีสถานะในหลักทรัพย์ที่กล่าวถึง"
+- ลิงก์ในข้อความ = `DASHBOARD_URL` ใน scanner.py (ตอนนี้ `https://ledgerobscura.com/`)
+
+---
+
+## 6. Dashboard
+
+- **โหมดลูกค้า** (ค่าเริ่มต้น): ไม่มีปุ่มตั้งค่า/นำเข้า, มี disclaimer ท้ายหน้า
+- **โหมดผู้ดูแล** `/admin/`: ปรับเกณฑ์ทดลอง, นำเข้า CSV/JSON, ปุ่มแก้ config, แก้ Watchlist
+  - index.html ตรวจ path `/admin/` (ไม่รับ `?admin=1` แล้ว) · ไฟล์ข้อมูลโหลดผ่านตัวแปร `BASE`
+  - ล็อกด้วย Cloudflare Access (app "Ledger Obscura Admin", policy "Admin only" = nopakun01@gmail.com, session 24 ชม.) ทั้ง ledgerobscura.com/admin และ ledger-obscura.pages.dev/admin
+  - GitHub Pages ไม่มีหน้า /admin/ (ไม่รองรับ _redirects)
+- **แก้ Watchlist**: การ์ด Watchlist → ✏️ แก้ไข → เพิ่ม/✕ ลบ → 💾 บันทึก
+  - ครั้งแรกต่อเครื่องต้องใส่ GitHub fine-grained token (เฉพาะ repo ledger-obscura, Contents: Read and write) เก็บใน localStorage ของเบราว์เซอร์นั้น
+  - หรือแก้ไฟล์ `watchlist.txt` ใน GitHub ตรง ๆ
+
+---
+
+## 7. โฮสติ้ง / โดเมน
+
+| รายการ | สถานะ |
+|---|---|
+| โดเมน `ledgerobscura.com` | จดผ่าน Cloudflare Registrar 14 ธ.ค. 2569 · หมดอายุ 14 ธ.ค. 2027 · ต่ออายุอัตโนมัติ $11.17/ปี |
+| Cloudflare Pages `ledger-obscura` | เชื่อม GitHub repo (สิทธิ์เฉพาะ repo นี้) · ไม่มี build command · output = root |
+| Custom domain | ledgerobscura.com ใช้งานได้แล้ว (14 ธ.ค.) |
+| Cloudflare Zero Trust | แพ็กเกจ Free ($0, ≤50 users) · team `restless-salad-7aba` · บัตรลงท้าย 1167 อนุญาตตัดเงินถ้าใช้เกินโควตาฟรี |
+| Cloudflare Web Analytics | เปิดแล้ว (เริ่มนับหลัง deploy ถัดไป) · ดูที่ Workers & Pages → ledger-obscura → Metrics |
+| GitHub Pages | ยังเปิดอยู่ (repo ยังเป็น public) · ข้อความ LINE 14 ธ.ค. 15:30/15:46 ยังลิงก์ไป github.io |
+
+ค่าใช้จ่าย: โดเมน ~$11/ปี · Pages ฟรี (500 builds/เดือน) · Access ฟรี ≤ 50 คน
+
+---
+
+## 8. ข้อจำกัด / สิ่งที่ต้องระวัง
+
+1. **สิทธิ์ข้อมูล**: เผยแพร่ข้อมูล SET/Yahoo ต่อ อาจต้องมี data license — ควรเช็กเงื่อนไข SET และ compliance ต้นสังกัด (ผู้จัดทำมีใบอนุญาตผู้แนะนำการลงทุน, ไม่เก็บเงินลูกค้า)
+2. **พึ่งหน้าเว็บ SET**: SET เปลี่ยน layout → สแกนพัง (มีแจ้งเตือน LINE) · มีตัวเช็ก % > 100 และ NVDR < 50 แถว = error
+3. **yfinance** ไม่ใช่ API ทางการ อาจพัง/ถูกจำกัด → ระบบ fallback เป็นเกณฑ์จำนวนหุ้น
+4. **% Short (S)** เป็นค่ารายวัน แกว่งมาก · **SI/DTC** มีความหมายมากกว่าสำหรับ short squeeze
+5. **NVDR ≠ เงินต่างชาติทั้งหมด** · มูลค่าบาทเป็นค่าประมาณ
+6. **Repo public + Cloudflare เผยแพร่ทั้ง repo**: ตอนนี้ ledgerobscura.com/scanner.py, /history/..., /.github/..., /README.md เปิดดูได้ — ต้องย้ายไฟล์เว็บไป `site/` ก่อน (ดูข้อ 9)
+7. **โควตา LINE OA** นับตามจำนวนผู้รับ — กลุ่มใหญ่กินโควตาเร็ว
+8. GitHub Actions แจ้งเตือน Node.js 20 deprecation → ต้องอัปเดต actions ในอนาคต
+9. CDN ภายนอก (Tailwind/Chart.js/Lucide) ล่ม = หน้าเว็บเพี้ยน; สคริปต์ CDN เข้าถึง token ใน localStorage ได้
+
+---
+
+## 9. งานที่ค้าง (ทำต่อ 15 ธ.ค.)
+
+1. [ ] เช็ก LINE รอบ 08:30 (15 ธ.ค.): ข้อความตัวอักษร, มี SI/DTC, ลิงก์ ledgerobscura.com, ไม่มี error ใน Actions log
+2. [ ] **ปิดช่องโหว่ไฟล์เปิดสาธารณะ**: ย้ายไฟล์เว็บไปโฟลเดอร์ `site/` แล้วตั้ง Cloudflare Pages build output = `site`
+   - ไฟล์ที่ต้องอยู่ใน site/: `index.html`, `data.json`, `config.json`, `watchlist.txt`, `_redirects`
+   - วิธีที่ง่าย: ให้ workflow คัดลอกไฟล์เหล่านี้ไป `site/` (หรือใช้ build command `mkdir -p site && cp index.html data.json config.json watchlist.txt _redirects site/` + output `site`) — scanner.py ยังเขียน data.json ที่ root ได้
+   - หลังแก้ ทดสอบว่า ledgerobscura.com/scanner.py, /history/... ได้ 404
+3. [ ] อีก 2–3 วัน (ให้ลูกค้าคุ้นลิงก์ใหม่): เปลี่ยน repo เป็น private → GitHub Pages ปิดเอง (ถามเจ้าของก่อน)
+4. [ ] เริ่ม Phase 1: เช็กช่อง "Select Date" บนหน้า NVDR/Short ของ SET ว่า backfill ได้ไหม
+
+---
+
+## 10. Roadmap
+
+**Phase 1 — Backfill + เสถียรภาพ**
+- เช็กว่าช่อง "Select Date" บนหน้า NVDR/Short ของ SET ดึงข้อมูลย้อนหลังได้ไหม → backfill 3–6 เดือน
+- กลุ่มใหม่ **Short Squeeze Watch** (DTC สูง + SI เริ่มลด) — เช่น BTS DTC 10.7 วัน
+- อัปเดต actions (Node 20), ย้ายสคริปต์ CDN มาไว้ใน repo
+
+**Phase 2 — Backtest**
+- ผลตอบแทน 1/5/20 วันหลังเข้าแต่ละกลุ่ม เทียบ SET index → ปรับเกณฑ์
+- หน้า "ผลย้อนหลังของสัญญาณ" บนเว็บ
+
+**Phase 3 — วิเคราะห์ลึก**
+- หน้ารายหุ้น (กราฟ NVDR สะสม / SI / DTC / ราคา 60 วัน)
+- Sector Flow, ภาพรวมตลาด, ป้าย SET50/100/mai
+
+**Phase 4 — ลูกค้า/คอนเทนต์**
+- Watchlist ส่วนตัวของลูกค้า (localStorage), สรุปรายสัปดาห์, PWA
+- ภาพสรุปอัตโนมัติสำหรับเพจ, Cloudflare Access ล็อกหน้าผู้ดูแล, บอท LINE (Workers)
+
+---
+
+## 11. วิธีทำงานต่อในแชต Claude ใหม่
+
+> อ่าน README.md ใน https://github.com/nopakun01-afk/ledger-obscura แล้วทำ [งานที่ต้องการ] ต่อ
+
+**หมายเหตุการแก้โค้ด:** Claude ยังไม่มีสิทธิ์ push ตรงเข้า repo → แก้ไฟล์ผ่านหน้า GitHub editor ใน Chrome ของเจ้าของ (Claude in Chrome) แล้ว commit ตรงเข้า `main`
+(เทคนิค: ใส่เนื้อหาผ่าน CodeMirror view `document.querySelector('.cm-content').cmTile.view.dispatch(...)` แล้วตรวจ SHA-256 ให้ตรงก่อน commit)
+
+**ขยายระบบในอนาคต:** โครงสร้าง JSON + Actions รับ backtest หลายปี / หน้ารายหุ้น / ผู้เข้าชมจำนวนมากได้ · ถ้าต้องการ real-time, บัญชีลูกค้ารายคน, บอท LINE ถามตอบ → เพิ่ม Cloudflare D1 + Workers
