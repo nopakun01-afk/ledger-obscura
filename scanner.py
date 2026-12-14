@@ -54,10 +54,13 @@ def extract_table_rows(page, url, min_tables=1):
         except Exception:
             pass
 
+    # SET tables nest a small Local/NVDR/Total table inside some cells.
+    # Read only each table's OWN rows and cells (":scope >"), otherwise the
+    # nested <td>s get mixed in and every column after them shifts.
     tables = page.evaluate(
         """() => Array.from(document.querySelectorAll('table')).map(tbl =>
-            Array.from(tbl.querySelectorAll('tbody tr')).map(tr =>
-                Array.from(tr.querySelectorAll('td')).map(td => td.innerText.trim())
+            Array.from(tbl.querySelectorAll(':scope > tbody > tr')).map(tr =>
+                Array.from(tr.querySelectorAll(':scope > td')).map(td => td.innerText.trim())
             ).filter(r => r.length >= 3)
         )"""
     )
@@ -75,60 +78,47 @@ def extract_table_rows(page, url, min_tables=1):
     return best_rows
 
 
+def split_parts(cell):
+    return [p for p in re.split(r"\s+", str(cell).strip()) if p]
+
+
 def parse_nvdr_rows(rows):
+    # Direct cells: [Symbol, "Buy Sell Total Net" (nested), % of total value]
     records = []
     for r in rows:
         sym = r[0].splitlines()[0].strip()
         if not is_valid_symbol(sym):
             continue
-        # Flatten any multiline numbers inside cells after symbol
-        nums = []
-        for cell in r[1:]:
-            for part in re.split(r"[\s\n]+", cell.strip()):
-                if part:
-                    nums.append(part)
-        # SET NVDR order: BuyVol, SellVol, TotalVol, NetVol, BuyVal, SellVal, TotalVal, NetVal, %Total
-        net_vol = parse_num(nums[3]) if len(nums) >= 4 else parse_num(r[-1])
-        pct_val = parse_num(nums[8]) if len(nums) >= 9 else (parse_num(nums[-1]) if len(nums) >= 5 else 0.0)
+        nums = split_parts(" ".join(r[1:-1]))
+        net_vol = parse_num(nums[3]) if len(nums) >= 4 else 0.0
+        pct_val = parse_num(r[-1])
         records.append({
             "symbol": sym,
             "nvdrNet": int(round(net_vol)),
             "nvdrPct": round(pct_val, 2),
         })
-    df = pd.DataFrame(records).drop_duplicates(subset=["symbol"])
-    return df
+    return pd.DataFrame(records).drop_duplicates(subset=["symbol"])
 
 
 def parse_short_rows(rows):
+    # Direct cells: [Symbol, "Local NVDR Total" short vol (nested), Value (Baht),
+    #                % short value vs total value, outstanding (nested), outstanding % of paid-up]
     records = []
     for r in rows:
         sym = r[0].splitlines()[0].strip()
-        if not is_valid_symbol(sym):
+        if not is_valid_symbol(sym) or len(r) < 4:
             continue
-        # Short Volume cell may contain Local / NVDR / Total lines -> take last numeric value
-        vol_parts = [p for p in re.split(r"[\s\n]+", r[1].strip()) if p]
+        vol_parts = split_parts(r[1])
         short_vol = parse_num(vol_parts[-1]) if vol_parts else 0.0
-
-        # Find % Short in remaining cells (prefer cell containing '%' or index 3)
-        short_pct = 0.0
-        for cell in r[2:5]:
-            if "%" in cell or re.match(r"^\d+(\.\d+)?$", cell.strip()):
-                # On SET Short Sales: r[2] is Value (Baht), r[3] is % Short
-                pass
-        if len(r) >= 4:
-            pct_parts = [p for p in re.split(r"[\s\n]+", r[3].strip()) if p]
-            short_pct = parse_num(pct_parts[-1]) if pct_parts else 0.0
-        elif len(r) == 3:
-            pct_parts = [p for p in re.split(r"[\s\n]+", r[2].strip()) if p]
-            short_pct = parse_num(pct_parts[-1]) if pct_parts else 0.0
-
+        short_pct = parse_num(r[3])
+        if short_pct > 100:
+            raise ValueError(f"Short % out of range for {sym}: {r} (table layout changed?)")
         records.append({
             "symbol": sym,
             "shortVol": int(round(short_vol)),
             "shortPct": round(short_pct, 2),
         })
-    df = pd.DataFrame(records).drop_duplicates(subset=["symbol"])
-    return df
+    return pd.DataFrame(records).drop_duplicates(subset=["symbol"])
 
 
 def fetch_set_tables():
