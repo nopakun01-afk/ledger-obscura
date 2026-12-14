@@ -42,26 +42,36 @@ def to_number(series):
     return pd.to_numeric(cleaned, errors="coerce").fillna(0)
 
 
+def load_set_page(page, url):
+    page.goto(url, wait_until="domcontentloaded", timeout=60000)
+    page.wait_for_selector("table", timeout=45000)
+    page.wait_for_timeout(2000)
+    for label in ("All", "ทั้งหมด"):
+        try:
+            btn = page.get_by_text(label, exact=True).first
+            if btn.is_visible(timeout=2000):
+                btn.click(timeout=3000)
+                page.wait_for_timeout(1500)
+                break
+        except Exception:
+            pass
+    return find_stock_table(page.content())
+
+
 def fetch_set_tables():
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True)
+        browser = p.chromium.launch(
+            headless=True,
+            args=["--disable-blink-features=AutomationControlled"],
+        )
         try:
             context = browser.new_context(
-                user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                locale="th-TH",
+                user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
             )
             page = context.new_page()
-            page.goto(NVDR_URL, wait_until="networkidle")
-            page.wait_for_selector("table", timeout=20000)
-            try:
-                page.get_by_text("All", exact=True).first.click(timeout=3000)
-                page.wait_for_timeout(1500)
-            except Exception:
-                pass
-            df_nvdr = find_stock_table(page.content())
-
-            page.goto(SHORT_URL, wait_until="networkidle")
-            page.wait_for_selector("table", timeout=20000)
-            df_short = find_stock_table(page.content())
+            df_nvdr = load_set_page(page, NVDR_URL)
+            df_short = load_set_page(page, SHORT_URL)
         finally:
             browser.close()
     return df_nvdr, df_short
@@ -145,6 +155,10 @@ def main():
         json.dump(payload, f, ensure_ascii=False, indent=2)
 
     send_line_summary(merged, updated_str)
+
+
+if __name__ == "__main__":
+    main()
 
 
 if __name__ == "__main__":
