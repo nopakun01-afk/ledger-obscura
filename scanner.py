@@ -1,16 +1,50 @@
 import datetime
+import glob
 import json
 import os
 import re
+import traceback
+
 import pandas as pd
 import requests
-from playwright.sync_api import sync_playwright
 
 NVDR_URL = "https://www.set.or.th/th/market/statistics/nvdr/trading-by-stock"
 SHORT_URL = "https://www.set.or.th/th/market/statistics/short-sales/total-short-sales"
 DASHBOARD_URL = "https://nopakun01-afk.github.io/ledger-obscura/"
 
+CONFIG_PATH = "config.json"
+WATCHLIST_PATH = "watchlist.json"
+DATA_PATH = "data.json"
+HISTORY_DIR = "history"
+
+BKK_TZ = datetime.timezone(datetime.timedelta(hours=7))
 BAD_SYMBOLS = {"NVDR", "LOCAL", "TOTAL", "BUY", "SELL", "NET", "SYMBOL", "NAN", "NONE"}
+# Warrants (-W1), foreign board (-F), NVDR (-R), preferred (-P), DRs (AAPL80 / AAPL01 ...)
+DERIVATIVE_RE = re.compile(r"(-W\d*|-F|-R|-P|-Q)$|\d{2}$")
+
+THAI_MONTHS = {
+    "ม.ค.": 1, "ก.พ.": 2, "มี.ค.": 3, "เม.ย.": 4, "พ.ค.": 5, "มิ.ย.": 6,
+    "ก.ค.": 7, "ส.ค.": 8, "ก.ย.": 9, "ต.ค.": 10, "พ.ย.": 11, "ธ.ค.": 12,
+}
+
+BUCKETS = [
+    # key, emoji, title, colour (LINE Flex)
+    ("rebound", "🚀", "Short Covering Rebound", "#0284c7"),
+    ("accum", "💎", "Smart Money Accum", "#059669"),
+    ("flow", "📈", "Multi-day Flow", "#7c3aed"),
+    ("fade", "📉", "Short ลดต่อเนื่อง", "#d97706"),
+    ("danger", "⚠️", "Heavy Distribution", "#e11d48"),
+]
+
+
+# ----------------------------------------------------------------- helpers
+
+def load_json(path, default):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return default
 
 
 def is_valid_symbol(val):
@@ -18,6 +52,10 @@ def is_valid_symbol(val):
     if not s or s.upper() in BAD_SYMBOLS:
         return False
     return bool(re.match(r"^[A-Za-z0-9&._-]{1,15}$", s) and re.search(r"[A-Za-z]", s))
+
+
+def is_derivative(sym):
+    return bool(DERIVATIVE_RE.search(sym))
 
 
 def parse_num(val):
@@ -29,6 +67,31 @@ def parse_num(val):
     except ValueError:
         return 0.0
 
+
+def split_parts(cell):
+    return [p for p in re.split(r"\s+", str(cell).strip()) if p]
+
+
+def parse_thai_date(text):
+    """'11 ธ.ค. 2569' -> date(2026, 12, 11)"""
+    m = re.search(r"(\d{1,2})\s*([ก-๙]{1,3}\.[ก-๙]{1,2}\.)\s*(25\d\d)", text or "")
+    if not m or m.group(2) not in THAI_MONTHS:
+        return None
+    try:
+        return datetime.date(int(m.group(3)) - 543, THAI_MONTHS[m.group(2)], int(m.group(1)))
+    except ValueError:
+        return None
+
+
+def thai_date_str(d):
+    return f"{d.day:02d}/{d.month:02d}/{d.year + 543}"
+
+
+def r2(x):
+    return None if x is None or pd.isna(x) else round(float(x), 2)
+
+
+# ----------------------------------------------------------------- SET scrape
 
 def extract_table_rows(page, url, min_tables=1):
     page.goto(url, wait_until="domcontentloaded", timeout=60000)
@@ -64,22 +127,19 @@ def extract_table_rows(page, url, min_tables=1):
             ).filter(r => r.length >= 3)
         )"""
     )
+    header_text = page.evaluate(
+        "() => Array.from(document.querySelectorAll('thead, h1, h2, h3')).map(e => e.innerText).join(' ')"
+    )
 
-    best_rows = []
-    best_score = 0
+    best_rows, best_score = [], 0
     for rows in tables:
         score = sum(1 for r in rows if is_valid_symbol(r[0].splitlines()[0]))
         if score > best_score:
-            best_score = score
-            best_rows = rows
+            best_score, best_rows = score, rows
 
     if not best_rows:
         raise ValueError(f"Stock table rows not found on {url} (tables={len(tables)})")
-    return best_rows
-
-
-def split_parts(cell):
-    return [p for p in re.split(r"\s+", str(cell).strip()) if p]
+    return best_rows, header_text
 
 
 def parse_nvdr_rows(rows):
@@ -90,14 +150,12 @@ def parse_nvdr_rows(rows):
         if not is_valid_symbol(sym):
             continue
         nums = split_parts(" ".join(r[1:-1]))
-        net_vol = parse_num(nums[3]) if len(nums) >= 4 else 0.0
-        pct_val = parse_num(r[-1])
         records.append({
             "symbol": sym,
-            "nvdrNet": int(round(net_vol)),
-            "nvdrPct": round(pct_val, 2),
+            "nvdrNet": int(round(parse_num(nums[3]) if len(nums) >= 4 else 0.0)),
+            "nvdrPct": round(parse_num(r[-1]), 2),
         })
-    return pd.DataFrame(records).drop_duplicates(subset=["symbol"])
+    return pd.DataFrame(records, columns=["symbol", "nvdrNet", "nvdrPct"]).drop_duplicates(subset=["symbol"])
 
 
 def parse_short_rows(rows):
@@ -109,24 +167,22 @@ def parse_short_rows(rows):
         if not is_valid_symbol(sym) or len(r) < 4:
             continue
         vol_parts = split_parts(r[1])
-        short_vol = parse_num(vol_parts[-1]) if vol_parts else 0.0
         short_pct = parse_num(r[3])
         if short_pct > 100:
             raise ValueError(f"Short % out of range for {sym}: {r} (table layout changed?)")
         records.append({
             "symbol": sym,
-            "shortVol": int(round(short_vol)),
+            "shortVol": int(round(parse_num(vol_parts[-1]) if vol_parts else 0.0)),
             "shortPct": round(short_pct, 2),
         })
-    return pd.DataFrame(records).drop_duplicates(subset=["symbol"])
+    return pd.DataFrame(records, columns=["symbol", "shortVol", "shortPct"]).drop_duplicates(subset=["symbol"])
 
 
 def fetch_set_tables():
+    from playwright.sync_api import sync_playwright
+
     with sync_playwright() as p:
-        browser = p.chromium.launch(
-            headless=True,
-            args=["--disable-blink-features=AutomationControlled"],
-        )
+        browser = p.chromium.launch(headless=True, args=["--disable-blink-features=AutomationControlled"])
         try:
             context = browser.new_context(
                 locale="th-TH",
@@ -134,77 +190,389 @@ def fetch_set_tables():
                 user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
             )
             page = context.new_page()
-            nvdr_rows = extract_table_rows(page, NVDR_URL, min_tables=1)
-            short_rows = extract_table_rows(page, SHORT_URL, min_tables=2)
-            print("NVDR sample row:", nvdr_rows[0] if nvdr_rows else None)
-            print("Short sample row:", short_rows[0] if short_rows else None)
+            nvdr_rows, nvdr_head = extract_table_rows(page, NVDR_URL, min_tables=1)
+            short_rows, short_head = extract_table_rows(page, SHORT_URL, min_tables=2)
+            print("NVDR rows:", len(nvdr_rows), "sample:", nvdr_rows[0] if nvdr_rows else None)
+            print("Short rows:", len(short_rows), "sample:", short_rows[0] if short_rows else None)
         finally:
             browser.close()
-    return parse_nvdr_rows(nvdr_rows), parse_short_rows(short_rows)
+    data_date = parse_thai_date(short_head) or parse_thai_date(nvdr_head)
+    return parse_nvdr_rows(nvdr_rows), parse_short_rows(short_rows), data_date
 
 
-def send_line_summary(merged, updated_str):
+# ----------------------------------------------------------------- prices (Yahoo Finance)
+
+def fetch_prices(symbols, data_date):
+    """Returns {symbol: {close, chgPct, volume, volRatio, tradeValueM}} using bars up to data_date."""
+    try:
+        import yfinance as yf
+    except ImportError:
+        print("yfinance not installed; skipping price data")
+        return {}
+
+    out = {}
+    tickers = {f"{s}.BK": s for s in symbols}
+    names = list(tickers)
+    end = (data_date + datetime.timedelta(days=1)).isoformat()
+    start = (data_date - datetime.timedelta(days=45)).isoformat()
+    for i in range(0, len(names), 100):
+        chunk = names[i:i + 100]
+        try:
+            df = yf.download(chunk, start=start, end=end, interval="1d", group_by="ticker",
+                             auto_adjust=False, threads=True, progress=False)
+        except Exception as e:
+            print("yfinance chunk failed:", e)
+            continue
+        if df is None or df.empty:
+            continue
+        for t in chunk:
+            try:
+                sub = df[t] if isinstance(df.columns, pd.MultiIndex) else df
+                sub = sub.dropna(subset=["Close"])
+                sub = sub[sub.index.date <= data_date]
+                if len(sub) < 2:
+                    continue
+                last, prev = sub.iloc[-1], sub.iloc[-2]
+                vol = float(last["Volume"] or 0)
+                prior_vol = sub["Volume"].iloc[-6:-1]
+                avg5 = float(prior_vol.mean()) if len(prior_vol) else 0.0
+                close = float(last["Close"])
+                out[tickers[t]] = {
+                    "close": round(close, 2),
+                    "chgPct": round((close / float(prev["Close"]) - 1) * 100, 2) if prev["Close"] else None,
+                    "volume": int(vol),
+                    "volRatio": round(vol / avg5, 2) if avg5 > 0 else None,
+                    "tradeValueM": round(vol * close / 1e6, 2),
+                    "priceDate": sub.index[-1].date().isoformat(),
+                }
+            except Exception:
+                continue
+    print(f"Price data for {len(out)}/{len(symbols)} symbols")
+    return out
+
+
+# ----------------------------------------------------------------- history & metrics
+
+def load_history(before_date, days):
+    files = sorted(glob.glob(os.path.join(HISTORY_DIR, "*.json")))
+    hist = []
+    for path in files:
+        d = os.path.basename(path)[:-5]
+        if d < before_date.isoformat():
+            snap = load_json(path, None)
+            if snap and snap.get("stocks"):
+                hist.append((d, {s["symbol"]: s for s in snap["stocks"]}))
+    return hist[-(days - 1):] if days > 1 else []
+
+
+def add_multiday_metrics(stocks, history):
+    """history: list of (date, {symbol: rec}) oldest -> newest, excluding today."""
+    for s in stocks:
+        series = [h.get(s["symbol"]) for _, h in history] + [s]
+        # NVDR net buy streak (ending today)
+        streak = 0
+        for rec in reversed(series):
+            if rec and rec.get("nvdrNet", 0) > 0:
+                streak += 1
+            else:
+                break
+        # % short falling streak (each day lower than the day before)
+        fade = 0
+        for i in range(len(series) - 1, 0, -1):
+            cur, prev = series[i], series[i - 1]
+            if cur and prev and prev.get("shortPct", 0) > 0 and cur.get("shortPct", 0) < prev["shortPct"]:
+                fade += 1
+            else:
+                break
+        last5 = [r for r in series[-5:] if r]
+        nvdr5 = sum(r.get("nvdrNet", 0) for r in last5)
+        val5 = None
+        if s.get("close") is not None:
+            val5 = sum(r.get("nvdrNet", 0) * (r.get("close") or s["close"]) for r in last5) / 1e6
+        prev = series[-2] if len(series) >= 2 else None
+        s.update({
+            "nvdrStreak": streak,
+            "shortFadeStreak": fade,
+            "nvdr5": int(nvdr5),
+            "nvdr5ValueM": r2(val5),
+            "prevShortPct": prev.get("shortPct") if prev else None,
+            "prevTags": prev.get("tags", []) if prev else [],
+        })
+
+
+def nvdr_metric(s, basis):
+    """NVDR net in millions of baht (basis=value) or millions of shares (basis=shares)."""
+    if basis == "value":
+        return s.get("nvdrValueM")
+    return s["nvdrNet"] / 1e6
+
+
+def nvdr5_metric(s, basis):
+    if basis == "value":
+        return s.get("nvdr5ValueM")
+    return s["nvdr5"] / 1e6
+
+
+def classify(s, t, basis):
+    tags = []
+    if not s["eligible"]:
+        return tags
+    n, n5, sp = nvdr_metric(s, basis), nvdr5_metric(s, basis), s["shortPct"]
+    if n is not None:
+        if sp >= t["reboundShortMin"] and n > t["reboundNvdrMinM"]:
+            tags.append("rebound")
+        if n > t["accumNvdrMinM"] and sp < t["accumShortMax"]:
+            tags.append("accum")
+        if n < t["dangerNvdrMaxM"] and sp >= t["dangerShortMin"]:
+            tags.append("danger")
+    if n5 is not None and s["nvdrStreak"] >= t["flowStreakMin"] and n5 > t["flowNvdr5MinM"]:
+        tags.append("flow")
+    if s["shortFadeStreak"] >= t["fadeStreakMin"] and (s.get("prevShortPct") or 0) >= t["fadeShortMin"]:
+        tags.append("fade")
+    return tags
+
+
+def price_confirmed(s, t):
+    return (s.get("chgPct") is not None and s["chgPct"] > 0
+            and s.get("volRatio") is not None and s["volRatio"] >= t["confirmVolRatio"])
+
+
+def build_stocks(merged, prices, history, cfg):
+    t = dict(cfg["thresholds"])
+    basis = "value" if prices else "shares"
+    if basis == "shares":
+        t.update(cfg.get("shareFallback", {}))
+
+    stocks = []
+    for rec in merged.to_dict(orient="records"):
+        p = prices.get(rec["symbol"], {})
+        s = {**rec, **{k: p.get(k) for k in ("close", "chgPct", "volume", "volRatio", "tradeValueM")}}
+        s["nvdrValueM"] = r2(s["nvdrNet"] * s["close"] / 1e6) if s.get("close") is not None else None
+        liquid = s.get("tradeValueM") is None or s["tradeValueM"] >= t["minTradeValueM"]
+        s["eligible"] = (not is_derivative(s["symbol"])) and liquid
+        stocks.append(s)
+
+    add_multiday_metrics(stocks, history)
+    for s in stocks:
+        s["tags"] = classify(s, t, basis)
+        s["confirmed"] = price_confirmed(s, t)
+        s["newTags"] = [x for x in s["tags"] if history and x not in s["prevTags"]]
+        del s["prevTags"]
+    return stocks, basis, t
+
+
+def bucket_lists(stocks, basis):
+    def key(s):
+        return nvdr_metric(s, basis) or 0
+
+    lists = {}
+    for b, *_ in BUCKETS:
+        rows = [s for s in stocks if b in s["tags"]]
+        if b == "danger":
+            rows.sort(key=key)
+        elif b == "flow":
+            rows.sort(key=lambda s: -(nvdr5_metric(s, basis) or 0))
+        elif b == "fade":
+            rows.sort(key=lambda s: (-s["shortFadeStreak"], -(s.get("prevShortPct") or 0)))
+        else:
+            # price-confirmed first, then by NVDR size
+            rows.sort(key=lambda s: (not s["confirmed"], -key(s)))
+        lists[b] = rows
+    return lists
+
+
+# ----------------------------------------------------------------- LINE
+
+def fmt_m(v, unit):
+    if v is None:
+        return "-"
+    return f"{v:+,.0f}M{unit}" if abs(v) >= 10 else f"{v:+,.1f}M{unit}"
+
+
+def row_detail(s, bucket, basis):
+    unit = "฿" if basis == "value" else "หุ้น"
+    if bucket == "flow":
+        parts = [f"ซื้อ {s['nvdrStreak']} วันติด", f"5วัน {fmt_m(nvdr5_metric(s, basis), unit)}"]
+    elif bucket == "fade":
+        parts = [f"S {s.get('prevShortPct') or 0:.1f}→{s['shortPct']:.1f}%", f"ลด {s['shortFadeStreak']} วัน"]
+    else:
+        parts = [f"NVDR {fmt_m(nvdr_metric(s, basis), unit)}", f"S {s['shortPct']:.1f}%"]
+    if s.get("chgPct") is not None:
+        parts.append(f"{s['chgPct']:+.1f}%")
+    if bucket in ("rebound", "accum") and s["confirmed"]:
+        parts.append("✅")
+    return " · ".join(parts)
+
+
+def flex_text(text, **kw):
+    return {"type": "text", "text": text, "wrap": True, **kw}
+
+
+def build_flex(lists, stocks, watch, basis, cfg, date_str, history_days):
+    top = cfg.get("lineTopN", 5)
+    body = []
+    for b, emoji, title, colour in BUCKETS:
+        rows = lists[b][:top]
+        if b in ("flow", "fade") and history_days < 3:
+            continue
+        body.append({"type": "box", "layout": "horizontal", "margin": "lg", "contents": [
+            flex_text(f"{emoji} {title}", weight="bold", size="sm", color=colour, flex=5),
+            flex_text(f"{len(lists[b])} ตัว", size="xs", color="#94a3b8", align="end", flex=2),
+        ]})
+        if not rows:
+            body.append(flex_text("— ไม่มีหุ้นเข้าเงื่อนไข —", size="xs", color="#94a3b8", margin="sm"))
+        for s in rows:
+            sym = s["symbol"] + (" 🆕" if b in s["newTags"] else "")
+            body.append({"type": "box", "layout": "horizontal", "margin": "sm", "contents": [
+                flex_text(sym, weight="bold", size="sm", color="#0f172a", flex=3),
+                flex_text(row_detail(s, b, basis), size="xs", color="#475569", flex=7, align="end"),
+            ]})
+        body.append({"type": "separator", "margin": "md"})
+
+    wl = [s for s in stocks if s["symbol"] in watch]
+    if wl:
+        body.append(flex_text("⭐ Watchlist", weight="bold", size="sm", color="#ca8a04", margin="lg"))
+        icons = {b: e for b, e, *_ in BUCKETS}
+        unit = "฿" if basis == "value" else "หุ้น"
+        for s in wl:
+            tag_icons = "".join(icons[x] for x in s["tags"]) or "—"
+            body.append({"type": "box", "layout": "horizontal", "margin": "sm", "contents": [
+                flex_text(s["symbol"], weight="bold", size="sm", flex=3),
+                flex_text(f"{tag_icons}  NVDR {fmt_m(nvdr_metric(s, basis), unit)} · S {s['shortPct']:.1f}%",
+                          size="xs", color="#475569", flex=7, align="end"),
+            ]})
+
+    if history_days < 3:
+        body.append(flex_text(f"📈 สูตรสะสมหลายวัน: กำลังเก็บข้อมูล {history_days}/3 วัน",
+                              size="xxs", color="#94a3b8", margin="lg"))
+
+    return {
+        "type": "bubble",
+        "size": "giga",
+        "header": {"type": "box", "layout": "vertical", "backgroundColor": "#0f172a", "paddingAll": "16px", "contents": [
+            flex_text("Ledger Obscura · SET Scan", weight="bold", size="lg", color="#38bdf8"),
+            flex_text(f"ข้อมูลวันที่ {date_str} · ✅ = ราคาบวก + วอลุ่มเกินค่าเฉลี่ย 5 วัน",
+                      size="xxs", color="#94a3b8", margin="sm"),
+        ]},
+        "body": {"type": "box", "layout": "vertical", "contents": body},
+        "footer": {"type": "box", "layout": "vertical", "contents": [
+            {"type": "button", "style": "primary", "color": "#0284c7", "height": "sm",
+             "action": {"type": "uri", "label": "ดู Dashboard ทั้งหมด", "uri": DASHBOARD_URL}},
+            flex_text("ข้อมูลเพื่อการศึกษา ไม่ใช่คำแนะนำการลงทุน", size="xxs", color="#94a3b8",
+                      align="center", margin="sm"),
+        ]},
+    }
+
+
+def build_text(lists, cfg, date_str):
+    top = cfg.get("lineTopN", 5)
+    lines = [f"📊 Ledger Obscura SET Scan ({date_str})"]
+    for b, emoji, title, _ in BUCKETS:
+        syms = [s["symbol"] + ("✅" if s["confirmed"] and b in ("rebound", "accum") else "") for s in lists[b][:top]]
+        lines.append(f"{emoji} {title}: {', '.join(syms) or '-'}")
+    lines.append(f"🔗 ดูทั้งหมด: {DASHBOARD_URL}")
+    return "\n".join(lines)
+
+
+def line_push(messages):
     token = os.environ.get("LINE_CHANNEL_TOKEN", "").strip()
     target_id = os.environ.get("LINE_TARGET_ID", "").strip()
     if not token or not target_id:
         print("LINE secrets not set; skipping LINE notification.")
-        return
-
-    rebound = (
-        merged[(merged["shortPct"] >= 5.0) & (merged["nvdrNet"] > 500000)]
-        .sort_values("nvdrNet", ascending=False)["symbol"]
-        .head(5)
-        .tolist()
-    )
-    accum = (
-        merged[(merged["nvdrNet"] > 1000000) & (merged["shortPct"] < 5.0)]
-        .sort_values("nvdrNet", ascending=False)["symbol"]
-        .head(5)
-        .tolist()
-    )
-    danger = (
-        merged[(merged["nvdrNet"] < -1000000) & (merged["shortPct"] >= 8.0)]
-        .sort_values("nvdrNet", ascending=True)["symbol"]
-        .head(5)
-        .tolist()
-    )
-
-    msg = (
-        f"📊 Ledger Obscura SET Scan ({updated_str})\n"
-        f"🚀 Rebound: {', '.join(rebound) or '-'}\n"
-        f"💎 Smart Money: {', '.join(accum) or '-'}\n"
-        f"⚠️ Distribution: {', '.join(danger) or '-'}\n"
-        f"🔗 ดูทั้งหมด: {DASHBOARD_URL}"
-    )
+        return None
     resp = requests.post(
         "https://api.line.me/v2/bot/message/push",
         headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
-        json={"to": target_id, "messages": [{"type": "text", "text": msg}]},
+        json={"to": target_id, "messages": messages},
         timeout=15,
     )
-    print("LINE API status:", resp.status_code)
+    print("LINE API status:", resp.status_code, resp.text[:300] if resp.status_code != 200 else "")
+    return resp.status_code
 
 
-def main():
-    nvdr_clean, short_clean = fetch_set_tables()
+def send_line_summary(lists, stocks, watch, basis, cfg, date_str, history_days):
+    flex = build_flex(lists, stocks, watch, basis, cfg, date_str, history_days)
+    alt = build_text(lists, cfg, date_str)
+    status = line_push([{"type": "flex", "altText": alt[:400], "contents": flex}])
+    if status not in (None, 200):
+        print("Flex message rejected; falling back to plain text")
+        status = line_push([{"type": "text", "text": alt}])
+    return status
+
+
+# ----------------------------------------------------------------- main
+
+def run():
+    cfg = load_json(CONFIG_PATH, {})
+    watch = set(s.upper() for s in load_json(WATCHLIST_PATH, {}).get("symbols", []))
+    now_bkk = datetime.datetime.now(BKK_TZ)
+
+    nvdr_clean, short_clean, data_date = fetch_set_tables()
+    if len(nvdr_clean) < cfg.get("minNvdrRows", 50):
+        raise ValueError(f"NVDR table too small ({len(nvdr_clean)} rows) — page layout or 'All' button changed?")
+    if data_date is None:
+        print("Could not read data date from SET page; using run date")
+        data_date = now_bkk.date()
+
     merged = pd.merge(nvdr_clean, short_clean, on="symbol", how="outer").fillna(0)
     for col in ("nvdrNet", "shortVol"):
         merged[col] = merged[col].astype(int)
     for col in ("nvdrPct", "shortPct"):
         merged[col] = merged[col].astype(float).round(2)
 
-    print(f"Merged {len(merged)} symbols; sample: {merged['symbol'].head(5).tolist()}")
+    scan_syms = [s for s in merged["symbol"] if not is_derivative(s)]
+    prices = fetch_prices(scan_syms, data_date)
+    history = load_history(data_date, cfg.get("historyDays", 10))
+    stocks, basis, t = build_stocks(merged, prices, history, cfg)
+    lists = bucket_lists(stocks, basis)
+    history_days = len(history) + 1
 
-    bkk_tz = datetime.timezone(datetime.timedelta(hours=7))
-    now_bkk = datetime.datetime.now(bkk_tz)
-    thai_year = now_bkk.year + 543
-    updated_str = f"{now_bkk.strftime('%d/%m')}/{thai_year} {now_bkk.strftime('%H:%M')}"
+    for b, *_ in BUCKETS:
+        print(f"{b}: {[s['symbol'] for s in lists[b][:10]]}")
 
-    payload = {"updated_at": updated_str, "stocks": merged.to_dict(orient="records")}
-    with open("data.json", "w", encoding="utf-8") as f:
-        json.dump(payload, f, ensure_ascii=False, indent=2)
+    # snapshot for multi-day formulas
+    os.makedirs(HISTORY_DIR, exist_ok=True)
+    keep = ("symbol", "nvdrNet", "nvdrPct", "shortVol", "shortPct", "close", "tags")
+    with open(os.path.join(HISTORY_DIR, f"{data_date.isoformat()}.json"), "w", encoding="utf-8") as f:
+        json.dump({"date": data_date.isoformat(), "stocks": [{k: s.get(k) for k in keep} for s in stocks]},
+                  f, ensure_ascii=False)
 
-    send_line_summary(merged, updated_str)
+    prev = load_json(DATA_PATH, {})
+    already_sent = prev.get("alerted_date") == data_date.isoformat()
+    force = os.environ.get("FORCE_ALERT", "").lower() in ("1", "true", "yes")
+
+    payload = {
+        "updated_at": f"{now_bkk.strftime('%d/%m')}/{now_bkk.year + 543} {now_bkk.strftime('%H:%M')}",
+        "data_date": data_date.isoformat(),
+        "data_date_th": thai_date_str(data_date),
+        "basis": basis,
+        "history_days": history_days,
+        "counts": {"nvdr": int(len(nvdr_clean)), "short": int(len(short_clean)), "prices": len(prices)},
+        "alerted_date": prev.get("alerted_date"),
+        "stocks": stocks,
+    }
+
+    if already_sent and not force:
+        print(f"LINE already sent for {data_date}; skipping (set FORCE_ALERT=1 to resend)")
+    else:
+        status = send_line_summary(lists, stocks, watch, basis, cfg, thai_date_str(data_date), history_days)
+        if status == 200:
+            payload["alerted_date"] = data_date.isoformat()
+
+    with open(DATA_PATH, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=1)
+
+
+def main():
+    try:
+        run()
+    except Exception as e:
+        traceback.print_exc()
+        try:
+            line_push([{"type": "text", "text": f"❗ Ledger Obscura: สแกนวันนี้ล้มเหลว\n{type(e).__name__}: {str(e)[:300]}\nข้อมูลบนเว็บยังเป็นชุดเดิม"}])
+        except Exception:
+            pass
+        raise
 
 
 if __name__ == "__main__":
