@@ -10,7 +10,7 @@ import requests
 
 NVDR_URL = "https://www.set.or.th/th/market/statistics/nvdr/trading-by-stock"
 SHORT_URL = "https://www.set.or.th/th/market/statistics/short-sales/total-short-sales"
-DASHBOARD_URL = "https://nopakun01-afk.github.io/ledger-obscura/"
+DASHBOARD_URL = "https://ledgerobscura.com/"
 
 CONFIG_PATH = "config.json"
 WATCHLIST_PATH = "watchlist.json"
