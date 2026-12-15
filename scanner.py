@@ -21,6 +21,10 @@ HISTORY_DIR = "history"
 NO_ALERT = os.environ.get("NO_ALERT", "").lower() in ("1", "true", "yes")
 # Midday run sets PRICE_ONLY=true: refresh latest prices in data.json only (no SET scrape, no history, no LINE)
 PRICE_ONLY = os.environ.get("PRICE_ONLY", "").lower() in ("1", "true", "yes")
+# Data contract version of data.json (ARCHITECTURE.md section 4) - bump only when renaming/removing fields
+SCHEMA_VERSION = 1
+# Raw SET tables exactly as scraped, one folder per data date (never edited; lets any formula be re-run on past days)
+RAW_DIR = os.path.join("data", "raw")
 
 BKK_TZ = datetime.timezone(datetime.timedelta(hours=7))
 BAD_SYMBOLS = {"NVDR", "LOCAL", "TOTAL", "BUY", "SELL", "NET", "SYMBOL", "NAN", "NONE"}
@@ -214,6 +218,22 @@ def parse_short_rows(rows):
     return pd.DataFrame(records, columns=cols).drop_duplicates(subset=["symbol"])
 
 
+def save_raw(data_date, tables):
+    """Keep exactly what SET showed (rows + header text). Never fails the scan."""
+    try:
+        now = datetime.datetime.now(BKK_TZ)
+        day = data_date.isoformat() if data_date else "unknown-" + now.strftime("%Y%m%d-%H%M")
+        folder = os.path.join(RAW_DIR, day)
+        os.makedirs(folder, exist_ok=True)
+        for name, (url, head, rows) in tables.items():
+            with open(os.path.join(folder, f"set_{name}.json"), "w", encoding="utf-8") as f:
+                json.dump({"source": url, "fetched_at": now.isoformat(timespec="seconds"),
+                           "header_text": head, "rows": rows}, f, ensure_ascii=False)
+        print("Saved raw SET tables to", folder)
+    except Exception as e:
+        print("save_raw failed (scan continues):", e)
+
+
 def fetch_set_tables():
     from playwright.sync_api import sync_playwright
 
@@ -233,6 +253,7 @@ def fetch_set_tables():
         finally:
             browser.close()
     data_date = parse_thai_date(short_head) or parse_thai_date(nvdr_head)
+    save_raw(data_date, {"nvdr": (NVDR_URL, nvdr_head, nvdr_rows), "short": (SHORT_URL, short_head, short_rows)})
     return parse_nvdr_rows(nvdr_rows), parse_short_rows(short_rows), data_date
 
 
@@ -702,7 +723,7 @@ def run():
     os.makedirs(HISTORY_DIR, exist_ok=True)
     keep = ("symbol", "nvdrNet", "nvdrPct", "shortVol", "shortPct", "shortOutVol", "shortOutPct", "close", "tags")
     with open(os.path.join(HISTORY_DIR, f"{data_date.isoformat()}.json"), "w", encoding="utf-8") as f:
-        json.dump({"date": data_date.isoformat(), "stocks": [{k: s.get(k) for k in keep} for s in stocks]},
+        json.dump({"date": data_date.isoformat(), "formulaVersion": cfg.get("formulaVersion", "v1.0"), "stocks": [{k: s.get(k) for k in keep} for s in stocks]},
                   f, ensure_ascii=False)
 
     prev = load_json(DATA_PATH, {})
@@ -710,6 +731,8 @@ def run():
     force = os.environ.get("FORCE_ALERT", "").lower() in ("1", "true", "yes")
 
     payload = {
+        "schemaVersion": SCHEMA_VERSION,
+        "formulaVersion": cfg.get("formulaVersion", "v1.0"),
         "updated_at": f"{now_bkk.strftime('%d/%m')}/{now_bkk.year + 543} {now_bkk.strftime('%H:%M')}",
         "data_date": data_date.isoformat(),
         "data_date_th": thai_date_str(data_date),
