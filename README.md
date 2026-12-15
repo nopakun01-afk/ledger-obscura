@@ -211,7 +211,7 @@ Secrets ใน GitHub: `LINE_CHANNEL_TOKEN`, `LINE_TARGET_ID` (กลุ่ม�
 
 ใช้ได้ทั้ง Claude, ChatGPT และ Codex · ทำเสร็จแล้วเพิ่มบรรทัดในข้อ 12
 
-**หมายเหตุการแก้โค้ด:** Claude ยังไม่มีสิทธิ์ push ตรงเข้า repo → แก้ไฟล์ผ่านหน้า GitHub editor ใน Chrome ของเจ้าของ (Claude in Chrome) แล้ว commit ตรงเข้า `main`
+**หมายเหตุการแก้โค้ด:** ตั้งแต่ 15 ธ.ค. Claude Desktop push ได้เอง (Git + GitHub CLI ล็อกอินบัญชีเจ้าของในเครื่อง) → แก้ในเครื่อง, รัน `python -m pytest -v tests`, commit เล็ก ๆ, push เข้า `main` · วิธีเดิมผ่าน GitHub editor ใน Chrome (ด้านล่าง) ยังใช้ได้
 (เทคนิค: ใส่เนื้อหาผ่าน CodeMirror view `document.querySelector('.cm-content').cmTile.view.dispatch(...)` แล้วตรวจ SHA-256 ให้ตรงก่อน commit)
 
 **ขยายระบบในอนาคต:** โครงสร้าง JSON + Actions รับ backtest หลายปี / หน้ารายหุ้น / ผู้เข้าชมจำนวนมากได้ · ถ้าต้องการ real-time, บัญชีลูกค้ารายคน, บอท LINE ถามตอบ → เพิ่ม Cloudflare D1 + Workers
