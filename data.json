@@ -1,5 +1,5 @@
 {
- "updated_at": "15/12/2569 09:08",
+ "updated_at": "15/12/2569 09:49",
  "data_date": "2026-12-14",
  "data_date_th": "14/12/2569",
  "basis": "value",
@@ -36,7 +36,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 3.22,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "A5",
@@ -63,7 +68,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.77,
+    "chgPct": 1.72,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "AAI",
@@ -90,7 +100,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 4.28,
+    "chgPct": 0.47,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "AAPL01",
@@ -117,7 +132,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "AAV",
@@ -144,7 +160,12 @@
    "fadeFromOutPct": 0.35,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.61,
+    "chgPct": 7.02,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "ACC",
@@ -171,7 +192,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.32,
+    "chgPct": -5.88,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "ACE",
@@ -198,7 +224,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.28,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "ADB",
@@ -225,7 +256,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.84,
+    "chgPct": 1.2,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "ADB-W1",
@@ -252,7 +288,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "ADVANC",
@@ -283,7 +320,12 @@
    "confirmed": true,
    "newTags": [
     "rebound"
-   ]
+   ],
+   "live": {
+    "price": 335.0,
+    "chgPct": 2.13,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "ADVICE",
@@ -310,7 +352,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 6.28,
+    "chgPct": 1.62,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "AE",
@@ -337,7 +384,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.19,
+    "chgPct": 35.71,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "AEONTS",
@@ -364,7 +416,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 90.25,
+    "chgPct": 0.84,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "AGE",
@@ -391,7 +448,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.26,
+    "chgPct": 0.8,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "AH",
@@ -418,7 +480,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 15.6,
+    "chgPct": -0.64,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "AI",
@@ -445,7 +512,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 3.32,
+    "chgPct": -0.6,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "AIE",
@@ -472,7 +544,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.31,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "AIRA",
@@ -499,7 +576,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.86,
+    "chgPct": -8.51,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "AIT",
@@ -526,7 +608,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 4.68,
+    "chgPct": -0.43,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "AJ",
@@ -553,7 +640,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.95,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "AJA",
@@ -580,7 +672,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.11,
+    "chgPct": 10.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "AKP",
@@ -607,7 +704,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.85,
+    "chgPct": -1.16,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "AKR",
@@ -634,7 +736,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.96,
+    "chgPct": 1.05,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "ALAB01",
@@ -661,7 +768,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "ALPHAX",
@@ -688,7 +796,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.15,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "ALT",
@@ -715,7 +828,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.34,
+    "chgPct": 4.69,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "AMANAH",
@@ -742,7 +860,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.62,
+    "chgPct": 1.64,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "AMARC",
@@ -769,7 +892,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 2.8,
+    "chgPct": 0.72,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "AMARIN",
@@ -796,7 +924,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.56,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "AMAT01",
@@ -823,7 +956,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "AMATA",
@@ -854,7 +988,12 @@
    "confirmed": false,
    "newTags": [
     "accum"
-   ]
+   ],
+   "live": {
+    "price": 24.8,
+    "chgPct": 1.22,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "AMATAV",
@@ -881,7 +1020,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 2.04,
+    "chgPct": 2.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "AMR",
@@ -908,7 +1052,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.34,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "AMZN01",
@@ -935,7 +1084,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "AMZN80",
@@ -962,7 +1112,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "ANAN",
@@ -989,7 +1140,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.31,
+    "chgPct": 3.33,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "AOT",
@@ -1018,7 +1174,12 @@
     "rebound"
    ],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 53.75,
+    "chgPct": 2.87,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "AP",
@@ -1045,7 +1206,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 8.4,
+    "chgPct": 0.24,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "APCO",
@@ -1072,7 +1238,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 3.0,
+    "chgPct": 0.67,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "ASEFA",
@@ -1099,7 +1270,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 6.3,
+    "chgPct": 0.32,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "ASIAN",
@@ -1126,7 +1302,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 7.26,
+    "chgPct": 0.28,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "ASK",
@@ -1153,7 +1334,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 9.14,
+    "chgPct": 0.22,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "ASML01",
@@ -1180,7 +1366,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "ASP",
@@ -1207,7 +1394,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 2.36,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "ASTS01",
@@ -1234,7 +1426,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "ASW",
@@ -1261,7 +1454,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 7.4,
+    "chgPct": -0.27,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "ATLAS",
@@ -1288,7 +1486,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.64,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "AU",
@@ -1315,7 +1518,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 4.0,
+    "chgPct": 1.01,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "AUCT",
@@ -1342,7 +1550,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 3.6,
+    "chgPct": 0.56,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "AURA",
@@ -1369,7 +1582,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 12.55,
+    "chgPct": 2.03,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "AWC",
@@ -1396,7 +1614,12 @@
    "fadeFromOutPct": 0.86,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 3.2,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "AYUD",
@@ -1423,7 +1646,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 41.0,
+    "chgPct": -0.24,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "B52",
@@ -1450,7 +1678,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "BA",
@@ -1477,7 +1706,12 @@
    "fadeFromOutPct": 0.71,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 18.9,
+    "chgPct": 0.8,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "BABA01",
@@ -1504,7 +1738,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "BAFS",
@@ -1531,7 +1766,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 9.0,
+    "chgPct": 0.22,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "BAM",
@@ -1558,7 +1798,12 @@
    "fadeFromOutPct": 1.25,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 6.36,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "BANPU",
@@ -1585,7 +1830,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "BAY",
@@ -1612,7 +1858,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 39.0,
+    "chgPct": 2.36,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "BBGI",
@@ -1639,7 +1890,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 5.22,
+    "chgPct": 2.35,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "BBIK",
@@ -1666,7 +1922,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 19.4,
+    "chgPct": -1.02,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "BBL",
@@ -1697,7 +1958,12 @@
    "confirmed": false,
    "newTags": [
     "danger"
-   ]
+   ],
+   "live": {
+    "price": 180.5,
+    "chgPct": 0.84,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "BCH",
@@ -1724,7 +1990,12 @@
    "fadeFromOutPct": 1.27,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 11.7,
+    "chgPct": 0.43,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "BCP",
@@ -1751,7 +2022,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 39.4,
+    "chgPct": 0.77,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "BCPG",
@@ -1778,7 +2054,12 @@
    "fadeFromOutPct": 0.45,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 6.62,
+    "chgPct": 2.8,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "BDMS",
@@ -1809,7 +2090,12 @@
    "confirmed": false,
    "newTags": [
     "rebound"
-   ]
+   ],
+   "live": {
+    "price": 20.8,
+    "chgPct": -0.48,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "BE8",
@@ -1836,7 +2122,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 3.92,
+    "chgPct": 1.03,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "BEAUTY",
@@ -1863,7 +2154,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.26,
+    "chgPct": -3.7,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "BEC",
@@ -1890,7 +2186,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.83,
+    "chgPct": -0.54,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "BEM",
@@ -1917,7 +2218,12 @@
    "fadeFromOutPct": 0.95,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 6.78,
+    "chgPct": 0.89,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "BGC",
@@ -1944,7 +2250,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 5.28,
+    "chgPct": -0.75,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "BGRIM",
@@ -1971,7 +2282,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 19.75,
+    "chgPct": -1.25,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "BH",
@@ -2002,7 +2318,12 @@
    "confirmed": false,
    "newTags": [
     "rebound"
-   ]
+   ],
+   "live": {
+    "price": 186.5,
+    "chgPct": 0.27,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "BIDU01",
@@ -2029,7 +2350,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "BIDU80",
@@ -2056,7 +2378,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "BILIBILI01",
@@ -2083,7 +2406,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "BIOTEC",
@@ -2110,7 +2434,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.27,
+    "chgPct": 3.85,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "BIS",
@@ -2137,7 +2466,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.94,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "BIZ",
@@ -2164,7 +2498,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 5.86,
+    "chgPct": -0.34,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "BJC",
@@ -2191,7 +2530,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 21.7,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "BKGI",
@@ -2218,7 +2562,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 2.16,
+    "chgPct": 0.93,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "BKIH",
@@ -2245,7 +2594,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 398.0,
+    "chgPct": -0.5,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "BLA",
@@ -2272,7 +2626,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 21.2,
+    "chgPct": 1.44,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "BLAND",
@@ -2299,7 +2658,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.47,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "BLC",
@@ -2326,7 +2690,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 3.54,
+    "chgPct": 1.72,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "BM",
@@ -2353,7 +2722,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.23,
+    "chgPct": 0.82,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "BOL",
@@ -2380,7 +2754,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 5.02,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "BONDUS01",
@@ -2407,7 +2786,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "BRR",
@@ -2434,7 +2814,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 3.58,
+    "chgPct": 1.13,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "BSM",
@@ -2461,7 +2846,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.57,
+    "chgPct": -5.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "BTC",
@@ -2488,7 +2878,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.18,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "BTG",
@@ -2515,7 +2910,12 @@
    "fadeFromOutPct": 0.27,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 22.45,
+    "chgPct": 0.9,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "BTS",
@@ -2546,7 +2946,12 @@
    "confirmed": true,
    "newTags": [
     "rebound"
-   ]
+   ],
+   "live": {
+    "price": 1.72,
+    "chgPct": 2.38,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "BTW",
@@ -2573,7 +2978,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.09,
+    "chgPct": 12.5,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "BWG",
@@ -2600,7 +3010,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.17,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "BYD",
@@ -2627,7 +3042,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.29,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "BYDCOM01",
@@ -2654,7 +3074,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "BYDCOM80",
@@ -2681,7 +3102,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "CATL01",
@@ -2708,7 +3130,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "CBG",
@@ -2735,7 +3158,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 64.5,
+    "chgPct": -1.53,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "CCET",
@@ -2762,7 +3190,12 @@
    "fadeFromOutPct": 0.68,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 6.12,
+    "chgPct": 2.34,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "CENTEL",
@@ -2789,7 +3222,12 @@
    "fadeFromOutPct": 0.82,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 44.9,
+    "chgPct": 0.67,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "CEYE",
@@ -2816,7 +3254,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.81,
+    "chgPct": -3.57,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "CFARM",
@@ -2843,7 +3286,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.86,
+    "chgPct": 1.18,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "CFRESH",
@@ -2870,7 +3318,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.41,
+    "chgPct": -0.7,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "CGD",
@@ -2897,7 +3350,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.09,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "CGH",
@@ -2924,7 +3382,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.7,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "CHAYO",
@@ -2951,7 +3414,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.08,
+    "chgPct": 1.89,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "CHAYO-W4",
@@ -2978,7 +3446,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "CHG",
@@ -3005,7 +3474,12 @@
    "fadeFromOutPct": 0.48,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.75,
+    "chgPct": -0.57,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "CHNXT5023",
@@ -3032,7 +3506,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "CK",
@@ -3059,7 +3534,12 @@
    "fadeFromOutPct": 0.47,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 17.3,
+    "chgPct": 1.47,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "CKP",
@@ -3086,7 +3566,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 2.18,
+    "chgPct": -0.91,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "CMAN",
@@ -3113,7 +3598,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 2.76,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "CMR",
@@ -3140,7 +3630,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.26,
+    "chgPct": 0.8,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "CN01",
@@ -3167,7 +3662,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "CN23",
@@ -3194,7 +3690,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "CNROBOAI23",
@@ -3221,7 +3718,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "CNSTAR5023",
@@ -3248,7 +3746,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "CNT",
@@ -3275,7 +3774,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 2.02,
+    "chgPct": 18.13,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "CNTECH01",
@@ -3302,7 +3806,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "COCOCO",
@@ -3329,7 +3834,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 4.82,
+    "chgPct": 2.12,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "COM7",
@@ -3360,7 +3870,12 @@
    "confirmed": false,
    "newTags": [
     "rebound"
-   ]
+   ],
+   "live": {
+    "price": 30.6,
+    "chgPct": 1.32,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "COMAN",
@@ -3387,7 +3902,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.46,
+    "chgPct": 4.55,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "CPALL",
@@ -3416,7 +3936,12 @@
     "rebound"
    ],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 51.25,
+    "chgPct": 0.49,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "CPAXT",
@@ -3443,7 +3968,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 16.1,
+    "chgPct": -1.23,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "CPF",
@@ -3474,7 +4004,12 @@
    "confirmed": true,
    "newTags": [
     "danger"
-   ]
+   ],
+   "live": {
+    "price": 19.7,
+    "chgPct": 0.77,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "CPN",
@@ -3503,7 +4038,12 @@
     "rebound"
    ],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 65.25,
+    "chgPct": 0.77,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "CPW",
@@ -3530,7 +4070,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 2.56,
+    "chgPct": 0.79,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "CRANE",
@@ -3557,7 +4102,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.27,
+    "chgPct": 3.85,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "CRC",
@@ -3588,7 +4138,12 @@
    "confirmed": false,
    "newTags": [
     "rebound"
-   ]
+   ],
+   "live": {
+    "price": 29.8,
+    "chgPct": 2.76,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "CREDIT",
@@ -3615,7 +4170,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 26.7,
+    "chgPct": 3.49,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "CSS",
@@ -3642,7 +4202,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.9,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "DCC",
@@ -3669,7 +4234,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.23,
+    "chgPct": -0.81,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "DDD",
@@ -3696,7 +4266,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 4.32,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "DELTA",
@@ -3725,7 +4300,12 @@
     "danger"
    ],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 172.5,
+    "chgPct": 2.07,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "DEMCO",
@@ -3752,7 +4332,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 3.86,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "DEXON",
@@ -3779,7 +4364,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.15,
+    "chgPct": 2.68,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "DITTO",
@@ -3806,7 +4396,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 11.95,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "DMT",
@@ -3833,7 +4428,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 11.95,
+    "chgPct": -0.42,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "DOD",
@@ -3860,7 +4460,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.5,
+    "chgPct": -1.96,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "DOHOME",
@@ -3887,7 +4492,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 3.28,
+    "chgPct": -1.2,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "DTCENT",
@@ -3914,7 +4524,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.87,
+    "chgPct": 1.16,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "E1VFVN3001",
@@ -3941,7 +4556,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "EA",
@@ -3968,7 +4584,12 @@
    "fadeFromOutPct": 1.25,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 2.34,
+    "chgPct": 2.63,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "EAST",
@@ -3995,7 +4616,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.6,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "EASTW",
@@ -4022,7 +4648,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 3.1,
+    "chgPct": 0.65,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "EFORL",
@@ -4049,7 +4680,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.11,
+    "chgPct": -8.33,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "EGCO",
@@ -4080,7 +4716,12 @@
    "confirmed": true,
    "newTags": [
     "rebound"
-   ]
+   ],
+   "live": {
+    "price": 134.0,
+    "chgPct": 0.75,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "EKH",
@@ -4107,7 +4748,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 5.08,
+    "chgPct": -0.39,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "EMPIRE",
@@ -4134,7 +4780,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.15,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "EPG",
@@ -4161,7 +4812,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 5.28,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "ERW",
@@ -4188,7 +4844,12 @@
    "fadeFromOutPct": 0.25,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 3.3,
+    "chgPct": 0.61,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "ESTAR",
@@ -4215,7 +4876,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.23,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "ETC",
@@ -4242,7 +4908,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.6,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "EVER",
@@ -4269,7 +4940,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.06,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "FLE",
@@ -4296,7 +4972,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.15,
+    "chgPct": 0.88,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "FM",
@@ -4323,7 +5004,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 4.42,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "FORTH",
@@ -4350,7 +5036,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 10.65,
+    "chgPct": 2.4,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "FPT",
@@ -4377,7 +5068,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 6.34,
+    "chgPct": -0.31,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "FSMART",
@@ -4404,7 +5100,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 5.9,
+    "chgPct": 0.34,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "FTE",
@@ -4431,7 +5132,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 2.58,
+    "chgPct": 0.78,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "FUEVFVND01",
@@ -4458,7 +5164,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "GABLE",
@@ -4485,7 +5192,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 4.66,
+    "chgPct": 0.87,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "GC",
@@ -4512,7 +5224,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 5.28,
+    "chgPct": 0.38,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "GFPT",
@@ -4539,7 +5256,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 9.82,
+    "chgPct": 1.45,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "GGC",
@@ -4566,7 +5288,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 6.26,
+    "chgPct": 1.29,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "GJS",
@@ -4593,7 +5320,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.09,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "GLD",
@@ -4620,7 +5352,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 4.93,
+    "chgPct": -0.2,
+    "date": "2026-12-15"
+   }
   },
   {
    "symbol": "GLOBAL",
@@ -4647,7 +5384,12 @@
    "fadeFromOutPct": 0.64,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 7.2,
+    "chgPct": -0.28,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "GOLDM01",
@@ -4674,7 +5416,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "GOOGL01",
@@ -4701,7 +5444,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "GPSC",
@@ -4732,7 +5476,12 @@
    "confirmed": true,
    "newTags": [
     "rebound"
-   ]
+   ],
+   "live": {
+    "price": 50.25,
+    "chgPct": 1.11,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "GRAMMY",
@@ -4759,7 +5508,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 5.14,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "GST",
@@ -4786,7 +5540,12 @@
    "fadeFromOutPct": 0.52,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 8.32,
+    "chgPct": -0.24,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "GTV",
@@ -4813,7 +5572,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.03,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "GULF",
@@ -4842,7 +5606,12 @@
     "accum"
    ],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 59.25,
+    "chgPct": 0.42,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "GUNKUL",
@@ -4869,7 +5638,12 @@
    "fadeFromOutPct": 0.47,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 4.3,
+    "chgPct": 1.9,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "HANA",
@@ -4900,7 +5674,12 @@
    "confirmed": true,
    "newTags": [
     "accum"
-   ]
+   ],
+   "live": {
+    "price": 43.0,
+    "chgPct": 6.97,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "HENG",
@@ -4927,7 +5706,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.76,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "HFT",
@@ -4954,7 +5738,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 4.0,
+    "chgPct": -0.5,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "HK01",
@@ -4981,7 +5770,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "HL",
@@ -5008,7 +5798,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 4.42,
+    "chgPct": -0.9,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "HMPRO",
@@ -5037,7 +5832,12 @@
     "accum"
    ],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 6.46,
+    "chgPct": 0.94,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "HTC",
@@ -5064,7 +5864,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 15.45,
+    "chgPct": -0.32,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "HTECH",
@@ -5091,7 +5896,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 4.54,
+    "chgPct": 1.79,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "HUMAN",
@@ -5118,7 +5928,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 4.9,
+    "chgPct": 0.82,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "ICHI",
@@ -5145,7 +5960,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 16.5,
+    "chgPct": -0.9,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "ICN",
@@ -5172,7 +5992,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.96,
+    "chgPct": 0.51,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "IFS",
@@ -5199,7 +6024,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 2.1,
+    "chgPct": 1.94,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "IHL",
@@ -5226,7 +6056,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.19,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "IIG",
@@ -5253,7 +6088,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.17,
+    "chgPct": -2.5,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "III",
@@ -5280,7 +6120,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 4.64,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "ILINK",
@@ -5307,7 +6152,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 4.78,
+    "chgPct": 0.42,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "ILM",
@@ -5334,7 +6184,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 15.3,
+    "chgPct": 2.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "INDIA01",
@@ -5361,7 +6216,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "INET",
@@ -5388,7 +6244,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 3.78,
+    "chgPct": -0.53,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "INSET",
@@ -5415,7 +6276,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 3.42,
+    "chgPct": 5.56,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "INTEL01",
@@ -5442,7 +6308,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "IRC",
@@ -5469,7 +6336,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 13.1,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "IROYAL",
@@ -5496,7 +6368,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 3.34,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "IRPC",
@@ -5527,7 +6404,12 @@
    "confirmed": true,
    "newTags": [
     "rebound"
-   ]
+   ],
+   "live": {
+    "price": 2.06,
+    "chgPct": 1.98,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "ISRG01",
@@ -5554,7 +6436,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "IT",
@@ -5581,7 +6464,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 6.3,
+    "chgPct": 0.64,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "ITC",
@@ -5608,7 +6496,12 @@
    "fadeFromOutPct": 0.1,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 18.15,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "ITD",
@@ -5635,7 +6528,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.3,
+    "chgPct": -3.23,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "ITEL",
@@ -5662,7 +6560,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.31,
+    "chgPct": 0.77,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "IVL",
@@ -5689,7 +6592,12 @@
    "fadeFromOutPct": 0.51,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 22.4,
+    "chgPct": 0.9,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "J",
@@ -5716,7 +6624,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.61,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "JAPAN10001",
@@ -5743,7 +6656,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "JAS",
@@ -5770,7 +6684,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.54,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "JCK",
@@ -5797,7 +6716,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.16,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "JD80",
@@ -5824,7 +6748,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "JMART",
@@ -5855,7 +6780,12 @@
    "confirmed": true,
    "newTags": [
     "accum"
-   ]
+   ],
+   "live": {
+    "price": 9.1,
+    "chgPct": 5.32,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "JMT",
@@ -5882,7 +6812,12 @@
    "fadeFromOutPct": 0.91,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 9.28,
+    "chgPct": 0.87,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "JR",
@@ -5909,7 +6844,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.79,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "JTS",
@@ -5936,7 +6876,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 9.88,
+    "chgPct": -0.2,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "KAMART",
@@ -5963,7 +6908,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 6.5,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "KBANK",
@@ -5994,7 +6944,12 @@
    "confirmed": false,
    "newTags": [
     "danger"
-   ]
+   ],
+   "live": {
+    "price": 248.0,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "KC",
@@ -6021,7 +6976,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.01,
+    "chgPct": -50.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "KCC",
@@ -6048,7 +7008,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 2.32,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "KCE",
@@ -6079,7 +7044,12 @@
    "confirmed": false,
    "newTags": [
     "accum"
-   ]
+   ],
+   "live": {
+    "price": 55.75,
+    "chgPct": 8.25,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "KCG",
@@ -6106,7 +7076,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 11.9,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "KGEN",
@@ -6133,7 +7108,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.82,
+    "chgPct": 1.68,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "KGI",
@@ -6160,7 +7140,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 4.9,
+    "chgPct": 0.41,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "KIAT",
@@ -6187,7 +7172,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.32,
+    "chgPct": -3.03,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "KISS",
@@ -6214,7 +7204,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 3.56,
+    "chgPct": 0.56,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "KK",
@@ -6241,7 +7236,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.84,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "KKP",
@@ -6272,7 +7272,12 @@
    "confirmed": false,
    "newTags": [
     "accum"
-   ]
+   ],
+   "live": {
+    "price": 106.0,
+    "chgPct": 1.44,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "KLINIQ",
@@ -6299,7 +7304,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 37.3,
+    "chgPct": 0.81,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "KOREA01",
@@ -6326,7 +7336,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "KSL",
@@ -6353,7 +7364,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.47,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "KTB",
@@ -6384,7 +7400,12 @@
    "confirmed": false,
    "newTags": [
     "danger"
-   ]
+   ],
+   "live": {
+    "price": 43.1,
+    "chgPct": 1.17,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "KTC",
@@ -6415,7 +7436,12 @@
    "confirmed": true,
    "newTags": [
     "accum"
-   ]
+   ],
+   "live": {
+    "price": 35.6,
+    "chgPct": 1.14,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "KUAISH01",
@@ -6442,7 +7468,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "LANNA",
@@ -6469,7 +7496,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 14.7,
+    "chgPct": -0.34,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "LH",
@@ -6500,7 +7532,12 @@
    "confirmed": false,
    "newTags": [
     "rebound"
-   ]
+   ],
+   "live": {
+    "price": 3.68,
+    "chgPct": 0.55,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "LHFG",
@@ -6527,7 +7564,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.14,
+    "chgPct": 0.88,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "LHK",
@@ -6554,7 +7596,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 3.52,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "LITE01",
@@ -6581,7 +7628,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "LOXLEY",
@@ -6608,7 +7656,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.62,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "LPN",
@@ -6635,7 +7688,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.43,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "LRCX01",
@@ -6662,7 +7720,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "LTS",
@@ -6689,7 +7748,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.78,
+    "chgPct": 2.3,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "LVMH01",
@@ -6716,7 +7780,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "M",
@@ -6743,7 +7808,12 @@
    "fadeFromOutPct": 0.49,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 20.5,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "MADAME",
@@ -6770,7 +7840,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.75,
+    "chgPct": 1.74,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "MADAME-W6",
@@ -6797,7 +7872,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "MAGURO",
@@ -6824,7 +7900,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 16.0,
+    "chgPct": 0.63,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "MAJOR",
@@ -6851,7 +7932,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 9.66,
+    "chgPct": 1.9,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "MALEE",
@@ -6878,7 +7964,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 3.52,
+    "chgPct": 0.57,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "MASTER",
@@ -6905,7 +7996,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 7.38,
+    "chgPct": 1.37,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "MATI",
@@ -6932,7 +8028,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 3.4,
+    "chgPct": 1.8,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "MBAX",
@@ -6959,7 +8060,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.84,
+    "chgPct": -1.08,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "MBK",
@@ -6986,7 +8092,12 @@
    "fadeFromOutPct": 0.1,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 20.05,
+    "chgPct": 1.26,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "MC",
@@ -7013,7 +8124,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 11.15,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "MCS",
@@ -7040,7 +8156,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 8.0,
+    "chgPct": 1.01,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "MEB",
@@ -7067,7 +8188,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 9.98,
+    "chgPct": 0.4,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "MEDEZE",
@@ -7094,7 +8220,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 5.96,
+    "chgPct": -0.67,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "MEGA",
@@ -7121,7 +8252,12 @@
    "fadeFromOutPct": 0.2,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 36.4,
+    "chgPct": 1.96,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "MEITUAN80",
@@ -7148,7 +8284,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "METCO",
@@ -7175,7 +8312,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 324.0,
+    "chgPct": 0.62,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "MFC",
@@ -7202,7 +8344,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 24.15,
+    "chgPct": 0.21,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "MFEC",
@@ -7229,7 +8376,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 6.86,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "MGC",
@@ -7256,7 +8408,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 6.42,
+    "chgPct": 7.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "MGT",
@@ -7283,7 +8440,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 2.04,
+    "chgPct": -1.92,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "MICRO",
@@ -7310,7 +8472,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.15,
+    "chgPct": 0.88,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "MICRON01",
@@ -7337,7 +8504,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "MINT",
@@ -7364,7 +8532,12 @@
    "fadeFromOutPct": 1.23,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 23.45,
+    "chgPct": 0.43,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "MJD",
@@ -7391,7 +8564,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.26,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "MK",
@@ -7418,7 +8596,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.54,
+    "chgPct": -3.57,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "ML",
@@ -7445,7 +8628,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.43,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "MONO",
@@ -7472,7 +8660,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.35,
+    "chgPct": 6.06,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "MOSHI",
@@ -7499,7 +8692,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 34.5,
+    "chgPct": 0.58,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "MRDIYT",
@@ -7526,7 +8724,12 @@
    "fadeFromOutPct": 0.06,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 9.02,
+    "chgPct": 1.58,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "MSFT01",
@@ -7553,7 +8756,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "MST",
@@ -7580,7 +8784,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 7.46,
+    "chgPct": 0.27,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "MTC",
@@ -7611,7 +8820,12 @@
    "confirmed": true,
    "newTags": [
     "accum"
-   ]
+   ],
+   "live": {
+    "price": 29.0,
+    "chgPct": 2.47,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "NAT",
@@ -7638,7 +8852,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 2.16,
+    "chgPct": 2.86,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "NATION",
@@ -7665,7 +8884,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.02,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "NBIS01",
@@ -7692,7 +8916,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "NCAP",
@@ -7719,7 +8944,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 2.82,
+    "chgPct": 2.92,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "NCP",
@@ -7746,7 +8976,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.86,
+    "chgPct": 4.88,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "NDR",
@@ -7773,7 +9008,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.56,
+    "chgPct": 0.65,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "NDX01",
@@ -7800,7 +9040,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "NEO",
@@ -7827,7 +9068,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 20.45,
+    "chgPct": -1.21,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "NER",
@@ -7854,7 +9100,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 4.56,
+    "chgPct": 1.33,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "NETBAY",
@@ -7881,7 +9132,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 9.98,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "NEX",
@@ -7908,7 +9164,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.75,
+    "chgPct": 2.74,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "NKI",
@@ -7935,7 +9196,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 17.95,
+    "chgPct": 0.28,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "NKT",
@@ -7962,7 +9228,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 3.68,
+    "chgPct": 0.55,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "NOBLE",
@@ -7989,7 +9260,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.21,
+    "chgPct": 2.54,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "NRF",
@@ -8016,7 +9292,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.18,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "NSL",
@@ -8043,7 +9324,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 23.9,
+    "chgPct": 3.46,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "NTF",
@@ -8070,7 +9356,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 14.15,
+    "chgPct": 4.04,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "NTV",
@@ -8097,7 +9388,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 18.75,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "NV",
@@ -8124,7 +9420,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.54,
+    "chgPct": 1.89,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "NVDA01",
@@ -8151,7 +9452,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "NYT",
@@ -8178,7 +9480,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 4.04,
+    "chgPct": -0.49,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "OKJ",
@@ -8205,7 +9512,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 3.16,
+    "chgPct": 1.28,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "ONEE",
@@ -8232,7 +9544,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 2.88,
+    "chgPct": 0.7,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "OR",
@@ -8259,7 +9576,12 @@
    "fadeFromOutPct": 0.2,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 12.45,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "ORCL01",
@@ -8286,7 +9608,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "ORI",
@@ -8313,7 +9636,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.4,
+    "chgPct": 0.72,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "OSP",
@@ -8340,7 +9668,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 21.35,
+    "chgPct": -1.39,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "PAP",
@@ -8367,7 +9700,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 2.9,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "PB",
@@ -8394,7 +9732,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 45.5,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "PCC",
@@ -8421,7 +9764,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 3.08,
+    "chgPct": 1.32,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "PCE",
@@ -8448,7 +9796,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 2.16,
+    "chgPct": 0.93,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "PCSGH",
@@ -8475,7 +9828,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 2.76,
+    "chgPct": 0.73,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "PDJ",
@@ -8502,7 +9860,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.5,
+    "chgPct": 2.74,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "PEER",
@@ -8529,7 +9892,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.12,
+    "chgPct": 9.09,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "PF",
@@ -8556,7 +9924,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.02,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "PHAT",
@@ -8583,7 +9956,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.3,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "PIN",
@@ -8610,7 +9988,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 4.0,
+    "chgPct": -0.5,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "PIS",
@@ -8637,7 +10020,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 5.04,
+    "chgPct": 0.4,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "PL",
@@ -8664,7 +10052,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.12,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "PLANB",
@@ -8691,7 +10084,12 @@
    "fadeFromOutPct": 0.16,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 7.78,
+    "chgPct": 2.91,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "PLANET",
@@ -8718,7 +10116,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.36,
+    "chgPct": -14.29,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "PLAT",
@@ -8745,7 +10148,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.7,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "PLE",
@@ -8772,7 +10180,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.04,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "PLTR01",
@@ -8799,7 +10212,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "PLUS",
@@ -8826,7 +10240,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.82,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "PM",
@@ -8853,7 +10272,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 10.4,
+    "chgPct": 0.48,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "PMC",
@@ -8880,7 +10304,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.89,
+    "chgPct": -1.11,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "PMTA",
@@ -8907,7 +10336,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 8.24,
+    "chgPct": 2.23,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "POLY",
@@ -8934,7 +10368,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 6.82,
+    "chgPct": 1.79,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "PPPM",
@@ -8961,7 +10400,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.28,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "PPS",
@@ -8988,7 +10432,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.17,
+    "chgPct": 6.25,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "PQS",
@@ -9015,7 +10464,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.11,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "PR9",
@@ -9042,7 +10496,12 @@
    "fadeFromOutPct": 0.02,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 19.6,
+    "chgPct": 0.51,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "PRI",
@@ -9069,7 +10528,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 2.86,
+    "chgPct": -13.86,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "PRIME",
@@ -9096,7 +10560,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.05,
+    "chgPct": 25.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "PRM",
@@ -9123,7 +10592,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 8.54,
+    "chgPct": -0.47,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "PSGC",
@@ -9150,7 +10624,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 4.18,
+    "chgPct": -0.95,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "PSH",
@@ -9177,7 +10656,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 3.58,
+    "chgPct": 0.56,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "PSL",
@@ -9204,7 +10688,12 @@
    "fadeFromOutPct": 0.6,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 8.66,
+    "chgPct": -1.14,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "PSP",
@@ -9231,7 +10720,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 6.5,
+    "chgPct": 0.62,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "PT",
@@ -9258,7 +10752,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 10.35,
+    "chgPct": 0.49,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "PTG",
@@ -9285,7 +10784,12 @@
    "fadeFromOutPct": 0.78,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 6.94,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "PTL",
@@ -9312,7 +10816,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 13.9,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "PTT",
@@ -9343,7 +10852,12 @@
    "confirmed": false,
    "newTags": [
     "danger"
-   ]
+   ],
+   "live": {
+    "price": 37.9,
+    "chgPct": 0.26,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "PTTEP",
@@ -9374,7 +10888,12 @@
    "confirmed": false,
    "newTags": [
     "danger"
-   ]
+   ],
+   "live": {
+    "price": 140.5,
+    "chgPct": -0.35,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "PTTGC",
@@ -9403,7 +10922,12 @@
     "danger"
    ],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 37.5,
+    "chgPct": 0.27,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "PYLON",
@@ -9430,7 +10954,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 3.78,
+    "chgPct": 3.28,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "QH",
@@ -9457,7 +10986,12 @@
    "fadeFromOutPct": 0.3,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.36,
+    "chgPct": -0.73,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "QUICK",
@@ -9484,7 +11018,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 4.72,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "RABBIT",
@@ -9511,7 +11050,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.28,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "RAM",
@@ -9538,7 +11082,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 21.0,
+    "chgPct": 0.48,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "RATCH",
@@ -9565,7 +11114,12 @@
    "fadeFromOutPct": 0.73,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 35.9,
+    "chgPct": 1.13,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "RBF",
@@ -9592,7 +11146,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 5.16,
+    "chgPct": -0.77,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "RCL",
@@ -9619,7 +11178,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 38.1,
+    "chgPct": -1.04,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "RJH",
@@ -9646,7 +11210,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 18.5,
+    "chgPct": -0.27,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "RKLB01",
@@ -9673,7 +11242,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "RML",
@@ -9700,7 +11270,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.06,
+    "chgPct": -14.29,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "ROCTEC",
@@ -9727,7 +11302,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.53,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "ROH",
@@ -9754,7 +11334,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.12,
+    "chgPct": -7.69,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "ROJNA",
@@ -9781,7 +11366,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 5.52,
+    "chgPct": 0.36,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "RPC",
@@ -9808,7 +11398,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.38,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "RS",
@@ -9835,7 +11430,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.13,
+    "chgPct": 8.33,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "RWI",
@@ -9862,7 +11462,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.52,
+    "chgPct": 4.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "S",
@@ -9889,7 +11494,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.51,
+    "chgPct": 2.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SA",
@@ -9916,7 +11526,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 6.92,
+    "chgPct": 0.58,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SABINA",
@@ -9943,7 +11558,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 15.5,
+    "chgPct": 0.65,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SAFE",
@@ -9970,7 +11590,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 4.58,
+    "chgPct": 0.44,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SAK",
@@ -9997,7 +11622,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 3.1,
+    "chgPct": 0.65,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SALEE",
@@ -10024,7 +11654,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.5,
+    "chgPct": 2.04,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SAMART",
@@ -10051,7 +11686,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 5.36,
+    "chgPct": 0.37,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SAMTEL",
@@ -10078,7 +11718,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 3.08,
+    "chgPct": 1.32,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SAPPE",
@@ -10105,7 +11750,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 32.8,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SAT",
@@ -10132,7 +11782,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 17.15,
+    "chgPct": -0.29,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SAV",
@@ -10159,7 +11814,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 12.0,
+    "chgPct": -0.41,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SAWAD",
@@ -10190,7 +11850,12 @@
    "confirmed": true,
    "newTags": [
     "rebound"
-   ]
+   ],
+   "live": {
+    "price": 21.05,
+    "chgPct": 2.18,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SC",
@@ -10217,7 +11882,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.87,
+    "chgPct": 1.08,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SCAP",
@@ -10244,7 +11914,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.48,
+    "chgPct": 2.07,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SCB",
@@ -10275,7 +11950,12 @@
    "confirmed": false,
    "newTags": [
     "rebound"
-   ]
+   ],
+   "live": {
+    "price": 153.5,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SCC",
@@ -10306,7 +11986,12 @@
    "confirmed": true,
    "newTags": [
     "rebound"
-   ]
+   ],
+   "live": {
+    "price": 237.0,
+    "chgPct": 1.72,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SCCC",
@@ -10333,7 +12018,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 153.0,
+    "chgPct": 0.33,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SCGD",
@@ -10360,7 +12050,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 7.12,
+    "chgPct": 2.3,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SCGP",
@@ -10389,7 +12084,12 @@
     "accum"
    ],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 25.1,
+    "chgPct": 3.72,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SCI",
@@ -10416,7 +12116,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.63,
+    "chgPct": -12.5,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SCM",
@@ -10443,7 +12148,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.12,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SCP",
@@ -10470,7 +12180,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 9.9,
+    "chgPct": 2.7,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SEAFCO",
@@ -10497,7 +12212,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 2.56,
+    "chgPct": -1.54,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SEAOIL",
@@ -10524,7 +12244,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 3.44,
+    "chgPct": 0.58,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SECURE",
@@ -10551,7 +12276,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 13.5,
+    "chgPct": 2.66,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SELIC",
@@ -10578,7 +12308,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 3.06,
+    "chgPct": 2.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SENA",
@@ -10605,7 +12340,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.27,
+    "chgPct": 0.79,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SFLEX",
@@ -10632,7 +12372,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 3.0,
+    "chgPct": 2.74,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SGC",
@@ -10659,7 +12404,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.6,
+    "chgPct": 3.23,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SGP",
@@ -10686,7 +12436,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 7.8,
+    "chgPct": -0.76,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SHR",
@@ -10713,7 +12468,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.42,
+    "chgPct": 0.71,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SICT",
@@ -10740,7 +12500,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 2.84,
+    "chgPct": 1.43,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SIMAT",
@@ -10767,7 +12532,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.5,
+    "chgPct": 4.17,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SINGER",
@@ -10794,7 +12564,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 10.75,
+    "chgPct": 3.37,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SIRI",
@@ -10821,7 +12596,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.44,
+    "chgPct": 0.7,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SIS",
@@ -10848,7 +12628,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 22.8,
+    "chgPct": 1.79,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SISB",
@@ -10875,7 +12660,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 8.18,
+    "chgPct": 0.25,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SITHAI",
@@ -10902,7 +12692,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.02,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SJWD",
@@ -10929,7 +12724,12 @@
    "fadeFromOutPct": 0.01,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 11.05,
+    "chgPct": 0.91,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SKR",
@@ -10956,7 +12756,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 8.0,
+    "chgPct": -0.25,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SKY",
@@ -10983,7 +12788,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 14.35,
+    "chgPct": -1.03,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SMIC01",
@@ -11010,7 +12820,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "SMO",
@@ -11037,7 +12848,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 2.58,
+    "chgPct": -1.53,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SMPC",
@@ -11064,7 +12880,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 9.8,
+    "chgPct": 0.2,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SMT",
@@ -11091,7 +12912,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 5.42,
+    "chgPct": 5.45,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SNNP",
@@ -11118,7 +12944,12 @@
    "fadeFromOutPct": 0.1,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 6.24,
+    "chgPct": -0.95,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SO",
@@ -11145,7 +12976,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 4.56,
+    "chgPct": 0.44,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SOLAR",
@@ -11172,7 +13008,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.31,
+    "chgPct": -3.12,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SP50001",
@@ -11199,7 +13040,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "SPA",
@@ -11226,7 +13068,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 2.86,
+    "chgPct": -0.69,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SPACEX01",
@@ -11253,7 +13100,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "SPALI",
@@ -11280,7 +13128,12 @@
    "fadeFromOutPct": 1.16,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 15.25,
+    "chgPct": 0.99,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SPCG",
@@ -11307,7 +13160,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 9.56,
+    "chgPct": 0.84,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SPRC",
@@ -11336,7 +13194,12 @@
     "rebound"
    ],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 12.3,
+    "chgPct": 1.23,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SPVI",
@@ -11363,7 +13226,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 3.24,
+    "chgPct": 0.62,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SQ",
@@ -11390,7 +13258,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.14,
+    "chgPct": -6.67,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SRICHA",
@@ -11417,7 +13290,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 17.3,
+    "chgPct": 0.87,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SSF",
@@ -11444,7 +13322,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 5.0,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SSP",
@@ -11471,7 +13354,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 7.3,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "STA",
@@ -11502,7 +13390,12 @@
    "confirmed": true,
    "newTags": [
     "accum"
-   ]
+   ],
+   "live": {
+    "price": 18.4,
+    "chgPct": 6.98,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "STANLY",
@@ -11529,7 +13422,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 236.0,
+    "chgPct": -0.42,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "STAR5001",
@@ -11556,7 +13454,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "STECON",
@@ -11583,7 +13482,12 @@
    "fadeFromOutPct": 0.13,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 14.95,
+    "chgPct": 1.01,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "STGT",
@@ -11610,7 +13514,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 8.64,
+    "chgPct": 1.89,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "STI",
@@ -11637,7 +13546,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.11,
+    "chgPct": 2.78,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "STOWER",
@@ -11664,7 +13578,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.04,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "STP",
@@ -11691,7 +13610,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 11.75,
+    "chgPct": 0.43,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "STPI",
@@ -11718,7 +13642,12 @@
    "fadeFromOutPct": 0.19,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 4.24,
+    "chgPct": 1.44,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "STX",
@@ -11745,7 +13674,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.63,
+    "chgPct": 6.78,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SUC",
@@ -11772,7 +13706,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 26.8,
+    "chgPct": 0.37,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SUPER",
@@ -11799,7 +13738,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.12,
+    "chgPct": 9.09,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SUSCO",
@@ -11826,7 +13770,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 2.28,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SVOA",
@@ -11853,7 +13802,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.61,
+    "chgPct": 0.62,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SVT",
@@ -11880,7 +13834,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.51,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SYNEX",
@@ -11907,7 +13866,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 8.9,
+    "chgPct": 0.45,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "SYNTEC",
@@ -11934,7 +13898,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.75,
+    "chgPct": 1.16,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TACC",
@@ -11961,7 +13930,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 5.96,
+    "chgPct": 1.71,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TAE",
@@ -11988,7 +13962,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.42,
+    "chgPct": -0.7,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TAKUNI",
@@ -12015,7 +13994,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.37,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TASCO",
@@ -12042,7 +14026,12 @@
    "fadeFromOutPct": 0.15,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 15.55,
+    "chgPct": 0.32,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TBN",
@@ -12069,7 +14058,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 3.3,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TC",
@@ -12096,7 +14090,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 8.4,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TCAP",
@@ -12127,7 +14126,12 @@
    "confirmed": false,
    "newTags": [
     "danger"
-   ]
+   ],
+   "live": {
+    "price": 77.75,
+    "chgPct": 1.3,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TCMC",
@@ -12154,7 +14158,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.25,
+    "chgPct": -7.41,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TDEX",
@@ -12181,7 +14190,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 9.78,
+    "chgPct": -1.21,
+    "date": "2026-12-11"
+   }
   },
   {
    "symbol": "TEAM",
@@ -12208,7 +14222,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 4.64,
+    "chgPct": 1.75,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TEAMG",
@@ -12235,7 +14254,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 2.72,
+    "chgPct": -0.73,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TEGH",
@@ -12262,7 +14286,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 3.2,
+    "chgPct": 5.26,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TENCENT01",
@@ -12289,7 +14318,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "TENCENT80",
@@ -12316,7 +14346,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "TER01",
@@ -12343,7 +14374,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "TFG",
@@ -12370,7 +14402,12 @@
    "fadeFromOutPct": 0.35,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 9.8,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TFI",
@@ -12397,7 +14434,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.04,
+    "chgPct": -20.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TFM",
@@ -12424,7 +14466,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 6.02,
+    "chgPct": 0.33,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TFMAMA",
@@ -12451,7 +14498,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 178.5,
+    "chgPct": 0.56,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TGH",
@@ -12478,7 +14530,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 10.0,
+    "chgPct": -0.99,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TGPRO",
@@ -12505,7 +14562,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.03,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TH",
@@ -12532,7 +14594,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.38,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "THAI",
@@ -12563,7 +14630,12 @@
    "confirmed": true,
    "newTags": [
     "accum"
-   ]
+   ],
+   "live": {
+    "price": 5.0,
+    "chgPct": 3.31,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "THANI",
@@ -12590,7 +14662,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 2.02,
+    "chgPct": 1.51,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "THE",
@@ -12617,7 +14694,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.77,
+    "chgPct": 5.48,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "THG",
@@ -12644,7 +14726,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 7.94,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "THREH",
@@ -12671,7 +14758,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "THREL",
@@ -12698,7 +14786,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.18,
+    "chgPct": -0.84,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TIDLOR",
@@ -12729,7 +14822,12 @@
    "confirmed": true,
    "newTags": [
     "accum"
-   ]
+   ],
+   "live": {
+    "price": 16.15,
+    "chgPct": 1.89,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TIPCO",
@@ -12756,7 +14854,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 6.44,
+    "chgPct": 0.62,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TIPH",
@@ -12783,7 +14886,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 24.65,
+    "chgPct": 1.44,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TISCO",
@@ -12810,7 +14918,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 125.5,
+    "chgPct": 0.4,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TITLE",
@@ -12837,7 +14950,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 7.9,
+    "chgPct": 0.77,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TKN",
@@ -12864,7 +14982,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 5.58,
+    "chgPct": 1.45,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TKS",
@@ -12891,7 +15014,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 7.74,
+    "chgPct": 0.78,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TLI",
@@ -12918,7 +15046,12 @@
    "fadeFromOutPct": 0.38,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 10.75,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TM",
@@ -12945,7 +15078,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.09,
+    "chgPct": 0.93,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TMAN",
@@ -12972,7 +15110,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 10.55,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TMD",
@@ -12999,7 +15142,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 27.1,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TMILL",
@@ -13026,7 +15174,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 2.24,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TNITY",
@@ -13053,7 +15206,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 2.3,
+    "chgPct": 2.68,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TNITY-W2",
@@ -13080,7 +15238,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "TNP",
@@ -13107,7 +15266,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 2.74,
+    "chgPct": -0.72,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TNR",
@@ -13134,7 +15298,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 5.88,
+    "chgPct": 0.34,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TOA",
@@ -13161,7 +15330,12 @@
    "fadeFromOutPct": 0.04,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 15.8,
+    "chgPct": 0.96,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TOG",
@@ -13188,7 +15362,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 7.16,
+    "chgPct": 0.85,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TOP",
@@ -13215,7 +15394,12 @@
    "fadeFromOutPct": 1.98,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 53.25,
+    "chgPct": 1.91,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TPAC",
@@ -13242,7 +15426,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 9.46,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TPBI",
@@ -13269,7 +15458,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 3.76,
+    "chgPct": 0.53,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TPCH",
@@ -13296,7 +15490,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.78,
+    "chgPct": 1.3,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TPIPL",
@@ -13323,7 +15522,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.78,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TPIPP",
@@ -13350,7 +15554,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.4,
+    "chgPct": -0.71,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TPOLY",
@@ -13377,7 +15586,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.07,
+    "chgPct": 16.67,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TQM",
@@ -13404,7 +15618,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 14.85,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TQR",
@@ -13431,7 +15650,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 5.98,
+    "chgPct": -0.33,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TRC",
@@ -13458,7 +15682,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.26,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TRP",
@@ -13485,7 +15714,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 3.66,
+    "chgPct": 2.23,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TRT",
@@ -13512,7 +15746,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 9.9,
+    "chgPct": 0.41,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TRUBB",
@@ -13539,7 +15778,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.82,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TRUE",
@@ -13568,7 +15812,12 @@
     "rebound"
    ],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 12.65,
+    "chgPct": 0.4,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TSC",
@@ -13595,7 +15844,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 15.6,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TSE",
@@ -13622,7 +15876,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.86,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TSLA01",
@@ -13649,7 +15908,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "TSLA80",
@@ -13676,7 +15936,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "TSTH",
@@ -13703,7 +15964,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.8,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TTA",
@@ -13730,7 +15996,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 4.56,
+    "chgPct": -0.87,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TTB",
@@ -13757,7 +16028,12 @@
    "fadeFromOutPct": 0.6,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 2.6,
+    "chgPct": 0.78,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TTW",
@@ -13784,7 +16060,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 9.8,
+    "chgPct": 1.03,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TU",
@@ -13811,7 +16092,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 14.4,
+    "chgPct": 0.7,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TURBO",
@@ -13838,7 +16124,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.5,
+    "chgPct": 0.67,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TVO",
@@ -13865,7 +16156,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 28.4,
+    "chgPct": 0.35,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "TWPC",
@@ -13892,7 +16188,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 2.4,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "UBE",
@@ -13919,7 +16220,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.53,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "UKEM",
@@ -13946,7 +16252,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.01,
+    "chgPct": 1.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "UNIQ",
@@ -13973,7 +16284,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 2.5,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "UNIX",
@@ -14000,7 +16316,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.95,
+    "chgPct": 0.52,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "UTP",
@@ -14027,7 +16348,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 8.46,
+    "chgPct": -0.47,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "UVAN",
@@ -14054,7 +16380,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 12.05,
+    "chgPct": 0.84,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "VCOM",
@@ -14081,7 +16412,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 3.88,
+    "chgPct": -1.52,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "VGI",
@@ -14108,7 +16444,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.85,
+    "chgPct": 1.19,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "VIBHA",
@@ -14135,7 +16476,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.31,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "VIH",
@@ -14162,7 +16508,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 8.98,
+    "chgPct": 2.05,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "VNG",
@@ -14189,7 +16540,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.7,
+    "chgPct": 0.59,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "VRT01",
@@ -14216,7 +16572,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "WARRIX",
@@ -14243,7 +16600,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.89,
+    "chgPct": 1.14,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "WFX",
@@ -14270,7 +16632,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 1.06,
+    "chgPct": -3.64,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "WHA",
@@ -14301,7 +16668,12 @@
    "confirmed": true,
    "newTags": [
     "rebound"
-   ]
+   ],
+   "live": {
+    "price": 4.42,
+    "chgPct": 1.38,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "WHAUP",
@@ -14328,7 +16700,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": true,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 6.32,
+    "chgPct": 0.32,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "WICE",
@@ -14355,7 +16732,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 2.54,
+    "chgPct": 1.6,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "WORK",
@@ -14382,7 +16764,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 2.9,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "WORLDA01",
@@ -14409,7 +16796,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "WPH",
@@ -14436,7 +16824,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 6.74,
+    "chgPct": 0.9,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "XIAOMI01",
@@ -14463,7 +16856,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "XIAOMI80",
@@ -14490,7 +16884,8 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   },
   {
    "symbol": "XO",
@@ -14517,7 +16912,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 22.5,
+    "chgPct": -2.6,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "XPG",
@@ -14544,7 +16944,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.47,
+    "chgPct": -4.08,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "XYZ",
@@ -14571,7 +16976,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.2,
+    "chgPct": -9.09,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "YGG",
@@ -14598,7 +17008,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.13,
+    "chgPct": -7.14,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "YUASA",
@@ -14625,7 +17040,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 14.85,
+    "chgPct": -1.98,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "ZAA",
@@ -14652,7 +17072,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.84,
+    "chgPct": -1.18,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "ZIGA",
@@ -14679,7 +17104,12 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": {
+    "price": 0.76,
+    "chgPct": 0.0,
+    "date": "2026-12-14"
+   }
   },
   {
    "symbol": "ZIGA-W2",
@@ -14706,7 +17136,9 @@
    "fadeFromOutPct": null,
    "tags": [],
    "confirmed": false,
-   "newTags": []
+   "newTags": [],
+   "live": null
   }
- ]
+ ],
+ "live_at": "15/12/2569 09:51"
 }
