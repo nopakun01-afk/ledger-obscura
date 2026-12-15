@@ -50,7 +50,9 @@ commit ใหม่ → Cloudflare Pages + GitHub Pages deploy หน้าเ�
 | `watchlist.txt` | รายชื่อหุ้น Watchlist บรรทัดละ 1 ตัว (`#` = คอมเมนต์) |
 | `watchlist.json` | ของเก่า **ไม่ได้ใช้แล้ว** (ใช้เมื่อไม่มี watchlist.txt) |
 | `data.json` | ผลสแกนล่าสุด (bot เขียน) |
-| `history/YYYY-MM-DD.json` | snapshot รายวัน สำหรับสูตรหลายวัน/backtest (bot เขียน) |
+| `history/YYYY-MM-DD.json` | snapshot รายวัน สำหรับสูตรหลายวัน/backtest (bot เขียน) · มี `formulaVersion` |
+| `data/raw/YYYY-MM-DD/set_nvdr.json`, `set_short.json` | **ข้อมูลดิบจาก SET ตามที่ดึงมา** (แถว + หัวตาราง) ~50KB/วัน · ห้ามแก้ · ใช้รันสูตรใหม่ย้อนหลัง (เริ่ม 15 ธ.ค.) |
+| `scripts/build_site.sh` | Cloudflare build: คัดเฉพาะไฟล์สาธารณะไป `_site/` |
 | `.github/workflows/update_set.yml` | cron (UTC): `37 1` / `13 2` / `47 5` (PRICE_ONLY) / `33 11` (NO_ALERT) จ–ศ · ปุ่ม Run workflow มีตัวเลือก `force_alert` |
 | `AGENTS.md` | กฎและบริบทสำหรับ AI ที่มาช่วยงาน (Claude / ChatGPT / Codex) |
 | `PROTOCOL.md` | ขั้นตอนเปลี่ยนแปลงระบบ: ระดับความเสี่ยง L0–L4, ทดสอบ, backtest gate, shadow mode, rollback |
@@ -221,3 +223,4 @@ Secrets ใน GitHub: `LINE_CHANNEL_TOKEN`, `LINE_TARGET_ID`
 | 15 ธ.ค. 2569 | Claude | เพิ่ม `PROTOCOL.md` (ขั้นตอนกันสูตรพัง) · อ้างอิงใน AGENTS.md / README |
 | 15 ธ.ค. 2569 | Claude | เพิ่ม `ARCHITECTURE.md` (โครงสร้าง + data contract + วิธีเพิ่มหน้า + แผน A–J) |
 | 15 ธ.ค. 2569 | Claude | ขั้น A: `scripts/build_site.sh` + Cloudflare Pages build → `_site` · เว็บเผยแพร่เฉพาะไฟล์สาธารณะ |
+| 15 ธ.ค. 2569 | Claude | ขั้น B: เก็บข้อมูลดิบ SET ที่ `data/raw/` + `schemaVersion: 1` / `formulaVersion: v1.0` ใน data.json, history, config · `scanner.py`, `config.json`, workflow |
