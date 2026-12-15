@@ -55,6 +55,7 @@ commit ใหม่ → Cloudflare Pages + GitHub Pages deploy หน้าเ�
 | `data/raw/YYYY-MM-DD/set_nvdr.json`, `set_short.json` | **ข้อมูลดิบจาก SET ตามที่ดึงมา** (แถว + หัวตาราง) ~50KB/วัน · ห้ามแก้ · ใช้รันสูตรใหม่ย้อนหลัง (เริ่ม 15 ธ.ค.) |
 | `scripts/build_site.sh` | Cloudflare build: คัดเฉพาะไฟล์สาธารณะไป `_site/` |
 | `.github/workflows/update_set.yml` | cron (UTC): `37 1` / `13 2` / `47 5` (PRICE_ONLY) / `33 11` (NO_ALERT) จ–ศ · ปุ่ม Run workflow มีตัวเลือก `force_alert` |
+| `worker/cron-trigger.js`, `worker/wrangler.toml` | **ตัวตั้งเวลาหลัก**: Cloudflare Worker cron (08:37 / 09:13 / 12:47 / 18:33 จ–ศ) กด Run workflow พร้อม `mode` แทน cron ของ GitHub ที่ไม่ยิง · secret `GH_TOKEN` อยู่ใน Cloudflare เท่านั้น |
 | `.github/workflows/tests.yml` | รัน `pytest tests` ทุก push ที่แตะโค้ด (ไม่รันกับ commit ข้อมูลของ bot) |
 | `tests/` | `golden.py` (รันสูตรซ้ำกับสแกนจริงวันที่ 2026-12-14), `test_regression.py` (ผลหุ้น/กลุ่ม/ข้อความ LINE ต้องตรงเดิม), `test_web_smoke.py` (build เว็บ, หน้าลูกค้า/admin, ปุ่ม ☆, สูตรเว็บ = Python), `expected_line_2026-12-14.txt` |
 | `.gitignore` | ไม่ commit `_site/` และไฟล์ cache |
@@ -170,7 +171,8 @@ Secrets ใน GitHub: `LINE_CHANNEL_TOKEN`, `LINE_TARGET_ID` (กลุ่ม�
 ## 9. งานที่ค้าง (ทำต่อ 15 ธ.ค.)
 
 1. [x] 15 ธ.ค.: cron 08:30 ไม่ทำงาน → รันมือ, LINE ส่งแล้ว (status 200) · ย้าย cron ไป 08:37 + สำรอง 09:13 → **เช็ก 16 ธ.ค. ว่ามีรอบ "schedule" ขึ้นใน Actions** ถ้ายังไม่มี → ใช้ Cloudflare Worker cron เรียก workflow_dispatch แทน
-1b. [ ] เช็กรอบ 12:47 แรก (15 ธ.ค.): `live.date` เป็นวันนี้และราคาขยับ
+   - 15 ธ.ค. บ่าย: ตรวจแล้ว workflow **ไม่เคยมีรอบ `schedule` เลย** (09:13 และ 12:47 วันนี้ไม่รัน · 12 รอบที่ผ่านมาเป็นกดมือทั้งหมด) → ทำ Cloudflare Worker cron (`worker/`) เป็นตัวกด `workflow_dispatch` + ช่อง `mode` ใน workflow · cron GitHub เก็บไว้เป็นสำรอง
+1b. [ ] เช็กรอบ 12:47 แรก: 15 ธ.ค. ไม่รัน (ดูข้อบน) → เช็กใหม่ 16 ธ.ค. หลัง Worker ทำงาน: `live.date` เป็นวันนี้และราคาขยับ
 1c. [x] หัวเว็บเดิมเขียน "อัปเดตอัตโนมัติทุกเช้าวันทำการ 08:30 น." → แก้ให้ตรงตารางรันใหม่แล้ว (15 ธ.ค.)
 2. [x] **ปิดช่องโหว่ไฟล์เปิดสาธารณะ** (15 ธ.ค.): ใช้ `scripts/build_site.sh` คัดเฉพาะไฟล์สาธารณะไป `_site/` + Pages output = `_site` · ตรวจแล้ว /scanner.py, /history/..., /README.md ไม่เปิดเผย · /admin/ ยังติด Cloudflare Access (บันทึกเดิมด้านล่างเก็บไว้อ้างอิง)
    - ไฟล์ที่ต้องอยู่ใน site/: `index.html`, `data.json`, `config.json`, `watchlist.txt`, `_redirects`
@@ -233,3 +235,4 @@ Secrets ใน GitHub: `LINE_CHANNEL_TOKEN`, `LINE_TARGET_ID` (กลุ่ม�
 | 15 ธ.ค. 2569 | Claude | ขั้น D: regression test (golden 2026-12-14 + ข้อความ LINE) + smoke test เว็บ + workflow `tests.yml` รันทุก push ที่แตะโค้ด (Tests #1 เขียว) · `tests/`, `.github/workflows/tests.yml`, `.gitignore` |
 | 15 ธ.ค. 2569 | Claude | หัวเว็บ: เวลาอัปเดตตรงตารางรันใหม่ (08:40 / 12:50 / 18:35 โดยประมาณ แทน 08:30) · `index.html` |
 | 15 ธ.ค. 2569 | Claude | ขั้น E: แยก `scanner.py` → `pipeline/` (fetch/validate/features/signals/publish/notify/run) · `scanner.py` เหลือเป็นตัวเรียก · ไม่เปลี่ยนผล: pytest ผ่าน + `run()` เก่า/ใหม่ให้ data.json, history, ข้อความ LINE ตรงกันทุกไบต์ · `tests.yml` รันเมื่อแก้ `pipeline/` ด้วย · `pipeline/`, `scanner.py`, `.github/workflows/tests.yml`, docs |
+| 15 ธ.ค. 2569 | Claude | ตัวตั้งเวลา: cron ของ GitHub ไม่เคยยิง → Cloudflare Worker cron กด `workflow_dispatch` (`worker/`) · workflow มีช่อง `mode` (scan / price_only / evening) + checkout `main` ล่าสุด (รอบซ้ำเห็น `alerted_date` ไม่ส่ง LINE ซ้ำ) · เวลา/เนื้อหา/ผู้รับ LINE เหมือนเดิม · `update_set.yml`, `worker/` |

@@ -18,7 +18,8 @@
 
 ### ตอนนี้ (15 ธ.ค. 2569)
 ```
-GitHub Actions (cron) ──► scanner.py (ตัวเรียกอย่างเดียว) ──► pipeline/run.py
+Cloudflare Worker cron (worker/) ──► workflow_dispatch (mode) ─┐   (cron ของ GitHub = สำรอง)
+GitHub Actions ──────────────────────────────────────────────┴► scanner.py (ตัวเรียกอย่างเดียว) ──► pipeline/run.py
                              ├─ fetch.py     ดึง SET (Playwright) + Yahoo (yfinance) → data/raw/
                              ├─ validate.py  เช็กจำนวนแถว NVDR / วันที่ข้อมูล
                              ├─ features.py  รวมตาราง, DTC, NVDR มูลค่า, ตัวชี้วัดหลายวัน (history/)
@@ -139,6 +140,6 @@ backtest/ ใช้ขั้น 3–4 ชุดเดียวกับ pipeline
 | G | branch `data` แยกข้อมูลออกจาก main | L2 | ไม่มี |
 | H | backfill + backtest + `backtest.html` | L2/L3 | หน้าใหม่ |
 | I | `stock.html` + `stocks/{SYMBOL}.json` | L1/L2 | หน้าใหม่ |
-| J | Worker cron, ย้าย token ไป Worker, R2/D1 ถ้าข้อมูลโต | L2 | ไม่มี |
+| J | Worker cron, ย้าย token ไป Worker, R2/D1 ถ้าข้อมูลโต · **ทำก่อนกำหนดเฉพาะ Worker cron** (15 ธ.ค., `worker/`) เพราะ cron ของ GitHub ไม่ยิง — Worker แค่กด workflow_dispatch สแกนยังรันบน Actions | L2 | ไม่มี (ลูกค้าได้ LINE ตรงเวลา) |
 
 กฎ: ห้ามข้ามขั้น A–F ไปทำหน้าใหม่ (H–I) — ไม่อย่างนั้นหน้าใหม่จะก๊อปสูตร/โค้ดซ้ำ และพังพร้อมกันเมื่อแก้
