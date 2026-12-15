@@ -172,6 +172,8 @@ Secrets ใน GitHub: `LINE_CHANNEL_TOKEN`, `LINE_TARGET_ID` (กลุ่ม�
 
 1. [x] 15 ธ.ค.: cron 08:30 ไม่ทำงาน → รันมือ, LINE ส่งแล้ว (status 200) · ย้าย cron ไป 08:37 + สำรอง 09:13 → **เช็ก 16 ธ.ค. ว่ามีรอบ "schedule" ขึ้นใน Actions** ถ้ายังไม่มี → ใช้ Cloudflare Worker cron เรียก workflow_dispatch แทน
    - 15 ธ.ค. บ่าย: ตรวจแล้ว workflow **ไม่เคยมีรอบ `schedule` เลย** (09:13 และ 12:47 วันนี้ไม่รัน · 12 รอบที่ผ่านมาเป็นกดมือทั้งหมด) → ทำ Cloudflare Worker cron (`worker/`) เป็นตัวกด `workflow_dispatch` + ช่อง `mode` ใน workflow · cron GitHub เก็บไว้เป็นสำรอง
+   - 15 ธ.ค. เย็น: Worker `ledger-obscura-cron` deploy แล้ว + cron 4 รอบ + secret `GH_TOKEN` (fine-grained token ชื่อ `ledger-obscura-cron`, เฉพาะ repo นี้, Actions read/write) · **token หมดอายุ 14 ธ.ค. 2570 → ก่อนวันนั้นสร้างใหม่แล้ววางทับใน Cloudflare → Worker → Settings → Variables and secrets**
+   - รอบแรกที่ Worker ยิงจริง: 18:33 วันที่ 15 ธ.ค. (evening, ไม่ส่ง LINE) → เช็กว่ามีรอบ `workflow_dispatch` ใหม่ขึ้นใน Actions
 1b. [ ] เช็กรอบ 12:47 แรก: 15 ธ.ค. ไม่รัน (ดูข้อบน) → เช็กใหม่ 16 ธ.ค. หลัง Worker ทำงาน: `live.date` เป็นวันนี้และราคาขยับ
 1c. [x] หัวเว็บเดิมเขียน "อัปเดตอัตโนมัติทุกเช้าวันทำการ 08:30 น." → แก้ให้ตรงตารางรันใหม่แล้ว (15 ธ.ค.)
 2. [x] **ปิดช่องโหว่ไฟล์เปิดสาธารณะ** (15 ธ.ค.): ใช้ `scripts/build_site.sh` คัดเฉพาะไฟล์สาธารณะไป `_site/` + Pages output = `_site` · ตรวจแล้ว /scanner.py, /history/..., /README.md ไม่เปิดเผย · /admin/ ยังติด Cloudflare Access (บันทึกเดิมด้านล่างเก็บไว้อ้างอิง)
