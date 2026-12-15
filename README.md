@@ -60,7 +60,7 @@ commit ใหม่ → Cloudflare Pages + GitHub Pages deploy หน้าเ�
 | `update_set.yml` (root) | สำเนาเก่า ไม่ได้ใช้ |
 | `_redirects` | Cloudflare Pages: `/admin/` → แสดง index.html (โหมดผู้ดูแล) |
 
-Secrets ใน GitHub: `LINE_CHANNEL_TOKEN`, `LINE_TARGET_ID`
+Secrets ใน GitHub: `LINE_CHANNEL_TOKEN`, `LINE_TARGET_ID` (กลุ่มลูกค้า), `LINE_OWNER_ID` (LINE ส่วนตัวเจ้าของ — รับแจ้งระบบพัง)
 
 ---
 
@@ -110,7 +110,8 @@ Secrets ใน GitHub: `LINE_CHANNEL_TOKEN`, `LINE_TARGET_ID`
 - `config.json → lineFormat`: `"text"` (ค่าปัจจุบัน · ข้อความตัวอักษร **แชร์ต่อได้**) | `"flex"` (การ์ดสี แชร์ต่อไม่ได้) | `"both"`
 - `lineTopN`: แสดงกี่ตัวต่อกลุ่ม (5)
 - ไม่ส่งซ้ำถ้าวันที่ข้อมูลเดิมเคยส่งแล้ว (`alerted_date` ใน data.json) · ส่งซ้ำได้ด้วย Run workflow + ติ๊ก `force_alert`
-- ถ้าสแกนพัง → ส่งข้อความ "❗ สแกนวันนี้ล้มเหลว" เข้า LINE (เฉพาะรอบเช้า · รอบ 12:47 และ 18:33 ไม่ส่ง LINE ทุกกรณี รวมตอนพัง → ดูใน Actions)
+- ถ้าสแกนพัง → ส่ง "❗ … ล้มเหลว" เข้า **LINE ส่วนตัวเจ้าของ** (secret `LINE_OWNER_ID`) ทุกรอบ รวมรอบ 12:47/18:33 · **ไม่เข้ากลุ่มลูกค้า** (15 ธ.ค.)
+- ทดสอบช่องเจ้าของ: Run workflow → ติ๊ก `test_owner_alert` (ส่งข้อความทดสอบหาเจ้าของอย่างเดียว ไม่สแกน)
 - สวิตช์ใน scanner.py: `NO_ALERT=true` (ไม่ส่ง LINE) · `PRICE_ONLY=true` (อัปเดตราคาอย่างเดียว) · `FORCE_ALERT=1` (ส่งซ้ำ)
 - ท้ายข้อความมีคำอธิบาย S / SI / DTC + "ข้อมูลเพื่อการศึกษา ไม่ใช่คำแนะนำการลงทุน | ผู้จัดทำอาจมีสถานะในหลักทรัพย์ที่กล่าวถึง"
 - ลิงก์ในข้อความ = `DASHBOARD_URL` ใน scanner.py (ตอนนี้ `https://ledgerobscura.com/`)
@@ -224,3 +225,4 @@ Secrets ใน GitHub: `LINE_CHANNEL_TOKEN`, `LINE_TARGET_ID`
 | 15 ธ.ค. 2569 | Claude | เพิ่ม `ARCHITECTURE.md` (โครงสร้าง + data contract + วิธีเพิ่มหน้า + แผน A–J) |
 | 15 ธ.ค. 2569 | Claude | ขั้น A: `scripts/build_site.sh` + Cloudflare Pages build → `_site` · เว็บเผยแพร่เฉพาะไฟล์สาธารณะ |
 | 15 ธ.ค. 2569 | Claude | ขั้น B: เก็บข้อมูลดิบ SET ที่ `data/raw/` + `schemaVersion: 1` / `formulaVersion: v1.0` ใน data.json, history, config · `scanner.py`, `config.json`, workflow |
+| 15 ธ.ค. 2569 | Claude | ขั้น C: แจ้งระบบพังเข้า LINE ส่วนตัวเจ้าของ (`LINE_OWNER_ID`) ไม่เข้ากลุ่มลูกค้า + ปุ่มทดสอบ `test_owner_alert` · `scanner.py`, workflow |
