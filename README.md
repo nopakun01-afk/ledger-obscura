@@ -136,7 +136,7 @@ Secrets ใน GitHub: `LINE_CHANNEL_TOKEN`, `LINE_TARGET_ID`
 | รายการ | สถานะ |
 |---|---|
 | โดเมน `ledgerobscura.com` | จดผ่าน Cloudflare Registrar 14 ธ.ค. 2569 · หมดอายุ 14 ธ.ค. 2027 · ต่ออายุอัตโนมัติ $11.17/ปี |
-| Cloudflare Pages `ledger-obscura` | เชื่อม GitHub repo (สิทธิ์เฉพาะ repo นี้) · ไม่มี build command · output = root |
+| Cloudflare Pages `ledger-obscura` | เชื่อม GitHub repo (สิทธิ์เฉพาะ repo นี้) · build command `bash scripts/build_site.sh` · output = `_site` (เผยแพร่เฉพาะไฟล์สาธารณะ — ตั้ง 15 ธ.ค.) |
 | Custom domain | ledgerobscura.com ใช้งานได้แล้ว (14 ธ.ค.) |
 | Cloudflare Zero Trust | แพ็กเกจ Free ($0, ≤50 users) · team `restless-salad-7aba` · บัตรลงท้าย 1167 อนุญาตตัดเงินถ้าใช้เกินโควตาฟรี |
 | Cloudflare Web Analytics | เปิดแล้ว (เริ่มนับหลัง deploy ถัดไป) · ดูที่ Workers & Pages → ledger-obscura → Metrics |
@@ -153,7 +153,7 @@ Secrets ใน GitHub: `LINE_CHANNEL_TOKEN`, `LINE_TARGET_ID`
 3. **yfinance** ไม่ใช่ API ทางการ อาจพัง/ถูกจำกัด → ระบบ fallback เป็นเกณฑ์จำนวนหุ้น
 4. **% Short (S)** เป็นค่ารายวัน แกว่งมาก · **SI/DTC** มีความหมายมากกว่าสำหรับ short squeeze
 5. **NVDR ≠ เงินต่างชาติทั้งหมด** · มูลค่าบาทเป็นค่าประมาณ
-6. **Repo public + Cloudflare เผยแพร่ทั้ง repo**: ตอนนี้ ledgerobscura.com/scanner.py, /history/..., /.github/..., /README.md เปิดดูได้ — ต้องย้ายไฟล์เว็บไป `site/` ก่อน (ดูข้อ 9)
+6. **Repo public**: โค้ด/ประวัติเปิดดูได้ที่ GitHub และ github.io · ✅ ledgerobscura.com เผยแพร่เฉพาะ `index.html, data.json, config.json, watchlist.txt, _redirects` แล้ว (15 ธ.ค.) — ไฟล์อื่นได้หน้า index แทน
 7. **โควตา LINE OA** นับตามจำนวนผู้รับ — กลุ่มใหญ่กินโควตาเร็ว
 8. GitHub Actions แจ้งเตือน Node.js 20 deprecation → ต้องอัปเดต actions ในอนาคต
 9. CDN ภายนอก (Tailwind/Chart.js/Lucide) ล่ม = หน้าเว็บเพี้ยน; สคริปต์ CDN เข้าถึง token ใน localStorage ได้
@@ -165,7 +165,7 @@ Secrets ใน GitHub: `LINE_CHANNEL_TOKEN`, `LINE_TARGET_ID`
 1. [x] 15 ธ.ค.: cron 08:30 ไม่ทำงาน → รันมือ, LINE ส่งแล้ว (status 200) · ย้าย cron ไป 08:37 + สำรอง 09:13 → **เช็ก 16 ธ.ค. ว่ามีรอบ "schedule" ขึ้นใน Actions** ถ้ายังไม่มี → ใช้ Cloudflare Worker cron เรียก workflow_dispatch แทน
 1b. [ ] เช็กรอบ 12:47 แรก (15 ธ.ค.): `live.date` เป็นวันนี้และราคาขยับ
 1c. [ ] หัวเว็บยังเขียน "อัปเดตอัตโนมัติทุกเช้าวันทำการ 08:30 น." → แก้ข้อความ
-2. [ ] **ปิดช่องโหว่ไฟล์เปิดสาธารณะ**: ย้ายไฟล์เว็บไปโฟลเดอร์ `site/` แล้วตั้ง Cloudflare Pages build output = `site`
+2. [x] **ปิดช่องโหว่ไฟล์เปิดสาธารณะ** (15 ธ.ค.): ใช้ `scripts/build_site.sh` คัดเฉพาะไฟล์สาธารณะไป `_site/` + Pages output = `_site` · ตรวจแล้ว /scanner.py, /history/..., /README.md ไม่เปิดเผย · /admin/ ยังติด Cloudflare Access (บันทึกเดิมด้านล่างเก็บไว้อ้างอิง)
    - ไฟล์ที่ต้องอยู่ใน site/: `index.html`, `data.json`, `config.json`, `watchlist.txt`, `_redirects`
    - วิธีที่ง่าย: ให้ workflow คัดลอกไฟล์เหล่านี้ไป `site/` (หรือใช้ build command `mkdir -p site && cp index.html data.json config.json watchlist.txt _redirects site/` + output `site`) — scanner.py ยังเขียน data.json ที่ root ได้
    - หลังแก้ ทดสอบว่า ledgerobscura.com/scanner.py, /history/... ได้ 404
@@ -220,3 +220,4 @@ Secrets ใน GitHub: `LINE_CHANNEL_TOKEN`, `LINE_TARGET_ID`
 | 15 ธ.ค. 2569 | Claude | เพิ่ม `AGENTS.md` สำหรับทำงานร่วมกับ ChatGPT/Codex · อัปเดต README |
 | 15 ธ.ค. 2569 | Claude | เพิ่ม `PROTOCOL.md` (ขั้นตอนกันสูตรพัง) · อ้างอิงใน AGENTS.md / README |
 | 15 ธ.ค. 2569 | Claude | เพิ่ม `ARCHITECTURE.md` (โครงสร้าง + data contract + วิธีเพิ่มหน้า + แผน A–J) |
+| 15 ธ.ค. 2569 | Claude | ขั้น A: `scripts/build_site.sh` + Cloudflare Pages build → `_site` · เว็บเผยแพร่เฉพาะไฟล์สาธารณะ |
