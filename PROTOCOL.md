@@ -59,8 +59,8 @@
 ---
 
 ## 6. ปล่อยของ (Release)
-1. เพิ่มเลขเวอร์ชันสูตร `formulaVersion` ใน `config.json` (เช่น `v1.0` → `v1.1`) 🔧
-2. scanner เขียน `formulaVersion` ลง data.json และ history ทุกวัน → backtest แยกผลตามเวอร์ชันได้ 🔧
+1. เพิ่มเลขเวอร์ชันสูตร `formulaVersion` ใน `config.json` (เช่น `v1.0` → `v1.1`) ✅
+2. scanner เขียน `formulaVersion` ลง data.json และ history ทุกวัน → backtest แยกผลตามเวอร์ชันได้ ✅
 3. ลงบันทึก README ข้อ 12 + เหตุผล + ลิงก์ผล backtest
 4. วันแรกหลังปล่อย: เจ้าของเช็กข้อความ LINE รอบเช้าด้วยตัวเอง
 
@@ -89,7 +89,7 @@
 
 ## 8. สิ่งที่ต้องสร้างเพื่อให้ protocol นี้ทำงานครบ (เรียงตามลำดับ)
 1. [x] ปิดไฟล์ระบบจากสาธารณะ — `scripts/build_site.sh` + Pages output `_site` (15 ธ.ค.)
-2. [ ] `formulaVersion` ใน config.json + บันทึกลง data.json/history
+2. [x] `formulaVersion` ใน config.json + บันทึกลง data.json/history (15 ธ.ค. · เริ่มที่ v1.0)
 3. [ ] Regression test (`tests/`) + GitHub Actions job ที่รันทุก push
 4. [ ] เช็กอัตโนมัติที่เหลือในข้อ 7 + ช่อง LINE แจ้งเตือนเจ้าของแยกจากลูกค้า
 5. [ ] Backfill ข้อมูลย้อนหลัง + สคริปต์ backtest (`backtest/`)
