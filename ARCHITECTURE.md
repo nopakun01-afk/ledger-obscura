@@ -111,6 +111,7 @@ backtest/ ใช้ขั้น 3–4 ชุดเดียวกับ pipeline
 |---|---|
 | `lo_my_watch` | ★ Watchlist ของลูกค้า (array ของ symbol) |
 | `lo_gh_token` | token ของเจ้าของ (admin) — 🔧 ย้ายไป Worker |
+| `lo_text_size` | ความชอบขนาดตัวอักษรของ Dashboard: `compact` / `comfortable` (default) / `large` · เก็บเฉพาะในเบราว์เซอร์ |
 
 ---
 
@@ -143,3 +144,4 @@ backtest/ ใช้ขั้น 3–4 ชุดเดียวกับ pipeline
 | J | Worker cron, ย้าย token ไป Worker, R2/D1 ถ้าข้อมูลโต · **ทำก่อนกำหนดเฉพาะ Worker cron** (15 ธ.ค., `worker/`) เพราะ cron ของ GitHub ไม่ยิง — Worker แค่กด workflow_dispatch สแกนยังรันบน Actions | L2 | ไม่มี (ลูกค้าได้ LINE ตรงเวลา) |
 
 กฎ: ห้ามข้ามขั้น A–F ไปทำหน้าใหม่ (H–I) — ไม่อย่างนั้นหน้าใหม่จะก๊อปสูตร/โค้ดซ้ำ และพังพร้อมกันเมื่อแก้
+
