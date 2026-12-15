@@ -11,6 +11,10 @@ on:
         description: 'ส่ง LINE ซ้ำ แม้วันที่ข้อมูลนี้เคยส่งไปแล้ว'
         type: boolean
         default: false
+      test_owner_alert:
+        description: 'ทดสอบส่งข้อความเข้า LINE ส่วนตัวเจ้าของอย่างเดียว (ไม่สแกน ไม่ส่งลูกค้า)'
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -30,6 +34,8 @@ jobs:
       - env:
           LINE_CHANNEL_TOKEN: ${{ secrets.LINE_CHANNEL_TOKEN }}
           LINE_TARGET_ID: ${{ secrets.LINE_TARGET_ID }}
+          LINE_OWNER_ID: ${{ secrets.LINE_OWNER_ID }}
+          TEST_OWNER_ALERT: ${{ inputs.test_owner_alert }}
           FORCE_ALERT: ${{ inputs.force_alert }}
           NO_ALERT: ${{ github.event.schedule == '33 11 * * 1-5' }}
           PRICE_ONLY: ${{ github.event.schedule == '47 5 * * 1-5' }}
