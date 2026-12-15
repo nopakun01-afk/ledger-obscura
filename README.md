@@ -170,7 +170,7 @@ Secrets ใน GitHub: `LINE_CHANNEL_TOKEN`, `LINE_TARGET_ID` (กลุ่ม�
 
 1. [x] 15 ธ.ค.: cron 08:30 ไม่ทำงาน → รันมือ, LINE ส่งแล้ว (status 200) · ย้าย cron ไป 08:37 + สำรอง 09:13 → **เช็ก 16 ธ.ค. ว่ามีรอบ "schedule" ขึ้นใน Actions** ถ้ายังไม่มี → ใช้ Cloudflare Worker cron เรียก workflow_dispatch แทน
 1b. [ ] เช็กรอบ 12:47 แรก (15 ธ.ค.): `live.date` เป็นวันนี้และราคาขยับ
-1c. [ ] หัวเว็บยังเขียน "อัปเดตอัตโนมัติทุกเช้าวันทำการ 08:30 น." → แก้ข้อความ
+1c. [x] หัวเว็บเดิมเขียน "อัปเดตอัตโนมัติทุกเช้าวันทำการ 08:30 น." → แก้ให้ตรงตารางรันใหม่แล้ว (15 ธ.ค.)
 2. [x] **ปิดช่องโหว่ไฟล์เปิดสาธารณะ** (15 ธ.ค.): ใช้ `scripts/build_site.sh` คัดเฉพาะไฟล์สาธารณะไป `_site/` + Pages output = `_site` · ตรวจแล้ว /scanner.py, /history/..., /README.md ไม่เปิดเผย · /admin/ ยังติด Cloudflare Access (บันทึกเดิมด้านล่างเก็บไว้อ้างอิง)
    - ไฟล์ที่ต้องอยู่ใน site/: `index.html`, `data.json`, `config.json`, `watchlist.txt`, `_redirects`
    - วิธีที่ง่าย: ให้ workflow คัดลอกไฟล์เหล่านี้ไป `site/` (หรือใช้ build command `mkdir -p site && cp index.html data.json config.json watchlist.txt _redirects site/` + output `site`) — scanner.py ยังเขียน data.json ที่ root ได้
@@ -230,3 +230,4 @@ Secrets ใน GitHub: `LINE_CHANNEL_TOKEN`, `LINE_TARGET_ID` (กลุ่ม�
 | 15 ธ.ค. 2569 | Claude | ขั้น B: เก็บข้อมูลดิบ SET ที่ `data/raw/` + `schemaVersion: 1` / `formulaVersion: v1.0` ใน data.json, history, config · `scanner.py`, `config.json`, workflow |
 | 15 ธ.ค. 2569 | Claude | ขั้น C: แจ้งระบบพังเข้า LINE ส่วนตัวเจ้าของ (`LINE_OWNER_ID`) ไม่เข้ากลุ่มลูกค้า + ปุ่มทดสอบ `test_owner_alert` · `scanner.py`, workflow |
 | 15 ธ.ค. 2569 | Claude | ขั้น D: regression test (golden 2026-12-14 + ข้อความ LINE) + smoke test เว็บ + workflow `tests.yml` รันทุก push ที่แตะโค้ด (Tests #1 เขียว) · `tests/`, `.github/workflows/tests.yml`, `.gitignore` |
+| 15 ธ.ค. 2569 | Claude | หัวเว็บ: เวลาอัปเดตตรงตารางรันใหม่ (08:40 / 12:50 / 18:35 โดยประมาณ แทน 08:30) · `index.html` |
