@@ -44,7 +44,8 @@ commit ใหม่ → Cloudflare Pages + GitHub Pages deploy หน้าเ�
 
 | ไฟล์ | หน้าที่ |
 |---|---|
-| `scanner.py` | ดึงข้อมูล, คำนวณ, จัดกลุ่ม, เขียน data.json/history, ส่ง LINE |
+| `scanner.py` | ตัวเรียกที่ workflow ใช้ (`python scanner.py`) → `pipeline.run.main()` · re-export ชื่อเดิมให้ tests |
+| `pipeline/` | โค้ดสแกนแยกขั้น: `fetch.py` (SET/Yahoo), `validate.py`, `features.py`, `signals.py` (**สูตร** `classify()`), `publish.py` (history/data.json), `notify.py` (**LINE**), `run.py` (ลำดับขั้น + โหมด NO_ALERT/PRICE_ONLY), `common.py` (ค่าคงที่/ตัวช่วย) |
 | `index.html` | Dashboard (Tailwind + Chart.js + Lucide จาก CDN) |
 | `config.json` | **เกณฑ์สแกนที่เดียว** ใช้ทั้ง LINE และเว็บ + รูปแบบข้อความ LINE |
 | `watchlist.txt` | รายชื่อหุ้น Watchlist บรรทัดละ 1 ตัว (`#` = คอมเมนต์) |
@@ -115,9 +116,9 @@ Secrets ใน GitHub: `LINE_CHANNEL_TOKEN`, `LINE_TARGET_ID` (กลุ่ม�
 - ไม่ส่งซ้ำถ้าวันที่ข้อมูลเดิมเคยส่งแล้ว (`alerted_date` ใน data.json) · ส่งซ้ำได้ด้วย Run workflow + ติ๊ก `force_alert`
 - ถ้าสแกนพัง → ส่ง "❗ … ล้มเหลว" เข้า **LINE ส่วนตัวเจ้าของ** (secret `LINE_OWNER_ID`) ทุกรอบ รวมรอบ 12:47/18:33 · **ไม่เข้ากลุ่มลูกค้า** (15 ธ.ค.)
 - ทดสอบช่องเจ้าของ: Run workflow → ติ๊ก `test_owner_alert` (ส่งข้อความทดสอบหาเจ้าของอย่างเดียว ไม่สแกน)
-- สวิตช์ใน scanner.py: `NO_ALERT=true` (ไม่ส่ง LINE) · `PRICE_ONLY=true` (อัปเดตราคาอย่างเดียว) · `FORCE_ALERT=1` (ส่งซ้ำ)
+- สวิตช์ (`pipeline/run.py`): `NO_ALERT=true` (ไม่ส่ง LINE) · `PRICE_ONLY=true` (อัปเดตราคาอย่างเดียว) · `FORCE_ALERT=1` (ส่งซ้ำ)
 - ท้ายข้อความมีคำอธิบาย S / SI / DTC + "ข้อมูลเพื่อการศึกษา ไม่ใช่คำแนะนำการลงทุน | ผู้จัดทำอาจมีสถานะในหลักทรัพย์ที่กล่าวถึง"
-- ลิงก์ในข้อความ = `DASHBOARD_URL` ใน scanner.py (ตอนนี้ `https://ledgerobscura.com/`)
+- ลิงก์ในข้อความ = `DASHBOARD_URL` ใน `pipeline/common.py` (ตอนนี้ `https://ledgerobscura.com/`)
 
 ---
 
@@ -231,3 +232,4 @@ Secrets ใน GitHub: `LINE_CHANNEL_TOKEN`, `LINE_TARGET_ID` (กลุ่ม�
 | 15 ธ.ค. 2569 | Claude | ขั้น C: แจ้งระบบพังเข้า LINE ส่วนตัวเจ้าของ (`LINE_OWNER_ID`) ไม่เข้ากลุ่มลูกค้า + ปุ่มทดสอบ `test_owner_alert` · `scanner.py`, workflow |
 | 15 ธ.ค. 2569 | Claude | ขั้น D: regression test (golden 2026-12-14 + ข้อความ LINE) + smoke test เว็บ + workflow `tests.yml` รันทุก push ที่แตะโค้ด (Tests #1 เขียว) · `tests/`, `.github/workflows/tests.yml`, `.gitignore` |
 | 15 ธ.ค. 2569 | Claude | หัวเว็บ: เวลาอัปเดตตรงตารางรันใหม่ (08:40 / 12:50 / 18:35 โดยประมาณ แทน 08:30) · `index.html` |
+| 15 ธ.ค. 2569 | Claude | ขั้น E: แยก `scanner.py` → `pipeline/` (fetch/validate/features/signals/publish/notify/run) · `scanner.py` เหลือเป็นตัวเรียก · ไม่เปลี่ยนผล: pytest ผ่าน + `run()` เก่า/ใหม่ให้ data.json, history, ข้อความ LINE ตรงกันทุกไบต์ · `tests.yml` รันเมื่อแก้ `pipeline/` ด้วย · `pipeline/`, `scanner.py`, `.github/workflows/tests.yml`, docs |

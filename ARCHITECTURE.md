@@ -18,14 +18,16 @@
 
 ### ตอนนี้ (15 ธ.ค. 2569)
 ```
-GitHub Actions (cron) ──► scanner.py (ไฟล์เดียว ~750 บรรทัด)
-                             ├─ ดึง SET (Playwright) + Yahoo (yfinance)
-                             ├─ คำนวณ + จัดกลุ่ม
-                             ├─ เขียน data.json + history/  (commit เข้า main)
-                             └─ ส่ง LINE
+GitHub Actions (cron) ──► scanner.py (ตัวเรียกอย่างเดียว) ──► pipeline/run.py
+                             ├─ fetch.py     ดึง SET (Playwright) + Yahoo (yfinance) → data/raw/
+                             ├─ validate.py  เช็กจำนวนแถว NVDR / วันที่ข้อมูล
+                             ├─ features.py  รวมตาราง, DTC, NVDR มูลค่า, ตัวชี้วัดหลายวัน (history/)
+                             ├─ signals.py   classify() + เรียงกลุ่ม  ← สูตร (L3)
+                             ├─ publish.py   เขียน history/ + data.json + ราคา live (commit เข้า main)
+                             └─ notify.py    ส่ง LINE ลูกค้า / เจ้าของ  ← ข้อความ (L4)
 main ──► Cloudflare Pages (build: scripts/build_site.sh → _site/ เฉพาะไฟล์สาธารณะ) ──► index.html (หน้าเดียว · คำนวณสูตรซ้ำในเบราว์เซอร์)
 ```
-จุดเสี่ยง: สูตรอยู่ 2 ที่ · ไม่เก็บข้อมูลดิบ · ~~ไฟล์ระบบเปิดสาธารณะ~~ (แก้แล้ว 15 ธ.ค.) · ทุก commit ข้อมูลทำให้ Pages build ใหม่
+จุดเสี่ยง: สูตรอยู่ 2 ที่ (`pipeline/signals.py` + `index.html` → แก้ในขั้น F) · ~~ไม่เก็บข้อมูลดิบ~~ (ขั้น B) · ~~ไฟล์ระบบเปิดสาธารณะ~~ (แก้แล้ว 15 ธ.ค.) · ทุก commit ข้อมูลทำให้ Pages build ใหม่
 
 ### เป้าหมาย
 ```
@@ -132,7 +134,7 @@ backtest/ ใช้ขั้น 3–4 ชุดเดียวกับ pipeline
 | B ✅ | เก็บข้อมูลดิบ `data/raw/YYYY-MM-DD/` ทุกรอบสแกนเต็ม + `schemaVersion`/`formulaVersion` (15 ธ.ค.) · เก็บเฉพาะตาราง SET (ราคา Yahoo ดึงย้อนหลังใหม่ได้) | L2 | ไม่มี |
 | C ✅ | แยก LINE แจ้งเตือนเจ้าของออกจากกลุ่มลูกค้า (`LINE_OWNER_ID` · 15 ธ.ค.) | L4 | ลูกค้าไม่เห็นข้อความ error อีก |
 | D ✅ | regression test (golden scan 2026-12-14 + ข้อความ LINE ตรงทุกตัวอักษร) + smoke test หน้าเว็บ ใน Actions `tests.yml` (15 ธ.ค.) | L2 | ไม่มี |
-| E | แยก `scanner.py` → `pipeline/` (ผลต้องเหมือนเดิม 100% — วัดด้วย regression test) | L2 | ไม่มี |
+| E ✅ | แยก `scanner.py` → `pipeline/` (ผลต้องเหมือนเดิม 100% — วัดด้วย regression test) · 15 ธ.ค.: golden test ผ่าน + `run()` เก่า/ใหม่ให้ data.json, history, ข้อความ LINE ตรงกันทุกไบต์ · เหลือ Run workflow จริง 1 รอบ | L2 | ไม่มี |
 | F | หน้าเว็บอ่าน `tags` จาก JSON แทนคำนวณเอง + `shared/common.js` + `_template.html` | L1 | ไม่มี (หน้าตาเดิม) |
 | G | branch `data` แยกข้อมูลออกจาก main | L2 | ไม่มี |
 | H | backfill + backtest + `backtest.html` | L2/L3 | หน้าใหม่ |

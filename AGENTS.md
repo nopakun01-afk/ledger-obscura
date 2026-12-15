@@ -11,7 +11,7 @@ Ledger Obscura: สแกนหุ้น SET จากข้อมูล NVDR + 
 ## แบ่งงานระหว่าง AI
 | งาน | ใครถนัด |
 |---|---|
-| `scanner.py`, workflow, สูตรสแกน, ข้อมูล, LINE | Claude |
+| `scanner.py`, `pipeline/`, workflow, สูตรสแกน, ข้อมูล, LINE | Claude |
 | ดีไซน์ UI, ภาพ/ไอคอน/โลโก้, favicon, ภาพ OG, ภาพโพสต์เพจ | ChatGPT / Codex |
 | แก้ `index.html` | ใครก็ได้ แต่ต้องทำตามกฎด้านล่าง |
 
@@ -24,7 +24,7 @@ Ledger Obscura: สแกนหุ้น SET จากข้อมูล NVDR + 
 4b. **เว็บเผยแพร่เฉพาะไฟล์ที่อยู่ใน `scripts/build_site.sh`** (Cloudflare build → `_site/`) — ไฟล์/โฟลเดอร์สาธารณะใหม่ (เช่น `assets/`, หน้าใหม่) ต้องเพิ่มในสคริปต์นี้
 5. Tailwind CDN ต้องเห็น **ชื่อคลาสเต็มในซอร์ส** (ดู object `C` ใน `index.html`) — ห้ามต่อสตริงคลาสแบบ `"text-" + color`
 6. แก้ทีละเรื่อง commit เล็ก ๆ ตรงเข้า `main` พร้อมข้อความ commit ที่บอกว่าแก้อะไร
-7. หลังแก้ `scanner.py` หรือ workflow: กด Run workflow (ไม่ติ๊ก `force_alert`) แล้วเช็กว่าเขียว — รอบที่ส่ง LINE ไปแล้วจะไม่ส่งซ้ำ
+7. หลังแก้ `scanner.py`, `pipeline/` หรือ workflow: รัน `python -m pytest -v tests` ให้ผ่านก่อน แล้ว กด Run workflow (ไม่ติ๊ก `force_alert`) แล้วเช็กว่าเขียว — รอบที่ส่ง LINE ไปแล้วจะไม่ส่งซ้ำ
 8. ทดสอบหน้าเว็บก่อน commit (เปิด `index.html` ผ่าน local server ที่มี `data.json` อยู่ข้างกัน) และดูว่า console ไม่มี error
 
 ## ตารางรัน (GitHub Actions, จ–ศ, เวลาไทย)
