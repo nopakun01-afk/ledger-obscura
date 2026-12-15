@@ -8,14 +8,17 @@
 - โหมดผู้ดูแล: https://ledgerobscura.com/admin/ (ล็อกด้วย Cloudflare Access · ล็อกอินด้วยบัญชี Cloudflare nopakun01@gmail.com)
 - Repo: https://github.com/nopakun01-afk/ledger-obscura
 
-> อัปเดตล่าสุด: 14 ธ.ค. 2569 (2026-12-14) 17:30
+> อัปเดตล่าสุด: 15 ธ.ค. 2569 (2026-12-15) 10:00 · **AI ที่มาช่วยงาน (Claude / ChatGPT / Codex) อ่าน `AGENTS.md` ก่อน**
 
 ---
 
 ## 1. ภาพรวมการทำงาน
 
 ```
-08:30 (จ–ศ)  GitHub Actions รัน scanner.py
+GitHub Actions รัน scanner.py (จ–ศ, เวลาไทย)
+   • 08:37 สแกนเต็ม + ส่ง LINE   • 09:13 รอบสำรอง (ไม่ส่งซ้ำถ้ารอบแรกส่งแล้ว)
+   • 12:47 PRICE_ONLY: อัปเดตราคาล่าสุดใน data.json อย่างเดียว (ไม่สแกน SET, ไม่ส่ง LINE)
+   • 18:33 สแกนเต็ม + NO_ALERT (อัปเดตเว็บ ไม่ส่ง LINE)
    │
    ├─ Playwright เปิดเว็บ SET
    │    • NVDR trading-by-stock   (แบ่งหน้า 100 แถว/หน้า → วนกด "ถัดไป" จนครบ ~474 ตัว)
@@ -23,6 +26,7 @@
    ├─ yfinance ดึงราคา/วอลุ่ม (.BK) ย้อนหลัง ~45 วัน
    ├─ อ่าน history/*.json ย้อนหลัง (สูงสุด 10 วัน) → คำนวณสูตรหลายวัน
    ├─ จัดกลุ่ม 5 กลุ่ม (เกณฑ์จาก config.json)
+   ├─ yfinance ดึง "ราคาล่าสุด" แยกอีกชุด (period 5d, ช้ากว่าจริง ~15 นาที) → field live
    ├─ เขียน data.json + history/YYYY-MM-DD.json → commit กลับเข้า repo
    └─ ส่ง LINE (ถ้าวันที่ข้อมูลนี้ยังไม่เคยส่ง)
 
@@ -30,6 +34,9 @@ commit ใหม่ → Cloudflare Pages + GitHub Pages deploy หน้าเ�
 ```
 
 ข้อมูลเป็นของ **วันทำการก่อนหน้า** (T-1) วันที่ข้อมูลอ่านจากหัวตารางของ SET
+- ราคาที่ใช้คำนวณสแกน (`close`, `chgPct`, ✅) = ราคาของวันที่ข้อมูล · ราคาล่าสุด (`live`) แยกต่างหาก ไม่กระทบการจัดกลุ่ม
+- GitHub cron อาจช้า/ข้ามได้ช่วงคนใช้เยอะ จึงเลี่ยงนาที :00/:30 และมีรอบสำรอง 09:13
+- รอบเย็นไม่ตั้ง `alerted_date` → ถ้าเย็นได้ข้อมูลวันใหม่แล้ว เช้าถัดไปยังส่ง LINE ของวันนั้นตามปกติ
 
 ---
 
@@ -44,7 +51,8 @@ commit ใหม่ → Cloudflare Pages + GitHub Pages deploy หน้าเ�
 | `watchlist.json` | ของเก่า **ไม่ได้ใช้แล้ว** (ใช้เมื่อไม่มี watchlist.txt) |
 | `data.json` | ผลสแกนล่าสุด (bot เขียน) |
 | `history/YYYY-MM-DD.json` | snapshot รายวัน สำหรับสูตรหลายวัน/backtest (bot เขียน) |
-| `.github/workflows/update_set.yml` | ตั้งเวลา 08:30 จ–ศ (cron `30 1 * * 1-5` UTC), ปุ่ม Run workflow มีตัวเลือก `force_alert` |
+| `.github/workflows/update_set.yml` | cron (UTC): `37 1` / `13 2` / `47 5` (PRICE_ONLY) / `33 11` (NO_ALERT) จ–ศ · ปุ่ม Run workflow มีตัวเลือก `force_alert` |
+| `AGENTS.md` | กฎและบริบทสำหรับ AI ที่มาช่วยงาน (Claude / ChatGPT / Codex) |
 | `update_set.yml` (root) | สำเนาเก่า ไม่ได้ใช้ |
 | `_redirects` | Cloudflare Pages: `/admin/` → แสดง index.html (โหมดผู้ดูแล) |
 
@@ -68,6 +76,7 @@ Secrets ใน GitHub: `LINE_CHANNEL_TOKEN`, `LINE_TARGET_ID`
 | `shortFadeStreak`, `fadeFromOutPct` | Short คงค้างลดลงติดกันกี่วัน / SI ณ วันเริ่มลด |
 | `eligible` | false = warrant/DR/-F/-R/-P หรือมูลค่าซื้อขาย < เกณฑ์ (ไม่เข้ากลุ่มใด) |
 | `tags`, `newTags`, `confirmed` | กลุ่มที่เข้า / เพิ่งเข้าวันนี้ (🆕) / ราคา+วอลุ่มยืนยัน (✅) |
+| `live` = `{price, chgPct, date}` | ราคาล่าสุดจาก Yahoo (อัปเดตทุกรอบ รวมรอบเที่ยง) · ระดับไฟล์: `live_at` = เวลาที่ดึง |
 
 ---
 
@@ -97,7 +106,8 @@ Secrets ใน GitHub: `LINE_CHANNEL_TOKEN`, `LINE_TARGET_ID`
 - `config.json → lineFormat`: `"text"` (ค่าปัจจุบัน · ข้อความตัวอักษร **แชร์ต่อได้**) | `"flex"` (การ์ดสี แชร์ต่อไม่ได้) | `"both"`
 - `lineTopN`: แสดงกี่ตัวต่อกลุ่ม (5)
 - ไม่ส่งซ้ำถ้าวันที่ข้อมูลเดิมเคยส่งแล้ว (`alerted_date` ใน data.json) · ส่งซ้ำได้ด้วย Run workflow + ติ๊ก `force_alert`
-- ถ้าสแกนพัง → ส่งข้อความ "❗ สแกนวันนี้ล้มเหลว" เข้า LINE
+- ถ้าสแกนพัง → ส่งข้อความ "❗ สแกนวันนี้ล้มเหลว" เข้า LINE (เฉพาะรอบเช้า · รอบ 12:47 และ 18:33 ไม่ส่ง LINE ทุกกรณี รวมตอนพัง → ดูใน Actions)
+- สวิตช์ใน scanner.py: `NO_ALERT=true` (ไม่ส่ง LINE) · `PRICE_ONLY=true` (อัปเดตราคาอย่างเดียว) · `FORCE_ALERT=1` (ส่งซ้ำ)
 - ท้ายข้อความมีคำอธิบาย S / SI / DTC + "ข้อมูลเพื่อการศึกษา ไม่ใช่คำแนะนำการลงทุน | ผู้จัดทำอาจมีสถานะในหลักทรัพย์ที่กล่าวถึง"
 - ลิงก์ในข้อความ = `DASHBOARD_URL` ใน scanner.py (ตอนนี้ `https://ledgerobscura.com/`)
 
@@ -110,7 +120,10 @@ Secrets ใน GitHub: `LINE_CHANNEL_TOKEN`, `LINE_TARGET_ID`
   - index.html ตรวจ path `/admin/` (ไม่รับ `?admin=1` แล้ว) · ไฟล์ข้อมูลโหลดผ่านตัวแปร `BASE`
   - ล็อกด้วย Cloudflare Access (app "Ledger Obscura Admin", policy "Admin only" = nopakun01@gmail.com, session 24 ชม.) ทั้ง ledgerobscura.com/admin และ ledger-obscura.pages.dev/admin
   - GitHub Pages ไม่มีหน้า /admin/ (ไม่รองรับ _redirects)
-- **แก้ Watchlist**: การ์ด Watchlist → ✏️ แก้ไข → เพิ่ม/✕ ลบ → 💾 บันทึก
+- **★ Watchlist ของฉัน** (ลูกค้า): กด ☆ หน้าชื่อหุ้น (การ์ด/ตาราง) แบบ TradingView · เก็บใน localStorage `lo_my_watch` ของเบราว์เซอร์นั้น · ไม่เข้า LINE · มีปุ่มกรอง "★ Watchlist ของฉัน"
+- ตารางรวมมีคอลัมน์ **ราคาล่าสุด** (เรียงตาม % ได้) · แถบบนแสดง "ราคาล่าสุด <เวลา>"
+- **Watchlist ผู้จัดทำ** (`watchlist.txt`, ใช้ใน LINE): แสดงเฉพาะ `/admin/` · ลูกค้าไม่เห็น
+- **แก้ Watchlist ผู้จัดทำ**: `/admin/` → การ์ด Watchlist ผู้จัดทำ → ✏️ แก้ไข → เพิ่ม/✕ ลบ → 💾 บันทึก
   - ครั้งแรกต่อเครื่องต้องใส่ GitHub fine-grained token (เฉพาะ repo ledger-obscura, Contents: Read and write) เก็บใน localStorage ของเบราว์เซอร์นั้น
   - หรือแก้ไฟล์ `watchlist.txt` ใน GitHub ตรง ๆ
 
@@ -147,7 +160,9 @@ Secrets ใน GitHub: `LINE_CHANNEL_TOKEN`, `LINE_TARGET_ID`
 
 ## 9. งานที่ค้าง (ทำต่อ 15 ธ.ค.)
 
-1. [ ] เช็ก LINE รอบ 08:30 (15 ธ.ค.): ข้อความตัวอักษร, มี SI/DTC, ลิงก์ ledgerobscura.com, ไม่มี error ใน Actions log
+1. [x] 15 ธ.ค.: cron 08:30 ไม่ทำงาน → รันมือ, LINE ส่งแล้ว (status 200) · ย้าย cron ไป 08:37 + สำรอง 09:13 → **เช็ก 16 ธ.ค. ว่ามีรอบ "schedule" ขึ้นใน Actions** ถ้ายังไม่มี → ใช้ Cloudflare Worker cron เรียก workflow_dispatch แทน
+1b. [ ] เช็กรอบ 12:47 แรก (15 ธ.ค.): `live.date` เป็นวันนี้และราคาขยับ
+1c. [ ] หัวเว็บยังเขียน "อัปเดตอัตโนมัติทุกเช้าวันทำการ 08:30 น." → แก้ข้อความ
 2. [ ] **ปิดช่องโหว่ไฟล์เปิดสาธารณะ**: ย้ายไฟล์เว็บไปโฟลเดอร์ `site/` แล้วตั้ง Cloudflare Pages build output = `site`
    - ไฟล์ที่ต้องอยู่ใน site/: `index.html`, `data.json`, `config.json`, `watchlist.txt`, `_redirects`
    - วิธีที่ง่าย: ให้ workflow คัดลอกไฟล์เหล่านี้ไป `site/` (หรือใช้ build command `mkdir -p site && cp index.html data.json config.json watchlist.txt _redirects site/` + output `site`) — scanner.py ยังเขียน data.json ที่ root ได้
@@ -173,16 +188,31 @@ Secrets ใน GitHub: `LINE_CHANNEL_TOKEN`, `LINE_TARGET_ID`
 - Sector Flow, ภาพรวมตลาด, ป้าย SET50/100/mai
 
 **Phase 4 — ลูกค้า/คอนเทนต์**
-- Watchlist ส่วนตัวของลูกค้า (localStorage), สรุปรายสัปดาห์, PWA
+- ~~Watchlist ส่วนตัวของลูกค้า (localStorage)~~ ✅ 15 ธ.ค., สรุปรายสัปดาห์, PWA
+- งานดีไซน์ (ChatGPT/Codex): โลโก้, favicon, ภาพ OG แชร์ลิงก์ — ดู `AGENTS.md`
 - ภาพสรุปอัตโนมัติสำหรับเพจ, Cloudflare Access ล็อกหน้าผู้ดูแล, บอท LINE (Workers)
 
 ---
 
-## 11. วิธีทำงานต่อในแชต Claude ใหม่
+## 11. วิธีทำงานต่อในแชต AI ใหม่
 
-> อ่าน README.md ใน https://github.com/nopakun01-afk/ledger-obscura แล้วทำ [งานที่ต้องการ] ต่อ
+> อ่าน AGENTS.md และ README.md ใน https://github.com/nopakun01-afk/ledger-obscura แล้วทำ [งานที่ต้องการ] ต่อ
+
+ใช้ได้ทั้ง Claude, ChatGPT และ Codex · ทำเสร็จแล้วเพิ่มบรรทัดในข้อ 12
 
 **หมายเหตุการแก้โค้ด:** Claude ยังไม่มีสิทธิ์ push ตรงเข้า repo → แก้ไฟล์ผ่านหน้า GitHub editor ใน Chrome ของเจ้าของ (Claude in Chrome) แล้ว commit ตรงเข้า `main`
 (เทคนิค: ใส่เนื้อหาผ่าน CodeMirror view `document.querySelector('.cm-content').cmTile.view.dispatch(...)` แล้วตรวจ SHA-256 ให้ตรงก่อน commit)
 
 **ขยายระบบในอนาคต:** โครงสร้าง JSON + Actions รับ backtest หลายปี / หน้ารายหุ้น / ผู้เข้าชมจำนวนมากได้ · ถ้าต้องการ real-time, บัญชีลูกค้ารายคน, บอท LINE ถามตอบ → เพิ่ม Cloudflare D1 + Workers
+
+---
+
+## 12. บันทึกการเปลี่ยนแปลง
+
+| วันที่ | ใคร | เปลี่ยนอะไร |
+|---|---|---|
+| 15 ธ.ค. 2569 | Claude | cron 08:37 + สำรอง 09:13 (เดิม 08:30 ไม่รัน) · `update_set.yml` |
+| 15 ธ.ค. 2569 | Claude | รอบเย็น 18:33 ไม่ส่ง LINE (`NO_ALERT`) · `scanner.py`, `update_set.yml` |
+| 15 ธ.ค. 2569 | Claude | ปุ่ม ☆ + Watchlist ของฉัน (localStorage) · ซ่อน Watchlist ผู้จัดทำจากลูกค้า · `index.html` |
+| 15 ธ.ค. 2569 | Claude | ราคาล่าสุด (`live`) + รอบเที่ยง 12:47 `PRICE_ONLY` · `scanner.py`, `index.html`, `update_set.yml` |
+| 15 ธ.ค. 2569 | Claude | เพิ่ม `AGENTS.md` สำหรับทำงานร่วมกับ ChatGPT/Codex · อัปเดต README |
