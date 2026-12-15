@@ -34,7 +34,7 @@
 ## 3. ทดสอบก่อน commit (L1 ขึ้นไป)
 - **หน้าเว็บ**: เปิด `index.html` ผ่าน local server ที่มี `data.json`, `config.json`, `watchlist.txt` ข้าง ๆ · เช็ก console ไม่มี error · เช็กทั้งหน้าลูกค้าและ `/admin/` · เช็กจอมือถือ
 - **scanner.py**: `python -m py_compile scanner.py` ต้องผ่าน · รันโหมดที่แก้กับข้อมูลจริงหรือ stub
-- **Regression test** 🔧: ชุดข้อมูลตัวอย่างคงที่ (`tests/fixtures/`) → ผลจัดกลุ่มต้องตรงกับ `tests/expected.json` · รันอัตโนมัติทุก push · ถ้าผลเปลี่ยนโดยไม่ได้ตั้งใจ = หยุด
+- **Regression test** ✅: `python -m pytest -v tests` · รันสูตรซ้ำกับสแกนจริงที่ปักหมุดไว้ (`tests/golden.py`, ข้อมูลวันที่ 2026-12-14) → ผลทุกหุ้น/ทุกกลุ่ม และข้อความ LINE (`tests/expected_line_2026-12-14.txt`) ต้องตรงเดิม · รันอัตโนมัติทุก push ที่แตะโค้ด (`tests.yml`) · ถ้าผลเปลี่ยนโดยไม่ได้ตั้งใจ = หยุด
 - **หลัง commit (L2+)**: Run workflow ด้วยมือ (ไม่ติ๊ก `force_alert`) → ต้องเขียว → เปิดเว็บจริงดูผล
 
 ---
@@ -90,7 +90,7 @@
 ## 8. สิ่งที่ต้องสร้างเพื่อให้ protocol นี้ทำงานครบ (เรียงตามลำดับ)
 1. [x] ปิดไฟล์ระบบจากสาธารณะ — `scripts/build_site.sh` + Pages output `_site` (15 ธ.ค.)
 2. [x] `formulaVersion` ใน config.json + บันทึกลง data.json/history (15 ธ.ค. · เริ่มที่ v1.0)
-3. [ ] Regression test (`tests/`) + GitHub Actions job ที่รันทุก push
+3. [x] Regression test (`tests/`) + GitHub Actions job ที่รันทุก push (15 ธ.ค. · `.github/workflows/tests.yml`)
 4. [ ] เช็กอัตโนมัติที่เหลือในข้อ 7 (ช่อง LINE เจ้าของ ✅ แล้ว 15 ธ.ค.)
 5. [ ] Backfill ข้อมูลย้อนหลัง + สคริปต์ backtest (`backtest/`)
 6. [ ] Shadow mode (`tags_next`) + แสดงใน `/admin/`

@@ -54,6 +54,9 @@ commit ใหม่ → Cloudflare Pages + GitHub Pages deploy หน้าเ�
 | `data/raw/YYYY-MM-DD/set_nvdr.json`, `set_short.json` | **ข้อมูลดิบจาก SET ตามที่ดึงมา** (แถว + หัวตาราง) ~50KB/วัน · ห้ามแก้ · ใช้รันสูตรใหม่ย้อนหลัง (เริ่ม 15 ธ.ค.) |
 | `scripts/build_site.sh` | Cloudflare build: คัดเฉพาะไฟล์สาธารณะไป `_site/` |
 | `.github/workflows/update_set.yml` | cron (UTC): `37 1` / `13 2` / `47 5` (PRICE_ONLY) / `33 11` (NO_ALERT) จ–ศ · ปุ่ม Run workflow มีตัวเลือก `force_alert` |
+| `.github/workflows/tests.yml` | รัน `pytest tests` ทุก push ที่แตะโค้ด (ไม่รันกับ commit ข้อมูลของ bot) |
+| `tests/` | `golden.py` (รันสูตรซ้ำกับสแกนจริงวันที่ 2026-12-14), `test_regression.py` (ผลหุ้น/กลุ่ม/ข้อความ LINE ต้องตรงเดิม), `test_web_smoke.py` (build เว็บ, หน้าลูกค้า/admin, ปุ่ม ☆, สูตรเว็บ = Python), `expected_line_2026-12-14.txt` |
+| `.gitignore` | ไม่ commit `_site/` และไฟล์ cache |
 | `AGENTS.md` | กฎและบริบทสำหรับ AI ที่มาช่วยงาน (Claude / ChatGPT / Codex) |
 | `PROTOCOL.md` | ขั้นตอนเปลี่ยนแปลงระบบ: ระดับความเสี่ยง L0–L4, ทดสอบ, backtest gate, shadow mode, rollback |
 | `ARCHITECTURE.md` | โครงสร้างเป้าหมาย, data contract, วิธีเพิ่มหน้าใหม่, ขีดจำกัดบริการ, แผนย้าย A–J |
@@ -226,3 +229,4 @@ Secrets ใน GitHub: `LINE_CHANNEL_TOKEN`, `LINE_TARGET_ID` (กลุ่ม�
 | 15 ธ.ค. 2569 | Claude | ขั้น A: `scripts/build_site.sh` + Cloudflare Pages build → `_site` · เว็บเผยแพร่เฉพาะไฟล์สาธารณะ |
 | 15 ธ.ค. 2569 | Claude | ขั้น B: เก็บข้อมูลดิบ SET ที่ `data/raw/` + `schemaVersion: 1` / `formulaVersion: v1.0` ใน data.json, history, config · `scanner.py`, `config.json`, workflow |
 | 15 ธ.ค. 2569 | Claude | ขั้น C: แจ้งระบบพังเข้า LINE ส่วนตัวเจ้าของ (`LINE_OWNER_ID`) ไม่เข้ากลุ่มลูกค้า + ปุ่มทดสอบ `test_owner_alert` · `scanner.py`, workflow |
+| 15 ธ.ค. 2569 | Claude | ขั้น D: regression test (golden 2026-12-14 + ข้อความ LINE) + smoke test เว็บ + workflow `tests.yml` รันทุก push ที่แตะโค้ด (Tests #1 เขียว) · `tests/`, `.github/workflows/tests.yml`, `.gitignore` |
