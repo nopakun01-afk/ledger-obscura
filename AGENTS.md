@@ -4,7 +4,7 @@
 
 ## โปรเจกต์นี้คืออะไร
 Ledger Obscura: สแกนหุ้น SET จากข้อมูล NVDR + Short Sales ทุกวันทำการ → ส่งสรุปเข้า LINE (ลูกค้าจริงอ่านอยู่) + แสดงบน Dashboard
-- เว็บจริง: https://ledgerobscura.com/ (Cloudflare Pages, deploy อัตโนมัติจาก `main`, ไม่มี build step)
+- เว็บจริง: https://ledgerobscura.com/ (Cloudflare Pages, deploy อัตโนมัติจาก `main`, build = `bash scripts/build_site.sh` → `_site/`)
 - โหมดผู้ดูแล: https://ledgerobscura.com/admin/ (ผ่าน `_redirects` · ล็อกด้วย Cloudflare Access เฉพาะเจ้าของ)
 - เจ้าของ: นพคุณ (สื่อสารภาษาไทย) — ผู้แนะนำการลงทุน มีลูกค้าใช้งานจริง ไม่เก็บเงิน
 
@@ -20,7 +20,8 @@ Ledger Obscura: สแกนหุ้น SET จากข้อมูล NVDR + 
 1. **ห้ามแก้ `data.json` และ `history/`** — bot เขียนเอง ทุกรอบจะทับ
 2. **ห้ามเปลี่ยนพฤติกรรมการส่ง LINE** (เวลา, เนื้อหา, ผู้รับ, `alerted_date`) โดยไม่ถามเจ้าของ — ข้อความไปถึงลูกค้าจริง
 3. **ห้ามใส่ secret / token ในไฟล์** — repo เป็น public; secret อยู่ใน GitHub Secrets (`LINE_CHANNEL_TOKEN`, `LINE_TARGET_ID`)
-4. `index.html` เป็น **ไฟล์เดียวจบ** (HTML + Tailwind CDN + JS) ไม่มี build — อย่าเพิ่ม framework/bundler
+4. `index.html` เป็น **ไฟล์เดียวจบ** (HTML + Tailwind CDN + JS) ไม่มี build ของ JS — อย่าเพิ่ม framework/bundler
+4b. **เว็บเผยแพร่เฉพาะไฟล์ที่อยู่ใน `scripts/build_site.sh`** (Cloudflare build → `_site/`) — ไฟล์/โฟลเดอร์สาธารณะใหม่ (เช่น `assets/`, หน้าใหม่) ต้องเพิ่มในสคริปต์นี้
 5. Tailwind CDN ต้องเห็น **ชื่อคลาสเต็มในซอร์ส** (ดู object `C` ใน `index.html`) — ห้ามต่อสตริงคลาสแบบ `"text-" + color`
 6. แก้ทีละเรื่อง commit เล็ก ๆ ตรงเข้า `main` พร้อมข้อความ commit ที่บอกว่าแก้อะไร
 7. หลังแก้ `scanner.py` หรือ workflow: กด Run workflow (ไม่ติ๊ก `force_alert`) แล้วเช็กว่าเขียว — รอบที่ส่ง LINE ไปแล้วจะไม่ส่งซ้ำ
