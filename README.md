@@ -54,6 +54,7 @@ commit ใหม่ → Cloudflare Pages + GitHub Pages deploy หน้าเ�
 | `.github/workflows/update_set.yml` | cron (UTC): `37 1` / `13 2` / `47 5` (PRICE_ONLY) / `33 11` (NO_ALERT) จ–ศ · ปุ่ม Run workflow มีตัวเลือก `force_alert` |
 | `AGENTS.md` | กฎและบริบทสำหรับ AI ที่มาช่วยงาน (Claude / ChatGPT / Codex) |
 | `PROTOCOL.md` | ขั้นตอนเปลี่ยนแปลงระบบ: ระดับความเสี่ยง L0–L4, ทดสอบ, backtest gate, shadow mode, rollback |
+| `ARCHITECTURE.md` | โครงสร้างเป้าหมาย, data contract, วิธีเพิ่มหน้าใหม่, ขีดจำกัดบริการ, แผนย้าย A–J |
 | `update_set.yml` (root) | สำเนาเก่า ไม่ได้ใช้ |
 | `_redirects` | Cloudflare Pages: `/admin/` → แสดง index.html (โหมดผู้ดูแล) |
 
@@ -218,3 +219,4 @@ Secrets ใน GitHub: `LINE_CHANNEL_TOKEN`, `LINE_TARGET_ID`
 | 15 ธ.ค. 2569 | Claude | ราคาล่าสุด (`live`) + รอบเที่ยง 12:47 `PRICE_ONLY` · `scanner.py`, `index.html`, `update_set.yml` |
 | 15 ธ.ค. 2569 | Claude | เพิ่ม `AGENTS.md` สำหรับทำงานร่วมกับ ChatGPT/Codex · อัปเดต README |
 | 15 ธ.ค. 2569 | Claude | เพิ่ม `PROTOCOL.md` (ขั้นตอนกันสูตรพัง) · อ้างอิงใน AGENTS.md / README |
+| 15 ธ.ค. 2569 | Claude | เพิ่ม `ARCHITECTURE.md` (โครงสร้าง + data contract + วิธีเพิ่มหน้า + แผน A–J) |
