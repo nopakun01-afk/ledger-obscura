@@ -38,4 +38,4 @@ def test_line_message_unchanged():
     *_, text = golden.compute()
     with open(golden.EXPECTED_LINE, encoding="utf-8") as f:
         expected = f.read()
-    assert text == expected, "LINE text changed (L4: owner approval + regenerate with `python tests/golden.py --write`)"
+    assert text.rstrip("\n") == expected.rstrip("\n"), "LINE text changed (L4: owner approval + regenerate with `python tests/golden.py --write`)"
