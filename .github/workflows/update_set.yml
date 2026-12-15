@@ -1,4 +1,7 @@
 name: Update SET Scanner Daily
+# Main trigger: Cloudflare Worker cron (worker/) calls workflow_dispatch with `mode` at these same times,
+# because GitHub's own schedule has never fired for this repo (15 Dec). The schedule below stays as a backup:
+# a second run of the same slot does not resend LINE (alerted_date + concurrency + checkout of latest main).
 on:
   schedule:
     - cron: '37 1 * * 1-5'   # 08:37 TH (main)
@@ -7,6 +10,11 @@ on:
     - cron: '47 5 * * 1-5'   # 12:47 TH (midday: latest prices only, NO LINE)
   workflow_dispatch:
     inputs:
+      mode:
+        description: 'scan = สแกนเต็ม (ส่ง LINE ถ้ายังไม่เคยส่งวันที่ข้อมูลนี้) · price_only = อัปเดตราคาอย่างเดียว · evening = สแกนเต็มไม่ส่ง LINE'
+        type: choice
+        options: [scan, price_only, evening]
+        default: scan
       force_alert:
         description: 'ส่ง LINE ซ้ำ แม้วันที่ข้อมูลนี้เคยส่งไปแล้ว'
         type: boolean
@@ -25,6 +33,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # latest main when the job starts (not the trigger's commit): a queued 2nd run sees alerted_date
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -37,8 +47,8 @@ jobs:
           LINE_OWNER_ID: ${{ secrets.LINE_OWNER_ID }}
           TEST_OWNER_ALERT: ${{ inputs.test_owner_alert }}
           FORCE_ALERT: ${{ inputs.force_alert }}
-          NO_ALERT: ${{ github.event.schedule == '33 11 * * 1-5' }}
-          PRICE_ONLY: ${{ github.event.schedule == '47 5 * * 1-5' }}
+          NO_ALERT: ${{ github.event.schedule == '33 11 * * 1-5' || inputs.mode == 'evening' }}
+          PRICE_ONLY: ${{ github.event.schedule == '47 5 * * 1-5' || inputs.mode == 'price_only' }}
         run: python scanner.py
       - run: |
           git config user.name "github-actions"
