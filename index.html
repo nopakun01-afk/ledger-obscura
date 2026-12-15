@@ -154,10 +154,21 @@
         ];
 
         const state = {
-            stocks: [], meta: {}, config: DEFAULT_CONFIG, thresholds: {}, watch: new Set(),
+            stocks: [], meta: {}, config: DEFAULT_CONFIG, thresholds: {}, watch: new Set(), my: new Set(),
             filter: "all", search: "", sortKey: "nvdr", sortDir: "desc"
         };
         let scatterChart = null;
+
+        // Watchlist ของฉัน: กดดาวแบบ TradingView เก็บใน localStorage ของเบราว์เซอร์แต่ละคน
+        const MY_KEY = "lo_my_watch";
+        function loadMy() { try { return JSON.parse(localStorage.getItem(MY_KEY) || "[]").map(x => String(x).toUpperCase()); } catch (e) { return []; } }
+        function saveMy() { try { localStorage.setItem(MY_KEY, JSON.stringify([...state.my])); } catch (e) {} }
+        function toggleMy(sym) {
+            if (state.my.has(sym)) { state.my.delete(sym); showToast(`เอา ${sym} ออกจาก Watchlist ของฉันแล้ว`); }
+            else { state.my.add(sym); showToast(`เพิ่ม ${sym} เข้า Watchlist ของฉันแล้ว`); }
+            saveMy(); renderAll();
+        }
+        const star = sym => `<button type="button" data-star="${sym}" title="${state.my.has(sym) ? "เอาออกจาก" : "เพิ่มเข้า"} Watchlist ของฉัน" class="mr-1 align-middle text-base leading-none transition ${state.my.has(sym) ? "text-yellow-400" : "text-slate-600 hover:text-yellow-300"}">${state.my.has(sym) ? "★" : "☆"}</button>`;
 
         const fmtInt = n => Number(n || 0).toLocaleString("en-US", { maximumFractionDigits: 0 });
         const fmtM = v => v == null ? "-" : (v > 0 ? "+" : "") + Number(v).toLocaleString("en-US", { maximumFractionDigits: Math.abs(v) >= 10 ? 0 : 1 });
@@ -228,7 +239,7 @@
                 inner = `<table class="w-full border-collapse text-xs num"><thead><tr class="border-b border-slate-800 text-slate-400">
                     <th class="py-2 pr-2 text-left font-medium">หุ้น</th>${cols.map(c => `<th class="py-2 px-1 text-right font-medium">${c[0]}</th>`).join("")}</tr></thead><tbody>
                     ${rows.slice(0, 15).map(s => `<tr class="border-b border-slate-800/70 last:border-0">
-                        <td class="py-2 pr-2 whitespace-nowrap"><span class="inline-block rounded px-2 py-0.5 text-xs font-bold text-white ${c.bg}">${s.symbol}</span>
+                        <td class="py-2 pr-2 whitespace-nowrap">${star(s.symbol)}<span class="inline-block rounded px-2 py-0.5 text-xs font-bold text-white ${c.bg}">${s.symbol}</span>
                             ${(b.key === "rebound" || b.key === "accum") && confirmed(s, t) ? "✅" : ""}${(s.newTags || []).includes(b.key) ? " 🆕" : ""}</td>
                         ${cols.map(col => `<td class="py-2 px-1 text-right text-slate-200">${col[1](s)}</td>`).join("")}</tr>`).join("")}
                     </tbody></table>`;
@@ -276,6 +287,30 @@
                 </div>${tokenForm}</div>`;
         }
 
+        function renderMyCard() {
+            const list = [...state.my];
+            const bySym = Object.fromEntries(state.stocks.map(s => [s.symbol, s]));
+            const body = !list.length
+                ? `<p class="py-6 text-center text-xs text-slate-500">ยังไม่มีหุ้น · กด ☆ หน้าชื่อหุ้นในการ์ดหรือในตารางด้านล่างเพื่อเพิ่ม</p>`
+                : `<table class="w-full border-collapse text-xs num"><thead><tr class="border-b border-slate-800 text-slate-400">
+                    <th class="py-2 pr-2 text-left font-medium">หุ้น</th><th class="py-2 px-1 text-left font-medium">สถานะ</th>
+                    <th class="py-2 px-1 text-right font-medium">NVDR (${unit()})</th><th class="py-2 px-1 text-right font-medium">% Short</th><th class="py-2 px-1 text-right font-medium">ราคา%</th></tr></thead><tbody>
+                    ${list.map(sym => { const s = bySym[sym]; return s
+                        ? `<tr class="border-b border-slate-800/70 last:border-0">
+                            <td class="whitespace-nowrap py-2 pr-2 font-bold text-yellow-300">${star(sym)}${sym}</td>
+                            <td class="py-2 px-1">${tagBadges(s._tags) || '<span class="text-slate-500">—</span>'}</td>
+                            <td class="py-2 px-1 text-right">${fmtM(nvdrM(s))}</td><td class="py-2 px-1 text-right">${(s.shortPct || 0).toFixed(2)}</td><td class="py-2 px-1 text-right">${pct(s.chgPct)}</td></tr>`
+                        : `<tr class="border-b border-slate-800/70 last:border-0"><td class="whitespace-nowrap py-2 pr-2 font-bold text-slate-500">${star(sym)}${sym}</td><td colspan="4" class="py-2 px-1 text-slate-500">ไม่มีข้อมูล NVDR/Short วันนี้</td></tr>`; }).join("")}
+                   </tbody></table>`;
+            return `<div id="myCard" class="flex flex-col rounded-xl border border-yellow-400/40 bg-slate-900 p-5 shadow-lg">
+                <div class="mb-1 flex items-center justify-between">
+                    <h2 class="flex items-center gap-2 text-base font-bold text-yellow-300"><span class="text-yellow-400">★</span>Watchlist ของฉัน</h2>
+                    <span class="rounded-full px-2.5 py-0.5 text-xs font-semibold ${C.yellow.soft}">${state.my.size}</span>
+                </div>
+                <p class="mb-4 text-xs text-slate-400">กด ☆ เพื่อเพิ่ม/เอาออก · เก็บไว้ในเบราว์เซอร์นี้เท่านั้น</p>
+                <div class="flex-1 overflow-x-auto">${body}</div></div>`;
+        }
+
         function renderWatchCard(t) {
             const list = [...state.watch];
             const bySym = Object.fromEntries(state.stocks.map(s => [s.symbol, s]));
@@ -287,14 +322,14 @@
                     <th class="py-2 px-1 text-right font-medium">NVDR (${unit()})</th><th class="py-2 px-1 text-right font-medium">% Short</th><th class="py-2 px-1 text-right font-medium">SI %</th></tr></thead><tbody>
                     ${list.map(sym => { const s = bySym[sym]; return s
                         ? `<tr class="border-b border-slate-800/70 last:border-0">
-                            <td class="whitespace-nowrap py-2 pr-2 font-bold text-yellow-300">${sym}${del(sym)}</td>
+                            <td class="whitespace-nowrap py-2 pr-2 font-bold text-yellow-300">${star(sym)}${sym}${del(sym)}</td>
                             <td class="py-2 px-1">${tagBadges(s._tags) || '<span class="text-slate-500">—</span>'}</td>
                             <td class="py-2 px-1 text-right">${fmtM(nvdrM(s))}</td><td class="py-2 px-1 text-right">${(s.shortPct || 0).toFixed(2)}</td><td class="py-2 px-1 text-right">${(s.shortOutPct || 0).toFixed(2)}</td></tr>`
                         : `<tr class="border-b border-slate-800/70 last:border-0"><td class="whitespace-nowrap py-2 pr-2 font-bold text-slate-500">${sym}${del(sym)}</td><td colspan="4" class="py-2 px-1 text-slate-500">ไม่มีข้อมูล NVDR/Short วันนี้</td></tr>`; }).join("")}
                    </tbody></table>`;
             return `<div id="watchCard" class="flex flex-col rounded-xl border border-yellow-500/20 bg-slate-900 p-5 shadow-lg">
                 <div class="mb-1 flex items-center justify-between">
-                    <h2 class="flex items-center gap-2 text-base font-bold text-yellow-400"><i data-lucide="star" class="h-4 w-4"></i>Watchlist</h2>
+                    <h2 class="flex items-center gap-2 text-base font-bold text-yellow-400"><i data-lucide="star" class="h-4 w-4"></i>Watchlist ผู้จัดทำ</h2>
                     <div class="flex items-center gap-2">
                         ${IS_ADMIN ? `<button data-wl="toggle" class="rounded-md border px-2.5 py-1 text-xs font-semibold ${watchEdit.open ? "border-yellow-500 bg-yellow-500/20 text-yellow-200" : "border-slate-700 bg-slate-800 text-slate-300 hover:bg-slate-700"}">${watchEdit.open ? "✓ เสร็จ" : "✏️ แก้ไข"}</button>` : ""}
                         <span class="rounded-full px-2.5 py-0.5 text-xs font-semibold ${C.yellow.soft}">${state.watch.size}</span>
@@ -380,7 +415,7 @@
         }
 
         const TABLE_COLS = [
-            ["symbol", "ชื่อหุ้น", s => `<span class="font-bold ${state.watch.has(s.symbol) ? "text-yellow-300" : "text-slate-100"}">${s.symbol}</span>`, "left"],
+            ["symbol", "ชื่อหุ้น", s => `${star(s.symbol)}<span class="font-bold ${state.watch.has(s.symbol) ? "text-yellow-300" : "text-slate-100"}">${s.symbol}</span>`, "left"],
             ["tags", "สถานะสแกน", s => tagBadges(s._tags) || '<span class="text-[11px] text-slate-500">-</span>', "left", false],
             ["close", "ราคาปิด", s => s.close == null ? "-" : s.close.toFixed(2)],
             ["chgPct", "เปลี่ยนแปลง", s => pct(s.chgPct)],
@@ -419,11 +454,11 @@
                 }).join("");
 
             document.getElementById("bucketCards").innerHTML =
-                BUCKETS.map(b => renderCard(b, lists[b.key], t, needHistory && (b.key === "flow" || b.key === "fade"))).join("") + renderWatchCard(t);
+                BUCKETS.map(b => renderCard(b, lists[b.key], t, needHistory && (b.key === "flow" || b.key === "fade"))).join("") + renderMyCard() + renderWatchCard(t);
 
             renderChart(t);
 
-            document.getElementById("filterBtns").innerHTML = [["all", "ทั้งหมด"], ...BUCKETS.map(b => [b.key, b.title]), ["watch", "⭐ Watchlist"]]
+            document.getElementById("filterBtns").innerHTML = [["all", "ทั้งหมด"], ...BUCKETS.map(b => [b.key, b.title]), ["mine", "★ Watchlist ของฉัน"], ["watch", "⭐ Watchlist ผู้จัดทำ"]]
                 .map(([k, label]) => `<button type="button" data-filter="${k}" class="filter-btn rounded-lg px-3 py-1.5 text-xs font-medium transition ${state.filter === k ? "bg-sky-600 text-white" : "border border-slate-700 bg-slate-800 text-slate-300 hover:bg-slate-700"}">${label}</button>`).join("");
 
             document.getElementById("fullTableHead").innerHTML = TABLE_COLS.map(([k, label, , align, sortable]) =>
@@ -433,6 +468,7 @@
             const rows = state.stocks.filter(s => {
                 if (q && !s.symbol.toUpperCase().includes(q)) return false;
                 if (state.filter === "watch") return state.watch.has(s.symbol);
+                if (state.filter === "mine") return state.my.has(s.symbol);
                 if (state.filter !== "all") return s._tags.includes(state.filter);
                 return true;
             }).sort((a, b) => {
@@ -503,6 +539,7 @@
             const [data, cfg, wl] = await Promise.all([getJSON(BASE + "data.json"), getJSON(BASE + "config.json"), getWatchlist()]);
             if (cfg) state.config = cfg;
             state.watch = new Set(wl);
+            state.my = new Set(loadMy());
             if (data && Array.isArray(data.stocks)) { state.stocks = data.stocks; state.meta = data; }
             else document.getElementById("dataDateBadge").textContent = "โหลดข้อมูลไม่สำเร็จ";
             state.thresholds = effectiveThresholds();
@@ -527,6 +564,7 @@
                 state.sortKey = k; renderAll();
             });
             document.getElementById("searchInput").addEventListener("input", e => { state.search = e.target.value; renderAll(); });
+            document.addEventListener("click", e => { const b = e.target.closest("[data-star]"); if (b) { e.preventDefault(); toggleMy(b.dataset.star); } });
             const cards = document.getElementById("bucketCards");
             cards.addEventListener("click", e => {
                 const btn = e.target.closest("[data-wl]"); if (!btn) return;
