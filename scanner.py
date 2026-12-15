@@ -19,6 +19,8 @@ DATA_PATH = "data.json"
 HISTORY_DIR = "history"
 # Evening run sets NO_ALERT=true: update data/web only, never push to LINE
 NO_ALERT = os.environ.get("NO_ALERT", "").lower() in ("1", "true", "yes")
+# Midday run sets PRICE_ONLY=true: refresh latest prices in data.json only (no SET scrape, no history, no LINE)
+PRICE_ONLY = os.environ.get("PRICE_ONLY", "").lower() in ("1", "true", "yes")
 
 BKK_TZ = datetime.timezone(datetime.timedelta(hours=7))
 BAD_SYMBOLS = {"NVDR", "LOCAL", "TOTAL", "BUY", "SELL", "NET", "SYMBOL", "NAN", "NONE"}
@@ -610,6 +612,64 @@ def load_watchlist():
 
 # ----------------------------------------------------------------- main
 
+def fetch_live(symbols):
+    """Latest price per symbol from Yahoo (~15 min delayed): today's bar while the market is open."""
+    try:
+        import yfinance as yf
+    except ImportError:
+        return {}
+    out = {}
+    names = [f"{s}.BK" for s in symbols]
+    for i in range(0, len(names), 100):
+        chunk = names[i:i + 100]
+        try:
+            df = yf.download(chunk, period="5d", interval="1d", group_by="ticker",
+                             auto_adjust=False, threads=True, progress=False)
+        except Exception as e:
+            print("yfinance live chunk failed:", e)
+            continue
+        if df is None or df.empty:
+            continue
+        for t in chunk:
+            try:
+                sub = df[t] if isinstance(df.columns, pd.MultiIndex) else df
+                sub = sub.dropna(subset=["Close"])
+                if len(sub) < 2:
+                    continue
+                last, prev = sub.iloc[-1], sub.iloc[-2]
+                price = float(last["Close"])
+                out[t[:-3]] = {
+                    "price": round(price, 2),
+                    "chgPct": round((price / float(prev["Close"]) - 1) * 100, 2) if prev["Close"] else None,
+                    "date": sub.index[-1].date().isoformat(),
+                }
+            except Exception:
+                continue
+    print(f"Live price for {len(out)}/{len(symbols)} symbols")
+    return out
+
+
+def attach_live(payload, symbols):
+    live = fetch_live(symbols)
+    if not live:
+        return
+    for s in payload["stocks"]:
+        s["live"] = live.get(s["symbol"])
+    now = datetime.datetime.now(BKK_TZ)
+    payload["live_at"] = f"{now.strftime('%d/%m')}/{now.year + 543} {now.strftime('%H:%M')}"
+
+
+def run_price_only():
+    payload = load_json(DATA_PATH, None)
+    if not payload or not payload.get("stocks"):
+        raise ValueError("data.json has no stocks; run a full scan first")
+    attach_live(payload, [s["symbol"] for s in payload["stocks"] if not is_derivative(s["symbol"])])
+    if not payload.get("live_at"):
+        raise ValueError("No live prices from Yahoo")
+    with open(DATA_PATH, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=1)
+
+
 def run():
     cfg = load_json(CONFIG_PATH, {})
     watch = load_watchlist()
@@ -660,6 +720,7 @@ def run():
         "stocks": stocks,
     }
 
+    attach_live(payload, scan_syms)
     if NO_ALERT or (already_sent and not force):
         print("NO_ALERT set (evening run); skipping LINE" if NO_ALERT else f"LINE already sent for {data_date}; skipping (set FORCE_ALERT=1 to resend)")
     else:
@@ -673,10 +734,10 @@ def run():
 
 def main():
     try:
-        run()
+        run_price_only() if PRICE_ONLY else run()
     except Exception as e:
         traceback.print_exc()
-        if NO_ALERT:  # evening run: no LINE, even on failure
+        if NO_ALERT or PRICE_ONLY:  # evening / midday run: no LINE, even on failure
             raise
         try:
             line_push([{"type": "text", "text": f"❗ Ledger Obscura: สแกนวันนี้ล้มเหลว\n{type(e).__name__}: {str(e)[:300]}\nข้อมูลบนเว็บยังเป็นชุดเดิม"}])
