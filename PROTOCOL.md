@@ -88,7 +88,7 @@
 ---
 
 ## 8. สิ่งที่ต้องสร้างเพื่อให้ protocol นี้ทำงานครบ (เรียงตามลำดับ)
-1. [ ] ย้ายไฟล์เว็บเข้า `site/` (ปิดไฟล์ระบบจากสาธารณะ — README งานค้างข้อ 2)
+1. [x] ปิดไฟล์ระบบจากสาธารณะ — `scripts/build_site.sh` + Pages output `_site` (15 ธ.ค.)
 2. [ ] `formulaVersion` ใน config.json + บันทึกลง data.json/history
 3. [ ] Regression test (`tests/`) + GitHub Actions job ที่รันทุก push
 4. [ ] เช็กอัตโนมัติที่เหลือในข้อ 7 + ช่อง LINE แจ้งเตือนเจ้าของแยกจากลูกค้า
