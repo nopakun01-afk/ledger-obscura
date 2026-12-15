@@ -17,8 +17,17 @@
         body.is-admin .admin-only.flex { display: flex !important; }
         .num { font-variant-numeric: tabular-nums; }
     </style>
-    <meta name="robots" content="noindex,nofollow">
-    <script>/* Review branch: never activate admin UI on Cloudflare preview origins. */ if (location.hostname.endsWith(".ledger-obscura.pages.dev") && /\/admin\/?$/.test(location.pathname)) history.replaceState(null,"",location.pathname.replace(/admin\/?$/,"") || "/");</script>
+    <script>
+        // Only branch preview origins: label frozen snapshots, avoid indexing, and never activate admin UI.
+        // Production hostname and the existing protected pages.dev admin route are unchanged.
+        const loReviewOrigin = location.hostname.endsWith(".ledger-obscura.pages.dev");
+        if (loReviewOrigin) {
+            document.documentElement.dataset.review = "true";
+            const reviewMeta = document.createElement("meta");
+            reviewMeta.name = "robots"; reviewMeta.content = "noindex,nofollow"; document.head.appendChild(reviewMeta);
+            if (/\/admin\/?$/.test(location.pathname)) history.replaceState(null,"",location.pathname.replace(/admin\/?$/,"") || "/");
+        }
+    </script>
     <style>
 :root{color-scheme:dark;--bg:#111313;--surface:#171a1a;--surface-alt:#1d2020;--text:#f0f0eb;--secondary:#c2c5c0;--muted:#9a9f9a;--dim:#777e79;--line:#343a37;--line-strong:#454d49;--accent:#e1d2a8;--rebound:#6bc7e5;--accum:#62c9a7;--flow:#b8a8ef;--fade:#e2bc65;--danger:#f08b95;--watch:#e8ca73;--other:#89948e;--font:Arial,'Segoe UI',Tahoma,sans-serif;--number:'Segoe UI',Tahoma,sans-serif;--header:64px;--max:1600px;--radius:4px}
 :root[data-theme=light]{color-scheme:light;--bg:#f5f4ef;--surface:#fffefa;--surface-alt:#efeee8;--text:#171b19;--secondary:#414a45;--muted:#52605a;--dim:#6e7972;--line:#d8ddd6;--line-strong:#b0bab3;--accent:#564928;--rebound:#026782;--accum:#0a7153;--flow:#6548aa;--fade:#916500;--danger:#ad3445;--watch:#886500;--other:#66746c}
@@ -106,6 +115,13 @@ body.lo-desk{font-family:var(--font)!important;background:var(--bg)!important;co
 @media(max-width:700px){.lo-desk .desk-grid{display:flex;flex-direction:column;gap:20px}.lo-desk #bucketCards{display:contents}.lo-desk .lo-signal-analysis{order:0}.lo-desk #scatter{order:1}.lo-desk .lo-watch-rail{order:2}.lo-desk .signal-btn{width:auto}.lo-desk .signal-list{width:100%;max-width:100%}.lo-desk #filterBtns{display:flex;flex-wrap:nowrap;overflow-x:auto;width:100%;max-width:100%;min-width:0}.lo-desk #filterBtns>button{flex:0 0 auto}.lo-desk .full-table th,.lo-desk .full-table td{padding:8px 7px;font-size:11px}.lo-desk .lo-chart-area{height:220px}.lo-desk #toast{bottom:65px}.lo-desk .lo-selected-header h3{font-size:16px}.lo-desk .lo-detail-table th,.lo-desk .lo-detail-table td{font-size:11px;padding:7px 4px}.lo-desk .lo-detail-table th{font-size:10px}.lo-desk .desk-heading .date-block{max-width:40%;min-width:0}.lo-desk .market-meta{display:grid;grid-template-columns:1fr 1fr}.lo-desk .market-meta>div{display:block;min-width:0}}
 
     </style>
+    <style>
+        .lo-review-only { display:none !important; }
+        html[data-review="true"] .lo-review-only { display:block !important; }
+        html[data-review="true"] .demo-flag.lo-review-only { display:flex !important; }
+        html[data-review="true"] .lo-production-only { display:none !important; }
+        .lo-desk .lo-schedule-note { margin:9px 0 17px;font-size:11px;color:var(--muted); }
+    </style>
 </head>
 <body class="lo-desk min-h-screen bg-slate-950 text-slate-100 antialiased">
     <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 rounded-lg border border-slate-700 bg-slate-800 px-4 py-3 text-sm font-medium shadow-xl">
@@ -115,13 +131,14 @@ body.lo-desk{font-family:var(--font)!important;background:var(--bg)!important;co
     <header class="masthead" id="overview">
       <div class="mast-inner"><a class="wordmark" href="#overview" aria-label="Ledger Obscura"><span class="monogram" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M10 8v24h21" fill="none" stroke="currentColor" stroke-width="3.3"/><path d="m16 25 6-7 5 4 5-9" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="32" cy="13" r="2.2" fill="currentColor"/></svg></span><span>Ledger<span class="word-divider"></span>Obscura<small>RESEARCH &amp; INTELLIGENCE</small></span></a>
       <nav class="desktop-nav" aria-label="เมนูหลัก"><a class="active" href="#overview">Overview</a><a href="#signals">Signals</a><a href="#screener">Screener</a><a href="#watchlist">Watchlist <span id="navCount"></span></a></nav>
-      <div class="mast-controls"><span class="demo-flag"><span></span> PREVIEW</span><button id="themeSwitch" class="theme-switch" type="button" aria-label="เปลี่ยนธีม"><span id="themeIcon">☀</span><span id="themeLabel">Light</span></button></div></div>
+      <div class="mast-controls"><span class="demo-flag lo-review-only"><span></span> PREVIEW</span><button id="themeSwitch" class="theme-switch" type="button" aria-label="เปลี่ยนธีม"><span id="themeIcon">☀</span><span id="themeLabel">Light</span></button></div></div>
     </header>
     <main>
       <div class="market-context"><div><span class="exchange-symbol">SET</span><span class="context-divider"></span><span>THAILAND EQUITIES</span></div><span class="context-right">NVDR / SHORT SELLING</span></div>
-      <header class="desk-heading"><div><h1>Research desk<span class="heading-dot">.</span></h1><p>มุมมองกระแสเงินทุนและสถานะ Short ของหุ้นไทย</p></div><div class="date-block"><span>SCAN DATE · T−1</span><strong id="dataDateBadge">กำลังโหลดข้อมูล…</strong></div></header>
+      <header class="desk-heading"><div><h1>Research desk<span class="heading-dot">.</span></h1><p>มุมมองกระแสเงินทุนและสถานะ Short ของหุ้นไทย</p></div><div class="date-block"><span>SCAN DATA DATE</span><strong id="dataDateBadge">กำลังโหลดข้อมูล…</strong></div></header>
       <div class="market-meta"><div><span>อัปเดตสแกน</span><strong id="scanUpdated">–</strong></div><div><span>ราคาล่าสุด</span><strong id="quoteTime">–</strong></div><div><span>หน่วย NVDR</span><strong id="basisNote">–</strong></div><div class="meta-source"><span>แหล่งข้อมูล</span><strong>SET / Yahoo Finance <em>· ไม่ใช่ real-time</em></strong></div></div>
-      <p class="preview-note">UI REVIEW · ข้อมูลจริงจาก snapshot ในสาขาทดสอบตามวันที่ข้างต้น · ไม่ใช่ข้อมูลอัปเดตอัตโนมัติของเว็บไซต์หลัก</p>
+      <p class="preview-note lo-review-only">UI REVIEW · ข้อมูลจริงจาก snapshot ในสาขาทดสอบตามวันที่ข้างต้น · ไม่ใช่ข้อมูลอัปเดตอัตโนมัติของเว็บไซต์หลัก</p>
+      <p class="lo-schedule-note lo-production-only">อัปเดตอัตโนมัติวันทำการ (โดยประมาณ): สแกน 08:40 น. · ราคาล่าสุด 12:50 น. · สแกนเย็น 18:35 น.</p>
                   <div class="lo-admin-header admin-only flex flex-wrap items-center gap-2.5">
                 <span class="rounded-md bg-amber-500/15 px-2 py-1 text-xs font-semibold text-amber-300">โหมดผู้ดูแล</span>
                 <a href="https://github.com/nopakun01-afk/ledger-obscura/edit/main/config.json" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-800 px-3.5 py-2 text-sm font-medium text-slate-200 hover:bg-slate-700">
@@ -485,7 +502,7 @@ body.lo-desk{font-family:var(--font)!important;background:var(--bg)!important;co
             const selected = BUCKETS.find(b => b.key === loSignal) || BUCKETS[0];
             const signalLabels = { rebound:"NVDR ซื้อสวน Short",accum:"NVDR ซื้อสะสม",flow:"แรงซื้อหลายวัน",fade:"SI ลดหลายวัน",danger:"NVDR ขาย + Short สูง" };
             document.getElementById("bucketCards").innerHTML =
-                `<section class="lo-signal-analysis"><div class="desk-section-head"><div><span class="section-index">01.</span><h2>Signal analysis</h2></div><span class="section-annotation">ข้อมูลรอบสแกน T−1</span></div><div class="signal-workspace">
+                `<section class="lo-signal-analysis"><div class="desk-section-head"><div><span class="section-index">01.</span><h2>Signal analysis</h2></div><span class="section-annotation">ข้อมูลรอบสแกน</span></div><div class="signal-workspace">
                 <div class="signal-list" aria-label="เลือกกลุ่ม">${BUCKETS.map(b=>`<button type="button" data-lo-signal="${b.key}" aria-pressed="${b.key===selected.key}" class="signal-btn ${b.key===selected.key?"selected":""}" style="${loSignalColor(b.key)}"><span class="icon"><i data-lucide="${b.icon}"></i></span><span class="label">${b.title}<small>${signalLabels[b.key]}</small></span><b>${(needHistory && (b.key==="flow"||b.key==="fade"))?"-":lists[b.key].length}</b></button>`).join("")}</div>
                 <div class="signal-detail">${renderCard(selected,lists[selected.key],t,needHistory&&(selected.key==="flow"||selected.key==="fade"))}</div></div><div class="signal-foot"><span>✓ ราคาและวอลุ่มยืนยัน</span><span>NEW = เพิ่งเข้าเงื่อนไข</span><span>☆ เพิ่มในรายการส่วนตัว</span></div></section>
                 <section class="lo-watch-rail" id="watchlist">${renderMyCard()}${IS_ADMIN?renderWatchCard(t):""}</section>`;
@@ -645,4 +662,5 @@ body.lo-desk{font-family:var(--font)!important;background:var(--bg)!important;co
     </script>
 </body>
 </html>
+
 
