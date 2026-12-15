@@ -4,6 +4,7 @@ on:
     - cron: '37 1 * * 1-5'   # 08:37 TH (main)
     - cron: '13 2 * * 1-5'   # 09:13 TH (backup, LINE not resent)
     - cron: '33 11 * * 1-5'  # 18:33 TH (evening: update web only, NO LINE)
+    - cron: '47 5 * * 1-5'   # 12:47 TH (midday: latest prices only, NO LINE)
   workflow_dispatch:
     inputs:
       force_alert:
@@ -31,6 +32,7 @@ jobs:
           LINE_TARGET_ID: ${{ secrets.LINE_TARGET_ID }}
           FORCE_ALERT: ${{ inputs.force_alert }}
           NO_ALERT: ${{ github.event.schedule == '33 11 * * 1-5' }}
+          PRICE_ONLY: ${{ github.event.schedule == '47 5 * * 1-5' }}
         run: python scanner.py
       - run: |
           git config user.name "github-actions"
