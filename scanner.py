@@ -586,9 +586,10 @@ def build_rich_text(lists, stocks, watch, basis, cfg, date_str, history_days):
     return "\n".join(out)[:4900]
 
 
-def line_push(messages):
+def line_push(messages, to=None):
+    """Push to the customer target (LINE_TARGET_ID) by default, or to `to` (e.g. the owner's user ID)."""
     token = os.environ.get("LINE_CHANNEL_TOKEN", "").strip()
-    target_id = os.environ.get("LINE_TARGET_ID", "").strip()
+    target_id = (to or os.environ.get("LINE_TARGET_ID", "")).strip()
     if not token or not target_id:
         print("LINE secrets not set; skipping LINE notification.")
         return None
@@ -756,16 +757,26 @@ def run():
 
 
 def main():
+    owner = os.environ.get("LINE_OWNER_ID", "").strip()
+    if os.environ.get("TEST_OWNER_ALERT", "").lower() in ("1", "true", "yes"):
+        if not owner:
+            raise SystemExit("LINE_OWNER_ID not set")
+        status = line_push([{"type": "text", "text": "🔧 Ledger Obscura: ทดสอบช่องแจ้งเตือนเจ้าของ\nถ้าเห็นข้อความนี้ แปลว่าข้อความแจ้งระบบพังจะมาที่ LINE ส่วนตัวนี้ (ไม่เข้ากลุ่มลูกค้า)"}], to=owner)
+        if status != 200:
+            raise SystemExit(f"owner test push failed: {status}")
+        return
     try:
         run_price_only() if PRICE_ONLY else run()
     except Exception as e:
         traceback.print_exc()
-        if NO_ALERT or PRICE_ONLY:  # evening / midday run: no LINE, even on failure
-            raise
-        try:
-            line_push([{"type": "text", "text": f"❗ Ledger Obscura: สแกนวันนี้ล้มเหลว\n{type(e).__name__}: {str(e)[:300]}\nข้อมูลบนเว็บยังเป็นชุดเดิม"}])
-        except Exception:
-            pass
+        mode = "รอบเที่ยง (ราคา)" if PRICE_ONLY else "รอบเย็น" if NO_ALERT else "รอบหลัก"
+        # Failure alerts go to the owner's private LINE (LINE_OWNER_ID), never to customers.
+        # Without LINE_OWNER_ID only the main run falls back to the customer target (old behaviour).
+        if owner or not (NO_ALERT or PRICE_ONLY):
+            try:
+                line_push([{"type": "text", "text": f"❗ Ledger Obscura: {mode} ล้มเหลว\n{type(e).__name__}: {str(e)[:300]}\nข้อมูลบนเว็บยังเป็นชุดเดิม · ดู log ที่ GitHub Actions"}], to=owner or None)
+            except Exception:
+                pass
         raise
 
 
