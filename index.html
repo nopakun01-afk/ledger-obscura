@@ -294,12 +294,12 @@
                 ? `<p class="py-6 text-center text-xs text-slate-500">ยังไม่มีหุ้น · กด ☆ หน้าชื่อหุ้นในการ์ดหรือในตารางด้านล่างเพื่อเพิ่ม</p>`
                 : `<table class="w-full border-collapse text-xs num"><thead><tr class="border-b border-slate-800 text-slate-400">
                     <th class="py-2 pr-2 text-left font-medium">หุ้น</th><th class="py-2 px-1 text-left font-medium">สถานะ</th>
-                    <th class="py-2 px-1 text-right font-medium">NVDR (${unit()})</th><th class="py-2 px-1 text-right font-medium">% Short</th><th class="py-2 px-1 text-right font-medium">ราคา%</th></tr></thead><tbody>
+                    <th class="py-2 px-1 text-right font-medium">NVDR (${unit()})</th><th class="py-2 px-1 text-right font-medium">% Short</th><th class="py-2 px-1 text-right font-medium">ล่าสุด%</th></tr></thead><tbody>
                     ${list.map(sym => { const s = bySym[sym]; return s
                         ? `<tr class="border-b border-slate-800/70 last:border-0">
                             <td class="whitespace-nowrap py-2 pr-2 font-bold text-yellow-300">${star(sym)}${sym}</td>
                             <td class="py-2 px-1">${tagBadges(s._tags) || '<span class="text-slate-500">—</span>'}</td>
-                            <td class="py-2 px-1 text-right">${fmtM(nvdrM(s))}</td><td class="py-2 px-1 text-right">${(s.shortPct || 0).toFixed(2)}</td><td class="py-2 px-1 text-right">${pct(s.chgPct)}</td></tr>`
+                            <td class="py-2 px-1 text-right">${fmtM(nvdrM(s))}</td><td class="py-2 px-1 text-right">${(s.shortPct || 0).toFixed(2)}</td><td class="py-2 px-1 text-right">${pct(s.live ? s.live.chgPct : s.chgPct)}</td></tr>`
                         : `<tr class="border-b border-slate-800/70 last:border-0"><td class="whitespace-nowrap py-2 pr-2 font-bold text-slate-500">${star(sym)}${sym}</td><td colspan="4" class="py-2 px-1 text-slate-500">ไม่มีข้อมูล NVDR/Short วันนี้</td></tr>`; }).join("")}
                    </tbody></table>`;
             return `<div id="myCard" class="flex flex-col rounded-xl border border-yellow-400/40 bg-slate-900 p-5 shadow-lg">
@@ -419,6 +419,7 @@
             ["tags", "สถานะสแกน", s => tagBadges(s._tags) || '<span class="text-[11px] text-slate-500">-</span>', "left", false],
             ["close", "ราคาปิด", s => s.close == null ? "-" : s.close.toFixed(2)],
             ["chgPct", "เปลี่ยนแปลง", s => pct(s.chgPct)],
+            ["liveChg", "ราคาล่าสุด", s => s.live ? `${s.live.price.toFixed(2)} <span class="text-[11px]">${pct(s.live.chgPct)}</span>` : "-"],
             ["nvdr", "NVDR สุทธิ", s => `<span class="${(nvdrM(s) || 0) > 0 ? "text-emerald-400" : (nvdrM(s) || 0) < 0 ? "text-rose-400" : ""}">${fmtM(nvdrM(s))}</span>`],
             ["nvdrPct", "% NVDR", s => s.nvdrPct ? s.nvdrPct.toFixed(2) + "%" : "-"],
             ["nvdrStreak", "ซื้อติดกัน", s => s.nvdrStreak ? s.nvdrStreak + " วัน" : "-"],
@@ -427,7 +428,7 @@
             ["daysToCover", "Days to Cover", dtc],
             ["volRatio", "Vol/เฉลี่ย5", s => s.volRatio == null ? "-" : s.volRatio.toFixed(2) + "x"]
         ];
-        const sortVal = (s, k) => k === "nvdr" ? (nvdrM(s) ?? -Infinity) : k === "symbol" ? s.symbol : (s[k] ?? -Infinity);
+        const sortVal = (s, k) => k === "nvdr" ? (nvdrM(s) ?? -Infinity) : k === "liveChg" ? (s.live?.chgPct ?? -Infinity) : k === "symbol" ? s.symbol : (s[k] ?? -Infinity);
 
         function renderAll() {
             const t = state.thresholds;
@@ -496,7 +497,7 @@
         function applyMeta() {
             const m = state.meta;
             document.getElementById("dataDateBadge").textContent =
-                m.data_date_th ? `ข้อมูลวันที่ ${m.data_date_th} · อัปเดต ${m.updated_at || ""}` : `ข้อมูล ณ ${m.updated_at || "ล่าสุด"}`;
+                (m.data_date_th ? `ข้อมูลวันที่ ${m.data_date_th} · อัปเดต ${m.updated_at || ""}` : `ข้อมูล ณ ${m.updated_at || "ล่าสุด"}`) + (m.live_at ? ` · ราคาล่าสุด ${m.live_at}` : "");
             document.getElementById("basisNote").textContent = basis() === "value"
                 ? "เกณฑ์ NVDR คิดเป็นมูลค่า (ล้านบาท)" : "เกณฑ์ NVDR คิดเป็นจำนวนหุ้น (ยังไม่มีข้อมูลราคา)";
             const n = document.getElementById("historyNotice");
