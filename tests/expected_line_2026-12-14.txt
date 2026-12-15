@@ -1,0 +1,35 @@
+📊 Ledger Obscura · SET Scan
+ข้อมูลวันที่ 14/12/2569
+
+🚀 Short Covering Rebound (19)
+• BTS 🆕  NVDR +11M฿ · S 10.1% · SI 1.55% · DTC 10.4d · +2.4% · ✅
+• SCC 🆕  NVDR +56M฿ · S 7.2% · SI 1.01% · DTC 4.8d · +1.7% · ✅
+• IRPC 🆕  NVDR +12M฿ · S 6.5% · SI 1.18% · DTC 3.7d · +2.0% · ✅
+• AOT  NVDR +411M฿ · S 5.5% · SI 0.60% · DTC 2.9d · +2.9% · ✅
+• EGCO 🆕  NVDR +10M฿ · S 5.3% · SI 0.55% · DTC 2.5d · +0.8% · ✅
+
+💎 Smart Money Accum (13)
+• GULF  NVDR +301M฿ · S 4.7% · +0.4% · ✅
+• HANA 🆕  NVDR +152M฿ · S 0.3% · +7.0% · ✅
+• THAI 🆕  NVDR +111M฿ · S 2.3% · +3.3% · ✅
+• TIDLOR 🆕  NVDR +89M฿ · S 1.8% · +1.9% · ✅
+• KTC 🆕  NVDR +72M฿ · S 4.2% · +1.1% · ✅
+
+⚠️ Heavy Distribution (9)
+• KBANK 🆕  NVDR -334M฿ · S 24.0% · SI 1.03% · DTC 2.0d · +0.0%
+• PTTEP 🆕  NVDR -320M฿ · S 19.9% · SI 0.81% · DTC 3.2d · -0.3%
+• BBL 🆕  NVDR -272M฿ · S 8.6% · SI 0.82% · DTC 2.2d · +0.8%
+• KTB 🆕  NVDR -158M฿ · S 11.5% · SI 0.83% · DTC 2.1d · +1.2%
+• PTT 🆕  NVDR -151M฿ · S 12.2% · SI 0.27% · DTC 1.1d · +0.3%
+
+⭐ Watchlist
+• ADVANC 🚀  NVDR +418M฿ · S 5.4% · SI 0.40%
+• BTS 🚀  NVDR +11M฿ · S 10.1% · SI 1.55%
+• KBANK ⚠️  NVDR -334M฿ · S 24.0% · SI 1.03%
+• PTT ⚠️  NVDR -151M฿ · S 12.2% · SI 0.27%
+
+📈 สูตรสะสมหลายวัน: กำลังเก็บข้อมูล 2/3 วัน
+✅ = ราคาบวก + วอลุ่มเกินค่าเฉลี่ย 5 วัน | 🆕 = เพิ่งเข้าเงื่อนไขวันนี้
+S = % Short ของมูลค่าซื้อขายวันนั้น | SI = Short คงค้าง % ของหุ้นชำระแล้ว | DTC = Short คงค้าง ÷ วอลุ่มเฉลี่ย 20 วัน
+🔗 ดูทั้งหมด: https://ledgerobscura.com/
+ข้อมูลเพื่อการศึกษา ไม่ใช่คำแนะนำการลงทุน | ผู้จัดทำอาจมีสถานะในหลักทรัพย์ที่กล่าวถึง
