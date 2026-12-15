@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'scanner.py'
+      - 'pipeline/**'
       - 'index.html'
       - 'config.json'
       - '_redirects'
