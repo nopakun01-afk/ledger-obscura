@@ -1,0 +1,9 @@
+# Optional: deploy with `npx wrangler deploy` from this folder (or paste cron-trigger.js in the Cloudflare dashboard).
+# Secret: `npx wrangler secret put GH_TOKEN` (never commit the token).
+name = "ledger-obscura-cron"
+main = "cron-trigger.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+[triggers]
+crons = ["37 1 * * MON-FRI", "13 2 * * MON-FRI", "47 5 * * MON-FRI", "33 11 * * MON-FRI"]
