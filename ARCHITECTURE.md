@@ -130,7 +130,7 @@ backtest/ ใช้ขั้น 3–4 ชุดเดียวกับ pipeline
 |---|---|---|---|
 | A ✅ | ~~ย้ายไฟล์เว็บเข้า `site/`~~ → ทำแบบไม่ย้ายไฟล์: `scripts/build_site.sh` คัดไฟล์สาธารณะไป `_site/` + Pages output = `_site` (15 ธ.ค.) | L2 | ไม่มี (ลิงก์เดิมใช้ได้) |
 | B ✅ | เก็บข้อมูลดิบ `data/raw/YYYY-MM-DD/` ทุกรอบสแกนเต็ม + `schemaVersion`/`formulaVersion` (15 ธ.ค.) · เก็บเฉพาะตาราง SET (ราคา Yahoo ดึงย้อนหลังใหม่ได้) | L2 | ไม่มี |
-| C | แยก LINE แจ้งเตือนเจ้าของออกจากกลุ่มลูกค้า | L4 | ลูกค้าไม่เห็นข้อความ error อีก |
+| C ✅ | แยก LINE แจ้งเตือนเจ้าของออกจากกลุ่มลูกค้า (`LINE_OWNER_ID` · 15 ธ.ค.) | L4 | ลูกค้าไม่เห็นข้อความ error อีก |
 | D | regression test + smoke test ใน Actions | L2 | ไม่มี |
 | E | แยก `scanner.py` → `pipeline/` (ผลต้องเหมือนเดิม 100% — วัดด้วย regression test) | L2 | ไม่มี |
 | F | หน้าเว็บอ่าน `tags` จาก JSON แทนคำนวณเอง + `shared/common.js` + `_template.html` | L1 | ไม่มี (หน้าตาเดิม) |
