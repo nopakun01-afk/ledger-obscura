@@ -1,0 +1,31 @@
+name: Tests
+# Runs on every code change (not on the bot's data commits). See PROTOCOL.md section 3.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scanner.py'
+      - 'index.html'
+      - 'config.json'
+      - '_redirects'
+      - 'tests/**'
+      - 'scripts/**'
+      - '.github/workflows/**'
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # tests/golden.py reads a pinned past scan from git history
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          pip install pandas requests pytest playwright
+          playwright install --with-deps chromium
+      - run: python -m pytest -v tests
