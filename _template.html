@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<!--
+  Ledger Obscura — page template (ARCHITECTURE.md section 5). NOT published itself.
+  New page: copy to <name>.html, change TITLE / PAGE_KEY / render(), then
+    1. add the file to PUBLIC in scripts/build_site.sh
+    2. add it to NAV in shared/common.js (one place, every page gets the menu)
+    3. read data only from the files in ARCHITECTURE.md section 4 (data.json for now)
+    4. never compute scan tags here: use s.tags / s.confirmed / s.newTags from data.json
+    5. run python -m pytest -v tests (smoke test opens every page)
+-->
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TITLE · Ledger Obscura</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+    <style>
+        body { font-family: 'Inter', 'Segoe UI', Tahoma, sans-serif; background-color: #020617; color: #f8fafc; }
+        .admin-only { display: none !important; }
+        body.is-admin .admin-only { display: block !important; }
+        .num { font-variant-numeric: tabular-nums; }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100 antialiased">
+    <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+        <header class="mb-6 border-b border-slate-800 pb-5">
+            <h1 class="flex items-center gap-2.5 text-xl font-bold tracking-tight text-sky-400 sm:text-2xl">
+                <i data-lucide="activity" class="h-6 w-6"></i> Ledger Obscura · TITLE
+            </h1>
+            <p id="dataDateBadge" class="mt-2 text-xs text-slate-400">กำลังโหลดข้อมูล…</p>
+            <nav id="siteNav" data-current="" class="mt-3 flex flex-wrap gap-2"></nav>
+        </header>
+
+        <section id="content" class="rounded-xl border border-slate-800 bg-slate-900 p-5 shadow-lg"></section>
+
+        <div id="siteFooter"></div>
+    </div>
+
+    <script>document.write('<script src="' + location.pathname.replace(/admin\/?$/, "").replace(/[^/]*$/, "") + 'shared/common.js"><\/script>');</script>
+    <script>
+        const state = { stocks: [], meta: {}, my: new Set() };
+
+        function render() {
+            const rows = state.stocks.filter(s => (s.tags || []).length).slice(0, 20);
+            document.getElementById("content").innerHTML = rows.length
+                ? `<table class="w-full text-xs num"><tbody>${rows.map(s => `<tr class="border-b border-slate-800/70">
+                    <td class="py-2 pr-2">${starBtn(s.symbol, state.my.has(s.symbol))}<b>${s.symbol}</b></td>
+                    <td class="py-2 px-1">${tagBadges(s.tags)}</td>
+                    <td class="py-2 px-1 text-right">${pct(s.chgPct)}</td></tr>`).join("")}</tbody></table>`
+                : `<p class="py-6 text-center text-xs text-slate-500">ไม่มีข้อมูล</p>`;
+            if (typeof lucide !== "undefined") lucide.createIcons();
+        }
+
+        document.addEventListener("DOMContentLoaded", async () => {
+            const data = await getJSON(BASE + "data.json");
+            state.my = new Set(loadMy());
+            if (data && Array.isArray(data.stocks)) { state.stocks = data.stocks; state.meta = data; }
+            document.getElementById("dataDateBadge").textContent = data
+                ? `ข้อมูลวันที่ ${data.data_date_th || "-"} · อัปเดต ${data.updated_at || "-"}` : "โหลดข้อมูลไม่สำเร็จ";
+            render();
+            document.addEventListener("click", e => {
+                const b = e.target.closest("[data-star]"); if (!b) return;
+                const sym = b.dataset.star;
+                state.my.has(sym) ? state.my.delete(sym) : state.my.add(sym);
+                saveMy(state.my); render();
+            });
+        });
+    </script>
+</body>
+</html>

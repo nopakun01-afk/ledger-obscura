@@ -46,7 +46,9 @@ commit ใหม่ → Cloudflare Pages + GitHub Pages deploy หน้าเ�
 |---|---|
 | `scanner.py` | ตัวเรียกที่ workflow ใช้ (`python scanner.py`) → `pipeline.run.main()` · re-export ชื่อเดิมให้ tests |
 | `pipeline/` | โค้ดสแกนแยกขั้น: `fetch.py` (SET/Yahoo), `validate.py`, `features.py`, `signals.py` (**สูตร** `classify()`), `publish.py` (history/data.json), `notify.py` (**LINE**), `run.py` (ลำดับขั้น + โหมด NO_ALERT/PRICE_ONLY), `common.py` (ค่าคงที่/ตัวช่วย) |
-| `index.html` | Dashboard (Tailwind + Chart.js + Lucide จาก CDN) |
+| `index.html` | Dashboard (Tailwind + Chart.js + Lucide จาก CDN) · แสดง `tags` จาก data.json (ไม่คำนวณสูตรเอง) |
+| `shared/common.js` | ของที่ใช้ทุกหน้า: กลุ่ม/สี, ตัวจัดรูป, โหลดข้อมูล, ★ Watchlist, toast, footer + disclaimer, เมนู |
+| `_template.html` | ต้นแบบหน้าใหม่ (ไม่เผยแพร่) — คัดลอกแล้วทำตามคำแนะนำหัวไฟล์ |
 | `config.json` | **เกณฑ์สแกนที่เดียว** ใช้ทั้ง LINE และเว็บ + รูปแบบข้อความ LINE |
 | `watchlist.txt` | รายชื่อหุ้น Watchlist บรรทัดละ 1 ตัว (`#` = คอมเมนต์) |
 | `watchlist.json` | ของเก่า **ไม่ได้ใช้แล้ว** (ใช้เมื่อไม่มี watchlist.txt) |
@@ -239,3 +241,4 @@ Secrets ใน GitHub: `LINE_CHANNEL_TOKEN`, `LINE_TARGET_ID` (กลุ่ม�
 | 15 ธ.ค. 2569 | Claude | ขั้น E: แยก `scanner.py` → `pipeline/` (fetch/validate/features/signals/publish/notify/run) · `scanner.py` เหลือเป็นตัวเรียก · ไม่เปลี่ยนผล: pytest ผ่าน + `run()` เก่า/ใหม่ให้ data.json, history, ข้อความ LINE ตรงกันทุกไบต์ · `tests.yml` รันเมื่อแก้ `pipeline/` ด้วย · `pipeline/`, `scanner.py`, `.github/workflows/tests.yml`, docs |
 | 15 ธ.ค. 2569 | Claude | ตัวตั้งเวลา: cron ของ GitHub ไม่เคยยิง → Cloudflare Worker cron กด `workflow_dispatch` (`worker/`) · workflow มีช่อง `mode` (scan / price_only / evening) + checkout `main` ล่าสุด (รอบซ้ำเห็น `alerted_date` ไม่ส่ง LINE ซ้ำ) · เวลา/เนื้อหา/ผู้รับ LINE เหมือนเดิม · `update_set.yml`, `worker/` |
 | 15 ธ.ค. 2569 | Claude + เจ้าของ | เปิดใช้ Worker `ledger-obscura-cron` บน Cloudflare: deploy โค้ด + cron 4 รอบ (MON-FRI) + secret `GH_TOKEN` (fine-grained, เฉพาะ repo นี้, Actions read/write, **หมดอายุ 14 ธ.ค. 2570**) · เจ้าของวาง token เอง · รอบแรก 18:33 คืนนี้ · README ข้อ 9 |
+| 15 ธ.ค. 2569 | Claude | ขั้น F: หน้าเว็บแสดง `tags` / `confirmed` จาก data.json (ผลเดียวกับ LINE) แทนคำนวณสูตรเอง · สำเนาสูตรเหลือเฉพาะแถบทดลองเกณฑ์ใน /admin/ (`trialClassify`) · แยกของกลางไป `shared/common.js` (footer + disclaimer ด้วย) · เพิ่ม `_template.html` · smoke test เพิ่ม 2 ข้อ (8 ผ่าน) · หน้าตาเดิม · `index.html`, `shared/`, `_template.html`, `tests/test_web_smoke.py`, docs |

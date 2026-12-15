@@ -20,7 +20,8 @@ Ledger Obscura: สแกนหุ้น SET จากข้อมูล NVDR + 
 1. **ห้ามแก้ `data.json` และ `history/`** — bot เขียนเอง ทุกรอบจะทับ
 2. **ห้ามเปลี่ยนพฤติกรรมการส่ง LINE** (เวลา, เนื้อหา, ผู้รับ, `alerted_date`) โดยไม่ถามเจ้าของ — ข้อความไปถึงลูกค้าจริง
 3. **ห้ามใส่ secret / token ในไฟล์** — repo เป็น public; secret อยู่ใน GitHub Secrets (`LINE_CHANNEL_TOKEN`, `LINE_TARGET_ID`)
-4. `index.html` เป็น **ไฟล์เดียวจบ** (HTML + Tailwind CDN + JS) ไม่มี build ของ JS — อย่าเพิ่ม framework/bundler
+4. หน้าเว็บเป็น HTML + Tailwind CDN + JS ธรรมดา ไม่มี build ของ JS — อย่าเพิ่ม framework/bundler · ของที่ใช้ทุกหน้าอยู่ใน `shared/common.js` (แก้ = กระทบทุกหน้า) · หน้าใหม่เริ่มจาก `_template.html`
+4a. **หน้าเว็บห้ามคำนวณสูตรสแกนเอง** — ใช้ `tags` / `confirmed` / `newTags` จาก data.json (ผลเดียวกับที่ส่ง LINE)
 4b. **เว็บเผยแพร่เฉพาะไฟล์ที่อยู่ใน `scripts/build_site.sh`** (Cloudflare build → `_site/`) — ไฟล์/โฟลเดอร์สาธารณะใหม่ (เช่น `assets/`, หน้าใหม่) ต้องเพิ่มในสคริปต์นี้
 5. Tailwind CDN ต้องเห็น **ชื่อคลาสเต็มในซอร์ส** (ดู object `C` ใน `index.html`) — ห้ามต่อสตริงคลาสแบบ `"text-" + color`
 6. แก้ทีละเรื่อง commit เล็ก ๆ ตรงเข้า `main` พร้อมข้อความ commit ที่บอกว่าแก้อะไร
@@ -34,13 +35,19 @@ Ledger Obscura: สแกนหุ้น SET จากข้อมูล NVDR + 
 | 12:47 | `PRICE_ONLY` อัปเดตราคาล่าสุดอย่างเดียว | ไม่ส่ง |
 | 18:33 | สแกนเต็ม + `NO_ALERT` | ไม่ส่ง |
 
-## โครงสร้าง `index.html` (ส่วนที่ต้องรู้)
-- `state` — ข้อมูลทั้งหมด (`stocks`, `meta`, `watch` = ลิสต์ผู้จัดทำ, `my` = Watchlist ของลูกค้า)
+## โครงสร้างหน้าเว็บ (ส่วนที่ต้องรู้)
+`shared/common.js` (ทุกหน้า):
+- `IS_ADMIN` (true เมื่อ path เป็น `/admin/`), `BASE`, `BUCKETS`, `C` — 5 กลุ่มสแกนและสีประจำกลุ่ม, `NAV` — เมนู
+- ตัวจัดรูป `fmtM`, `pct`, `dtc`, `tagBadges()` · โหลดข้อมูล `getJSON()`, `getWatchlist()`
+- ★ Watchlist: `loadMy()`, `saveMy(set)`, `starBtn(sym, on)` — localStorage key `lo_my_watch`
+- `showToast()` · footer + disclaimer: ใส่ `<div id="siteFooter"></div>` · เมนู: `<nav id="siteNav">`
+
+`index.html`:
+- `state` — ข้อมูลทั้งหมด (`stocks`, `meta`, `watch` = ลิสต์ผู้จัดทำ, `my` = Watchlist ของลูกค้า, `trial`)
 - `renderAll()` — วาดทุกอย่างใหม่ (KPI, การ์ด, กราฟ, ตาราง) เรียกหลังเปลี่ยน state
-- `BUCKETS`, `C` — 5 กลุ่มสแกนและสีประจำกลุ่ม
+- `tagsOf()` / `confirmed()` — ใช้ `s.tags` / `s.confirmed` จาก data.json · `trialClassify()` ใช้เฉพาะตอนเจ้าของเลื่อนเกณฑ์ทดลองใน /admin/
 - `renderCard()`, `renderMyCard()`, `renderWatchCard()` (แสดงเฉพาะ `/admin/`), `TABLE_COLS`
-- `star(sym)` / `toggleMy()` — ปุ่ม ☆ แบบ TradingView เก็บใน localStorage key `lo_my_watch`
-- `IS_ADMIN` — true เมื่อ path เป็น `/admin/`
+- `star(sym)` / `toggleMy()` — ปุ่ม ☆ แบบ TradingView
 - localStorage อื่น: `lo_gh_token` (token ของเจ้าของ ใช้แก้ `watchlist.txt` จากหน้าเว็บ) — **ห้ามส่งออก/ห้าม log**
 
 ## Design system ปัจจุบัน

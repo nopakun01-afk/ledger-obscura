@@ -1,6 +1,7 @@
 """Stage 4 - signals: the scan formula (formulaVersion in config.json).
 Changing anything here is an L3 change (PROTOCOL.md): owner approval + backtest + shadow,
-and index.html must be changed to match until step F (test_web_smoke.py checks parity)."""
+The website shows s["tags"] / s["confirmed"] from data.json (step F); only the owner's trial sliders on /admin/
+use a copy of this formula (trialClassify in index.html) - update it too, test_web_smoke.py checks they agree."""
 from .common import BUCKETS
 from .features import add_multiday_metrics, nvdr5_metric, nvdr_metric, stock_rows
 

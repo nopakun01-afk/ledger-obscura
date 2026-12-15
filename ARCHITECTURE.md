@@ -26,9 +26,9 @@ GitHub Actions ─────────────────────�
                              ├─ signals.py   classify() + เรียงกลุ่ม  ← สูตร (L3)
                              ├─ publish.py   เขียน history/ + data.json + ราคา live (commit เข้า main)
                              └─ notify.py    ส่ง LINE ลูกค้า / เจ้าของ  ← ข้อความ (L4)
-main ──► Cloudflare Pages (build: scripts/build_site.sh → _site/ เฉพาะไฟล์สาธารณะ) ──► index.html (หน้าเดียว · คำนวณสูตรซ้ำในเบราว์เซอร์)
+main ──► Cloudflare Pages (build: scripts/build_site.sh → _site/ เฉพาะไฟล์สาธารณะ) ──► index.html + shared/common.js (แสดง `tags` จาก data.json · ไม่คำนวณสูตรเอง)
 ```
-จุดเสี่ยง: สูตรอยู่ 2 ที่ (`pipeline/signals.py` + `index.html` → แก้ในขั้น F) · ~~ไม่เก็บข้อมูลดิบ~~ (ขั้น B) · ~~ไฟล์ระบบเปิดสาธารณะ~~ (แก้แล้ว 15 ธ.ค.) · ทุก commit ข้อมูลทำให้ Pages build ใหม่
+จุดเสี่ยง: ~~สูตรอยู่ 2 ที่~~ (ขั้น F: เว็บอ่าน `tags` จาก data.json · เหลือสำเนาสูตรเฉพาะแถบทดลองเกณฑ์ใน /admin/) · ~~ไม่เก็บข้อมูลดิบ~~ (ขั้น B) · ~~ไฟล์ระบบเปิดสาธารณะ~~ (แก้แล้ว 15 ธ.ค.) · ทุก commit ข้อมูลทำให้ Pages build ใหม่
 
 ### เป้าหมาย
 ```
@@ -98,7 +98,7 @@ backtest/ ใช้ขั้น 3–4 ชุดเดียวกับ pipeline
 
 ## 5. วิธีเพิ่มหน้าใหม่ (ไม่ให้หน้าเดิมพัง)
 0. **ไฟล์/โฟลเดอร์สาธารณะใหม่ทุกตัวต้องเพิ่มใน `scripts/build_site.sh`** (รายการ `PUBLIC` / `PUBLIC_DIRS`) ไม่อย่างนั้นจะไม่ขึ้นเว็บ ✅
-1. คัดลอก `site/_template.html` → `site/ชื่อหน้า.html` 🔧
+1. คัดลอก `_template.html` → `ชื่อหน้า.html` (ที่ root, คำแนะนำอยู่หัวไฟล์) ✅
 2. ใช้ของจาก `shared/common.js` เท่านั้นสำหรับ: header, เมนู, footer + disclaimer, โหลด JSON, จัดรูปตัวเลข, ดาว Watchlist
 3. อ่านข้อมูลจาก `site/data/` ตามตารางข้อ 4 เท่านั้น — ถ้าต้องการข้อมูลใหม่ → เพิ่มไฟล์/field ในขั้น publish (เป็นงาน L2 ตาม PROTOCOL)
 4. เพิ่มเมนูที่ `shared/common.js` จุดเดียว (ทุกหน้าได้เมนูใหม่พร้อมกัน)
@@ -136,7 +136,7 @@ backtest/ ใช้ขั้น 3–4 ชุดเดียวกับ pipeline
 | C ✅ | แยก LINE แจ้งเตือนเจ้าของออกจากกลุ่มลูกค้า (`LINE_OWNER_ID` · 15 ธ.ค.) | L4 | ลูกค้าไม่เห็นข้อความ error อีก |
 | D ✅ | regression test (golden scan 2026-12-14 + ข้อความ LINE ตรงทุกตัวอักษร) + smoke test หน้าเว็บ ใน Actions `tests.yml` (15 ธ.ค.) | L2 | ไม่มี |
 | E ✅ | แยก `scanner.py` → `pipeline/` (ผลต้องเหมือนเดิม 100% — วัดด้วย regression test) · 15 ธ.ค.: golden test ผ่าน + `run()` เก่า/ใหม่ให้ data.json, history, ข้อความ LINE ตรงกันทุกไบต์ · เหลือ Run workflow จริง 1 รอบ | L2 | ไม่มี |
-| F | หน้าเว็บอ่าน `tags` จาก JSON แทนคำนวณเอง + `shared/common.js` + `_template.html` | L1 | ไม่มี (หน้าตาเดิม) |
+| F ✅ | หน้าเว็บอ่าน `tags` / `confirmed` จาก JSON แทนคำนวณเอง + `shared/common.js` (BUCKETS, สี, ตัวจัดรูป, โหลดข้อมูล, ★ Watchlist, toast, footer+disclaimer, เมนู `NAV`) + `_template.html` (ที่ root, ไม่เผยแพร่) · 15 ธ.ค.: smoke test 8 ข้อผ่าน, จำนวนต่อกลุ่มตรง data.json · ไฟล์อยู่ที่ root ตามขั้น A (ไม่ได้ย้ายเข้า `site/`) | L1 | ไม่มี (หน้าตาเดิม) |
 | G | branch `data` แยกข้อมูลออกจาก main | L2 | ไม่มี |
 | H | backfill + backtest + `backtest.html` | L2/L3 | หน้าใหม่ |
 | I | `stock.html` + `stocks/{SYMBOL}.json` | L1/L2 | หน้าใหม่ |
