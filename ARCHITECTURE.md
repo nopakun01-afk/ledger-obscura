@@ -23,9 +23,9 @@ GitHub Actions (cron) ──► scanner.py (ไฟล์เดียว ~750 บ
                              ├─ คำนวณ + จัดกลุ่ม
                              ├─ เขียน data.json + history/  (commit เข้า main)
                              └─ ส่ง LINE
-main ──► Cloudflare Pages (เผยแพร่ทั้ง repo) ──► index.html (หน้าเดียว · คำนวณสูตรซ้ำในเบราว์เซอร์)
+main ──► Cloudflare Pages (build: scripts/build_site.sh → _site/ เฉพาะไฟล์สาธารณะ) ──► index.html (หน้าเดียว · คำนวณสูตรซ้ำในเบราว์เซอร์)
 ```
-จุดเสี่ยง: สูตรอยู่ 2 ที่ · ไม่เก็บข้อมูลดิบ · ไฟล์ระบบเปิดสาธารณะ · ทุก commit ข้อมูลทำให้ Pages build ใหม่
+จุดเสี่ยง: สูตรอยู่ 2 ที่ · ไม่เก็บข้อมูลดิบ · ~~ไฟล์ระบบเปิดสาธารณะ~~ (แก้แล้ว 15 ธ.ค.) · ทุก commit ข้อมูลทำให้ Pages build ใหม่
 
 ### เป้าหมาย
 ```
@@ -94,6 +94,7 @@ backtest/ ใช้ขั้น 3–4 ชุดเดียวกับ pipeline
 ---
 
 ## 5. วิธีเพิ่มหน้าใหม่ (ไม่ให้หน้าเดิมพัง)
+0. **ไฟล์/โฟลเดอร์สาธารณะใหม่ทุกตัวต้องเพิ่มใน `scripts/build_site.sh`** (รายการ `PUBLIC` / `PUBLIC_DIRS`) ไม่อย่างนั้นจะไม่ขึ้นเว็บ ✅
 1. คัดลอก `site/_template.html` → `site/ชื่อหน้า.html` 🔧
 2. ใช้ของจาก `shared/common.js` เท่านั้นสำหรับ: header, เมนู, footer + disclaimer, โหลด JSON, จัดรูปตัวเลข, ดาว Watchlist
 3. อ่านข้อมูลจาก `site/data/` ตามตารางข้อ 4 เท่านั้น — ถ้าต้องการข้อมูลใหม่ → เพิ่มไฟล์/field ในขั้น publish (เป็นงาน L2 ตาม PROTOCOL)
@@ -127,7 +128,7 @@ backtest/ ใช้ขั้น 3–4 ชุดเดียวกับ pipeline
 
 | ขั้น | งาน | ระดับ (PROTOCOL) | ผลต่อลูกค้า |
 |---|---|---|---|
-| A | ย้ายไฟล์เว็บเข้า `site/` + ตั้ง Pages output = `site` · ไฟล์ระบบไม่เปิดสาธารณะ | L2 | ไม่มี (ลิงก์เดิมใช้ได้) |
+| A ✅ | ~~ย้ายไฟล์เว็บเข้า `site/`~~ → ทำแบบไม่ย้ายไฟล์: `scripts/build_site.sh` คัดไฟล์สาธารณะไป `_site/` + Pages output = `_site` (15 ธ.ค.) | L2 | ไม่มี (ลิงก์เดิมใช้ได้) |
 | B | เริ่มเก็บข้อมูลดิบ `data/raw/` ทุกวัน + `schemaVersion`/`formulaVersion` | L2 | ไม่มี |
 | C | แยก LINE แจ้งเตือนเจ้าของออกจากกลุ่มลูกค้า | L4 | ลูกค้าไม่เห็นข้อความ error อีก |
 | D | regression test + smoke test ใน Actions | L2 | ไม่มี |
