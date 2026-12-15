@@ -1,7 +1,8 @@
 name: Update SET Scanner Daily
 on:
   schedule:
-    - cron: '30 1 * * 1-5'
+    - cron: '37 1 * * 1-5'   # 08:37 TH (main)
+    - cron: '13 2 * * 1-5'   # 09:13 TH (backup, LINE not resent)
   workflow_dispatch:
     inputs:
       force_alert:
