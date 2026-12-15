@@ -17,6 +17,8 @@ WATCHLIST_PATH = "watchlist.json"
 WATCHLIST_TXT = "watchlist.txt"
 DATA_PATH = "data.json"
 HISTORY_DIR = "history"
+# Evening run sets NO_ALERT=true: update data/web only, never push to LINE
+NO_ALERT = os.environ.get("NO_ALERT", "").lower() in ("1", "true", "yes")
 
 BKK_TZ = datetime.timezone(datetime.timedelta(hours=7))
 BAD_SYMBOLS = {"NVDR", "LOCAL", "TOTAL", "BUY", "SELL", "NET", "SYMBOL", "NAN", "NONE"}
@@ -658,8 +660,8 @@ def run():
         "stocks": stocks,
     }
 
-    if already_sent and not force:
-        print(f"LINE already sent for {data_date}; skipping (set FORCE_ALERT=1 to resend)")
+    if NO_ALERT or (already_sent and not force):
+        print("NO_ALERT set (evening run); skipping LINE" if NO_ALERT else f"LINE already sent for {data_date}; skipping (set FORCE_ALERT=1 to resend)")
     else:
         status = send_line_summary(lists, stocks, watch, basis, cfg, thai_date_str(data_date), history_days)
         if status == 200:
@@ -674,6 +676,8 @@ def main():
         run()
     except Exception as e:
         traceback.print_exc()
+        if NO_ALERT:  # evening run: no LINE, even on failure
+            raise
         try:
             line_push([{"type": "text", "text": f"❗ Ledger Obscura: สแกนวันนี้ล้มเหลว\n{type(e).__name__}: {str(e)[:300]}\nข้อมูลบนเว็บยังเป็นชุดเดิม"}])
         except Exception:
