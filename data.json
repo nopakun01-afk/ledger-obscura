@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "formulaVersion": "v1.0",
- "updated_at": "16/12/2569 12:09",
+ "updated_at": "16/12/2569 18:33",
  "data_date": "2026-12-15",
  "data_date_th": "15/12/2569",
  "basis": "value",
@@ -9,7 +9,7 @@
  "counts": {
   "nvdr": 477,
   "short": 237,
-  "prices": 481
+  "prices": 480
  },
  "alerted_date": "2026-12-15",
  "stocks": [
@@ -5311,15 +5311,15 @@
    "shortPct": 12.41,
    "shortOutVol": 379800,
    "shortOutPct": 0.03,
-   "close": 4.93,
+   "close": 4.92,
    "chgPct": -0.2,
-   "volume": 1066500,
-   "volRatio": 0.42,
-   "tradeValueM": 5.26,
-   "avgVol20": 3434025,
+   "volume": 383200,
+   "volRatio": 0.18,
+   "tradeValueM": 1.89,
+   "avgVol20": 3303615,
    "daysToCover": 0.11,
    "nvdrValueM": 0.0,
-   "eligible": true,
+   "eligible": false,
    "nvdrStreak": 0,
    "shortFadeStreak": 0,
    "nvdr5": 0,
@@ -5330,9 +5330,9 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 4.93,
+    "price": 4.92,
     "chgPct": -0.2,
-    "date": "2026-12-14"
+    "date": "2026-12-15"
    }
   },
   {
@@ -14277,12 +14277,12 @@
    "shortPct": 6.62,
    "shortOutVol": 42200,
    "shortOutPct": 0.0,
-   "close": 9.84,
-   "chgPct": 0.61,
-   "volume": 117700,
-   "volRatio": 0.25,
-   "tradeValueM": 1.16,
-   "avgVol20": 745490,
+   "close": 9.81,
+   "chgPct": -0.3,
+   "volume": 100800,
+   "volRatio": 0.24,
+   "tradeValueM": 0.99,
+   "avgVol20": 737230,
    "daysToCover": 0.06,
    "nvdrValueM": 0.0,
    "eligible": false,
@@ -14296,9 +14296,9 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 9.84,
-    "chgPct": 0.61,
-    "date": "2026-12-14"
+    "price": 9.81,
+    "chgPct": -0.3,
+    "date": "2026-12-15"
    }
   },
   {
@@ -14841,19 +14841,19 @@
    "shortPct": 0.0,
    "shortOutVol": 0,
    "shortOutPct": 0.0,
-   "close": 0.45,
-   "chgPct": 0.0,
-   "volume": 2340700,
-   "volRatio": 0.61,
-   "tradeValueM": 1.05,
-   "avgVol20": 7243785,
+   "close": null,
+   "chgPct": null,
+   "volume": null,
+   "volRatio": null,
+   "tradeValueM": null,
+   "avgVol20": null,
    "daysToCover": null,
-   "nvdrValueM": -0.11,
-   "eligible": false,
+   "nvdrValueM": null,
+   "eligible": true,
    "nvdrStreak": 0,
    "shortFadeStreak": 0,
    "nvdr5": -734500,
-   "nvdr5ValueM": -0.33,
+   "nvdr5ValueM": null,
    "prevShortPct": 0.0,
    "fadeFromOutPct": null,
    "tags": [],
@@ -17252,5 +17252,5 @@
    }
   }
  ],
- "live_at": "16/12/2569 12:48"
+ "live_at": "16/12/2569 18:34"
 }
