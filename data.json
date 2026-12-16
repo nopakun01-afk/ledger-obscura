@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "formulaVersion": "v1.0",
- "updated_at": "16/12/2569 20:28",
+ "updated_at": "17/12/2569 03:24",
  "data_date": "2026-12-15",
  "data_date_th": "15/12/2569",
  "basis": "value",
@@ -9,7 +9,7 @@
  "counts": {
   "nvdr": 477,
   "short": 237,
-  "prices": 481
+  "prices": 480
  },
  "alerted_date": "2026-12-15",
  "stocks": [
@@ -14841,19 +14841,19 @@
    "shortPct": 0.0,
    "shortOutVol": 0,
    "shortOutPct": 0.0,
-   "close": 0.45,
-   "chgPct": 0.0,
-   "volume": 2340700,
-   "volRatio": 0.61,
-   "tradeValueM": 1.05,
-   "avgVol20": 7243785,
+   "close": null,
+   "chgPct": null,
+   "volume": null,
+   "volRatio": null,
+   "tradeValueM": null,
+   "avgVol20": null,
    "daysToCover": null,
-   "nvdrValueM": -0.11,
-   "eligible": false,
+   "nvdrValueM": null,
+   "eligible": true,
    "nvdrStreak": 0,
    "shortFadeStreak": 0,
    "nvdr5": -734500,
-   "nvdr5ValueM": -0.33,
+   "nvdr5ValueM": null,
    "prevShortPct": 0.0,
    "fadeFromOutPct": null,
    "tags": [],
@@ -17252,5 +17252,5 @@
    }
   }
  ],
- "live_at": "16/12/2569 23:20"
+ "live_at": "17/12/2569 03:24"
 }
