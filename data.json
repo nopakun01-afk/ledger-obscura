@@ -14859,11 +14859,7 @@
    "tags": [],
    "confirmed": false,
    "newTags": [],
-   "live": {
-    "price": 0.45,
-    "chgPct": 0.0,
-    "date": "2026-12-15"
-   }
+   "live": null
   },
   {
    "symbol": "TIDLOR",
@@ -17256,5 +17252,5 @@
    }
   }
  ],
- "live_at": "16/12/2569 20:28"
+ "live_at": "16/12/2569 23:20"
 }
