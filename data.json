@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "formulaVersion": "v1.0",
- "updated_at": "17/12/2569 08:38",
+ "updated_at": "17/12/2569 09:14",
  "data_date": "2026-12-15",
  "data_date_th": "15/12/2569",
  "basis": "value",
@@ -5330,8 +5330,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 4.92,
-    "chgPct": 0.0,
+    "price": 4.89,
+    "chgPct": -0.61,
     "date": "2026-12-17"
    }
   },
@@ -17252,5 +17252,5 @@
    }
   }
  ],
- "live_at": "17/12/2569 08:38"
+ "live_at": "17/12/2569 09:14"
 }
