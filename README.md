@@ -258,4 +258,6 @@ Secrets ใน GitHub: `LINE_CHANNEL_TOKEN`, `LINE_TARGET_ID` (กลุ่ม�
 
 | 17 ธ.ค. 2569 | ChatGPT/Codex | L0: สร้าง private Google Sheets staging (8 tabs, owner-only verified, header/formula readback) เพื่อเดิน Backfill/Forward Collection คู่ขนาน · input tabs ว่าง, ยังไม่ auto-fetch/import market rows หรือ certify backtest · schema/next steps ใน QUANT_PHASE2C.md; ไม่มี Sheet ID/credential ใน repo · ไม่แก้ production |
 
+| 17 ธ.ค. 2569 | ChatGPT/Codex | L0 actual pilot: SET public NVDR selectable ~1 month (16 Nov–15 Dec) · 6 XLSX exports on 3 matching dates · 2,137 flow rows + 3 PTT web OHLCV samples in owner-only Sheet, readback 0 mismatches, PTT 3/3 candidate joins (late vintage) · XLSX style issue/two-tier header/short pct fraction documented · no backtest certification/automation/production change · QUANT_PHASE2C.md |
+
 เอกสารส่งต่องาน Quant Lab: [QUANT_PHASE2A.md](QUANT_PHASE2A.md) · [QUANT_PHASE2B.md](QUANT_PHASE2B.md) · [QUANT_PHASE2C.md](QUANT_PHASE2C.md)

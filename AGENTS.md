@@ -96,3 +96,6 @@ Phase 2C.2 merged verified: `78f2962`, PR #4, GitHub Tests run 50018117996 passe
 
 ### Private Google Sheets staging — 17 ธ.ค. 2569
 เจ้าของเลือก Google Sheets ก่อนเชื่อม Quant Lab, เดิน backfill/forward คู่ขนาน. สร้าง owner-only staging Sheet และยืนยัน native header/readback (8 tabs). Market input tabs ยังว่าง สิทธิ์/authorized 3-session exports ยังต้องพิสูจน์; ห้าม commit private Sheet ID/credentials/raw inputs/publish to website. Schema/next step ใน QUANT_PHASE2C.md; เริ่มจาก authorized manual exports + checksum แล้วค่อย private Sheet importer, schedule only when acquisition rights validated. Data gate NOT PASSED.
+
+### Actual 3-date pilot — 17 ธ.ค. 2569
+Public SET NVDR UI selected days 16 Nov–15 Dec 2026 only at test (earlier dates disabled); not 6 months. Manual Excel pilot succeeded three matching dates, 1,429 NVDR + 708 Short/SI rows imported private Sheet, 0 readback mismatches, 3 PTT OHLCV web samples joined 3/3 only as-retrieved. XLSX invalid style colors require safe read-only XML parser; header two-tier and short percentages stored fraction. Preserve original/hash and late observed_at; data gate NOT PASSED and no automated/public rights established. See QUANT_PHASE2C.md for exact evidence and next isolated adapter/authorized backfill/forward collection scope, do not commit exports/Sheet IDs or change production.
