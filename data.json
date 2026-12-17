@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "formulaVersion": "v1.0",
- "updated_at": "17/12/2569 14:44",
+ "updated_at": "17/12/2569 15:25",
  "data_date": "2026-12-15",
  "data_date_th": "15/12/2569",
  "basis": "value",
@@ -132,8 +132,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 0.58,
-    "chgPct": -6.45,
+    "price": 0.57,
+    "chgPct": -8.06,
     "date": "2026-12-17"
    }
   },
@@ -196,8 +196,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 0.85,
-    "chgPct": -1.16,
+    "price": 0.86,
+    "chgPct": 0.0,
     "date": "2026-12-17"
    }
   },
@@ -262,8 +262,8 @@
     "flow"
    ],
    "live": {
-    "price": 331.0,
-    "chgPct": -1.19,
+    "price": 330.0,
+    "chgPct": -1.49,
     "date": "2026-12-17"
    }
   },
@@ -294,8 +294,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 6.1,
-    "chgPct": -1.61,
+    "price": 6.06,
+    "chgPct": -2.26,
     "date": "2026-12-17"
    }
   },
@@ -550,8 +550,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 1.94,
-    "chgPct": -0.51,
+    "price": 1.93,
+    "chgPct": -1.03,
     "date": "2026-12-17"
    }
   },
@@ -614,8 +614,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 0.85,
-    "chgPct": 0.0,
+    "price": 0.86,
+    "chgPct": 1.18,
     "date": "2026-12-17"
    }
   },
@@ -770,8 +770,8 @@
    "confirmed": true,
    "newTags": [],
    "live": {
-    "price": 1.33,
-    "chgPct": -2.92,
+    "price": 1.32,
+    "chgPct": -3.65,
     "date": "2026-12-17"
    }
   },
@@ -802,8 +802,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 2.9,
-    "chgPct": 4.32,
+    "price": 2.88,
+    "chgPct": 3.6,
     "date": "2026-12-17"
    }
   },
@@ -834,8 +834,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 1.51,
-    "chgPct": -3.21,
+    "price": 1.56,
+    "chgPct": 0.0,
     "date": "2026-12-17"
    }
   },
@@ -932,8 +932,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 2.02,
-    "chgPct": -0.98,
+    "price": 1.99,
+    "chgPct": -2.45,
     "date": "2026-12-17"
    }
   },
@@ -964,8 +964,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 0.34,
-    "chgPct": 0.0,
+    "price": 0.35,
+    "chgPct": 2.94,
     "date": "2026-12-17"
    }
   },
@@ -1052,8 +1052,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 0.3,
-    "chgPct": -3.23,
+    "price": 0.31,
+    "chgPct": 0.0,
     "date": "2026-12-17"
    }
   },
@@ -1116,8 +1116,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 8.28,
-    "chgPct": -1.66,
+    "price": 8.32,
+    "chgPct": -1.19,
     "date": "2026-12-17"
    }
   },
@@ -1276,8 +1276,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 1.79,
-    "chgPct": 0.56,
+    "price": 1.77,
+    "chgPct": -0.56,
     "date": "2026-12-17"
    }
   },
@@ -1308,8 +1308,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 6.22,
-    "chgPct": -1.58,
+    "price": 6.16,
+    "chgPct": -2.53,
     "date": "2026-12-17"
    }
   },
@@ -1340,8 +1340,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 7.1,
-    "chgPct": 0.0,
+    "price": 7.12,
+    "chgPct": 0.28,
     "date": "2026-12-17"
    }
   },
@@ -1372,8 +1372,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 9.1,
-    "chgPct": -0.22,
+    "price": 9.08,
+    "chgPct": -0.44,
     "date": "2026-12-17"
    }
   },
@@ -1432,8 +1432,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 2.32,
-    "chgPct": -1.69,
+    "price": 2.3,
+    "chgPct": -2.54,
     "date": "2026-12-17"
    }
   },
@@ -1648,8 +1648,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 3.62,
-    "chgPct": 0.56,
+    "price": 3.56,
+    "chgPct": -1.11,
     "date": "2026-12-17"
    }
   },
@@ -1712,8 +1712,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 3.08,
-    "chgPct": -3.14,
+    "price": 3.1,
+    "chgPct": -2.52,
     "date": "2026-12-17"
    }
   },
@@ -1992,8 +1992,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 5.2,
-    "chgPct": 0.39,
+    "price": 5.16,
+    "chgPct": -0.39,
     "date": "2026-12-17"
    }
   },
@@ -2056,8 +2056,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 178.5,
-    "chgPct": 0.0,
+    "price": 177.5,
+    "chgPct": -0.56,
     "date": "2026-12-17"
    }
   },
@@ -2088,8 +2088,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 11.2,
-    "chgPct": -4.27,
+    "price": 11.25,
+    "chgPct": -3.85,
     "date": "2026-12-17"
    }
   },
@@ -2120,8 +2120,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 39.7,
-    "chgPct": 1.79,
+    "price": 39.8,
+    "chgPct": 2.05,
     "date": "2026-12-17"
    }
   },
@@ -2318,8 +2318,8 @@
     "rebound"
    ],
    "live": {
-    "price": 6.84,
-    "chgPct": -0.58,
+    "price": 6.78,
+    "chgPct": -1.45,
     "date": "2026-12-17"
    }
   },
@@ -2350,8 +2350,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 7.04,
-    "chgPct": -0.28,
+    "price": 6.8,
+    "chgPct": -3.68,
     "date": "2026-12-17"
    }
   },
@@ -2386,8 +2386,8 @@
     "accum"
    ],
    "live": {
-    "price": 19.55,
-    "chgPct": -5.33,
+    "price": 19.65,
+    "chgPct": -4.84,
     "date": "2026-12-17"
    }
   },
@@ -2602,8 +2602,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 5.78,
-    "chgPct": -1.03,
+    "price": 5.8,
+    "chgPct": -0.68,
     "date": "2026-12-17"
    }
   },
@@ -2634,8 +2634,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 20.85,
-    "chgPct": -1.42,
+    "price": 20.9,
+    "chgPct": -1.18,
     "date": "2026-12-17"
    }
   },
@@ -2762,8 +2762,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 3.52,
-    "chgPct": 0.0,
+    "price": 3.5,
+    "chgPct": -0.57,
     "date": "2026-12-17"
    }
   },
@@ -2982,8 +2982,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 1.69,
-    "chgPct": -1.17,
+    "price": 1.7,
+    "chgPct": -0.58,
     "date": "2026-12-17"
    }
   },
@@ -3078,8 +3078,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 0.29,
-    "chgPct": 0.0,
+    "price": 0.3,
+    "chgPct": 3.45,
     "date": "2026-12-17"
    }
   },
@@ -3198,8 +3198,8 @@
     "accum"
    ],
    "live": {
-    "price": 66.25,
-    "chgPct": 3.11,
+    "price": 66.0,
+    "chgPct": 2.72,
     "date": "2026-12-17"
    }
   },
@@ -3262,8 +3262,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 44.2,
-    "chgPct": -1.12,
+    "price": 44.3,
+    "chgPct": -0.89,
     "date": "2026-12-17"
    }
   },
@@ -3326,8 +3326,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 1.36,
-    "chgPct": -4.23,
+    "price": 1.35,
+    "chgPct": -4.93,
     "date": "2026-12-17"
    }
   },
@@ -3390,8 +3390,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 0.7,
-    "chgPct": 0.0,
+    "price": 0.69,
+    "chgPct": -1.43,
     "date": "2026-12-17"
    }
   },
@@ -3454,8 +3454,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 1.07,
-    "chgPct": 0.0,
+    "price": 1.06,
+    "chgPct": -0.93,
     "date": "2026-12-17"
    }
   },
@@ -3514,8 +3514,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 1.68,
-    "chgPct": -3.45,
+    "price": 1.69,
+    "chgPct": -2.87,
     "date": "2026-12-17"
    }
   },
@@ -3612,8 +3612,8 @@
     "flow"
    ],
    "live": {
-    "price": 17.25,
-    "chgPct": -1.71,
+    "price": 17.3,
+    "chgPct": -1.42,
     "date": "2026-12-17"
    }
   },
@@ -3644,8 +3644,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 2.2,
-    "chgPct": 0.0,
+    "price": 2.18,
+    "chgPct": -0.91,
     "date": "2026-12-17"
    }
   },
@@ -4046,8 +4046,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 15.6,
-    "chgPct": -2.19,
+    "price": 15.65,
+    "chgPct": -1.88,
     "date": "2026-12-17"
    }
   },
@@ -4078,8 +4078,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 19.4,
-    "chgPct": -0.51,
+    "price": 19.35,
+    "chgPct": -0.77,
     "date": "2026-12-17"
    }
   },
@@ -4116,8 +4116,8 @@
     "flow"
    ],
    "live": {
-    "price": 64.0,
-    "chgPct": -1.16,
+    "price": 64.5,
+    "chgPct": -0.39,
     "date": "2026-12-17"
    }
   },
@@ -4148,8 +4148,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 2.56,
-    "chgPct": -0.78,
+    "price": 2.54,
+    "chgPct": -1.55,
     "date": "2026-12-17"
    }
   },
@@ -4218,8 +4218,8 @@
     "flow"
    ],
    "live": {
-    "price": 29.7,
-    "chgPct": -1.98,
+    "price": 29.9,
+    "chgPct": -1.32,
     "date": "2026-12-17"
    }
   },
@@ -4314,8 +4314,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 1.24,
-    "chgPct": 0.81,
+    "price": 1.23,
+    "chgPct": 0.0,
     "date": "2026-12-17"
    }
   },
@@ -4410,8 +4410,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 3.88,
-    "chgPct": 0.0,
+    "price": 3.86,
+    "chgPct": -0.52,
     "date": "2026-12-17"
    }
   },
@@ -4570,8 +4570,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 3.24,
-    "chgPct": -1.22,
+    "price": 3.22,
+    "chgPct": -1.83,
     "date": "2026-12-17"
    }
   },
@@ -4694,8 +4694,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 3.12,
-    "chgPct": -1.27,
+    "price": 3.1,
+    "chgPct": -1.9,
     "date": "2026-12-17"
    }
   },
@@ -4726,8 +4726,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 0.11,
-    "chgPct": 0.0,
+    "price": 0.12,
+    "chgPct": 9.09,
     "date": "2026-12-17"
    }
   },
@@ -4758,8 +4758,8 @@
    "confirmed": true,
    "newTags": [],
    "live": {
-    "price": 132.5,
-    "chgPct": -1.85,
+    "price": 133.0,
+    "chgPct": -1.48,
     "date": "2026-12-17"
    }
   },
@@ -4886,9 +4886,9 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 1.01,
-    "chgPct": -1.94,
-    "date": "2026-12-15"
+    "price": 1.02,
+    "chgPct": 0.99,
+    "date": "2026-12-17"
    }
   },
   {
@@ -4918,8 +4918,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 5.24,
-    "chgPct": -0.76,
+    "price": 5.26,
+    "chgPct": -0.38,
     "date": "2026-12-17"
    }
   },
@@ -4950,8 +4950,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 3.26,
-    "chgPct": -0.61,
+    "price": 3.28,
+    "chgPct": 0.0,
     "date": "2026-12-17"
    }
   },
@@ -5110,8 +5110,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 10.2,
-    "chgPct": -3.77,
+    "price": 10.3,
+    "chgPct": -2.83,
     "date": "2026-12-17"
    }
   },
@@ -5142,8 +5142,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 6.3,
-    "chgPct": -0.32,
+    "price": 6.32,
+    "chgPct": 0.0,
     "date": "2026-12-17"
    }
   },
@@ -5174,8 +5174,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 5.72,
-    "chgPct": -1.72,
+    "price": 5.74,
+    "chgPct": -1.37,
     "date": "2026-12-17"
    }
   },
@@ -5362,8 +5362,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 7.06,
-    "chgPct": -1.4,
+    "price": 7.1,
+    "chgPct": -0.84,
     "date": "2026-12-17"
    }
   },
@@ -5482,8 +5482,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 4.92,
-    "chgPct": -1.6,
+    "price": 4.84,
+    "chgPct": -3.2,
     "date": "2026-12-17"
    }
   },
@@ -5648,8 +5648,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 43.5,
-    "chgPct": 2.11,
+    "price": 43.6,
+    "chgPct": 2.35,
     "date": "2026-12-17"
    }
   },
@@ -5712,8 +5712,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 3.96,
-    "chgPct": 0.0,
+    "price": 4.0,
+    "chgPct": 1.01,
     "date": "2026-12-17"
    }
   },
@@ -5772,8 +5772,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 6.42,
-    "chgPct": 0.31,
+    "price": 6.4,
+    "chgPct": 0.0,
     "date": "2026-12-17"
    }
   },
@@ -5836,8 +5836,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 15.45,
-    "chgPct": -0.32,
+    "price": 15.4,
+    "chgPct": -0.65,
     "date": "2026-12-17"
    }
   },
@@ -5900,8 +5900,8 @@
    "confirmed": true,
    "newTags": [],
    "live": {
-    "price": 5.16,
-    "chgPct": -1.15,
+    "price": 5.18,
+    "chgPct": -0.77,
     "date": "2026-12-17"
    }
   },
@@ -5964,8 +5964,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 16.6,
-    "chgPct": 0.0,
+    "price": 16.65,
+    "chgPct": 0.3,
     "date": "2026-12-17"
    }
   },
@@ -5996,8 +5996,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 1.95,
-    "chgPct": 0.0,
+    "price": 1.94,
+    "chgPct": -0.51,
     "date": "2026-12-17"
    }
   },
@@ -6060,8 +6060,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 1.2,
-    "chgPct": 0.0,
+    "price": 1.19,
+    "chgPct": -0.83,
     "date": "2026-12-17"
    }
   },
@@ -6092,8 +6092,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 4.48,
-    "chgPct": -2.61,
+    "price": 4.54,
+    "chgPct": -1.3,
     "date": "2026-12-17"
    }
   },
@@ -6124,8 +6124,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 4.76,
-    "chgPct": -0.42,
+    "price": 4.74,
+    "chgPct": -0.84,
     "date": "2026-12-17"
    }
   },
@@ -6248,8 +6248,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 3.3,
-    "chgPct": -2.37,
+    "price": 3.32,
+    "chgPct": -1.78,
     "date": "2026-12-17"
    }
   },
@@ -6340,8 +6340,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 3.3,
-    "chgPct": -2.37,
+    "price": 3.36,
+    "chgPct": -0.59,
     "date": "2026-12-17"
    }
   },
@@ -6432,8 +6432,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 6.26,
-    "chgPct": 0.0,
+    "price": 6.28,
+    "chgPct": 0.32,
     "date": "2026-12-17"
    }
   },
@@ -6500,8 +6500,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 0.31,
-    "chgPct": 3.33,
+    "price": 0.3,
+    "chgPct": 0.0,
     "date": "2026-12-17"
    }
   },
@@ -6564,8 +6564,8 @@
    "confirmed": true,
    "newTags": [],
    "live": {
-    "price": 22.95,
-    "chgPct": 1.55,
+    "price": 23.0,
+    "chgPct": 1.77,
     "date": "2026-12-17"
    }
   },
@@ -6780,8 +6780,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 9.2,
-    "chgPct": -0.86,
+    "price": 9.12,
+    "chgPct": -1.72,
     "date": "2026-12-17"
    }
   },
@@ -6812,8 +6812,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 2.42,
-    "chgPct": -0.82,
+    "price": 2.4,
+    "chgPct": -1.64,
     "date": "2026-12-17"
    }
   },
@@ -6972,8 +6972,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 242.0,
-    "chgPct": -0.41,
+    "price": 243.0,
+    "chgPct": 0.0,
     "date": "2026-12-17"
    }
   },
@@ -7004,8 +7004,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 6.24,
-    "chgPct": 0.0,
+    "price": 6.26,
+    "chgPct": 0.32,
     "date": "2026-12-17"
    }
   },
@@ -7070,8 +7070,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 56.75,
-    "chgPct": 0.89,
+    "price": 57.0,
+    "chgPct": 1.33,
     "date": "2026-12-17"
    }
   },
@@ -7102,8 +7102,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 11.75,
-    "chgPct": -1.26,
+    "price": 11.8,
+    "chgPct": -0.84,
     "date": "2026-12-17"
    }
   },
@@ -7262,8 +7262,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 0.82,
-    "chgPct": -1.2,
+    "price": 0.83,
+    "chgPct": 0.0,
     "date": "2026-12-17"
    }
   },
@@ -7294,8 +7294,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 103.5,
-    "chgPct": -0.48,
+    "price": 104.0,
+    "chgPct": 0.0,
     "date": "2026-12-17"
    }
   },
@@ -7326,8 +7326,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 35.6,
-    "chgPct": -2.73,
+    "price": 35.7,
+    "chgPct": -2.46,
     "date": "2026-12-17"
    }
   },
@@ -7386,8 +7386,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 1.48,
-    "chgPct": 0.68,
+    "price": 1.49,
+    "chgPct": 1.36,
     "date": "2026-12-17"
    }
   },
@@ -7456,8 +7456,8 @@
     "rebound"
    ],
    "live": {
-    "price": 35.3,
-    "chgPct": -1.4,
+    "price": 35.2,
+    "chgPct": -1.68,
     "date": "2026-12-17"
    }
   },
@@ -7516,8 +7516,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 14.7,
-    "chgPct": -0.34,
+    "price": 14.75,
+    "chgPct": 0.0,
     "date": "2026-12-17"
    }
   },
@@ -7548,8 +7548,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 1.72,
-    "chgPct": -1.71,
+    "price": 1.73,
+    "chgPct": -1.14,
     "date": "2026-12-17"
    }
   },
@@ -7672,8 +7672,8 @@
    "confirmed": true,
    "newTags": [],
    "live": {
-    "price": 1.64,
-    "chgPct": 0.0,
+    "price": 1.63,
+    "chgPct": -0.61,
     "date": "2026-12-17"
    }
   },
@@ -7704,8 +7704,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 1.41,
-    "chgPct": -1.4,
+    "price": 1.42,
+    "chgPct": -0.7,
     "date": "2026-12-17"
    }
   },
@@ -7856,8 +7856,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 1.63,
-    "chgPct": -2.98,
+    "price": 1.64,
+    "chgPct": -2.38,
     "date": "2026-12-17"
    }
   },
@@ -7920,8 +7920,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 9.28,
-    "chgPct": -3.93,
+    "price": 9.36,
+    "chgPct": -3.11,
     "date": "2026-12-17"
    }
   },
@@ -8112,8 +8112,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 11.05,
-    "chgPct": -0.9,
+    "price": 11.1,
+    "chgPct": -0.45,
     "date": "2026-12-17"
    }
   },
@@ -8144,8 +8144,8 @@
    "confirmed": true,
    "newTags": [],
    "live": {
-    "price": 7.96,
-    "chgPct": -0.75,
+    "price": 7.92,
+    "chgPct": -1.25,
     "date": "2026-12-17"
    }
   },
@@ -8176,8 +8176,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 9.96,
-    "chgPct": -0.2,
+    "price": 9.98,
+    "chgPct": 0.0,
     "date": "2026-12-17"
    }
   },
@@ -8208,8 +8208,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 5.94,
-    "chgPct": -0.34,
+    "price": 5.92,
+    "chgPct": -0.67,
     "date": "2026-12-17"
    }
   },
@@ -8240,8 +8240,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 35.6,
-    "chgPct": -0.56,
+    "price": 35.5,
+    "chgPct": -0.84,
     "date": "2026-12-17"
    }
   },
@@ -8300,8 +8300,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 323.0,
-    "chgPct": -0.31,
+    "price": 324.0,
+    "chgPct": 0.0,
     "date": "2026-12-17"
    }
   },
@@ -8332,8 +8332,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 24.0,
-    "chgPct": 0.0,
+    "price": 24.15,
+    "chgPct": 0.62,
     "date": "2026-12-17"
    }
   },
@@ -8396,8 +8396,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 6.32,
-    "chgPct": -1.56,
+    "price": 6.4,
+    "chgPct": -0.31,
     "date": "2026-12-17"
    }
   },
@@ -8460,8 +8460,8 @@
     "danger"
    ],
    "live": {
-    "price": 23.1,
-    "chgPct": -1.28,
+    "price": 23.15,
+    "chgPct": -1.07,
     "date": "2026-12-17"
    }
   },
@@ -8524,8 +8524,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 0.52,
-    "chgPct": 1.96,
+    "price": 0.46,
+    "chgPct": -9.8,
     "date": "2026-12-17"
    }
   },
@@ -8684,8 +8684,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 34.2,
-    "chgPct": 0.59,
+    "price": 34.1,
+    "chgPct": 0.29,
     "date": "2026-12-17"
    }
   },
@@ -8716,8 +8716,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 8.9,
-    "chgPct": -0.89,
+    "price": 8.88,
+    "chgPct": -1.11,
     "date": "2026-12-17"
    }
   },
@@ -8960,8 +8960,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 20.15,
-    "chgPct": -0.98,
+    "price": 20.05,
+    "chgPct": -1.47,
     "date": "2026-12-17"
    }
   },
@@ -9088,8 +9088,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 3.64,
-    "chgPct": -0.55,
+    "price": 3.68,
+    "chgPct": 0.55,
     "date": "2026-12-17"
    }
   },
@@ -9436,8 +9436,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 12.3,
-    "chgPct": -0.81,
+    "price": 12.25,
+    "chgPct": -1.21,
     "date": "2026-12-17"
    }
   },
@@ -9496,8 +9496,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 1.38,
-    "chgPct": -1.43,
+    "price": 1.39,
+    "chgPct": -0.71,
     "date": "2026-12-17"
    }
   },
@@ -9532,8 +9532,8 @@
     "danger"
    ],
    "live": {
-    "price": 20.95,
-    "chgPct": -1.41,
+    "price": 21.0,
+    "chgPct": -1.18,
     "date": "2026-12-17"
    }
   },
@@ -9564,8 +9564,8 @@
    "confirmed": true,
    "newTags": [],
    "live": {
-    "price": 2.9,
-    "chgPct": -0.68,
+    "price": 2.84,
+    "chgPct": -2.74,
     "date": "2026-12-17"
    }
   },
@@ -9820,8 +9820,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 1.28,
-    "chgPct": -1.54,
+    "price": 1.29,
+    "chgPct": -0.77,
     "date": "2026-12-17"
    }
   },
@@ -9916,8 +9916,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 5.04,
-    "chgPct": 0.0,
+    "price": 5.06,
+    "chgPct": 0.4,
     "date": "2026-12-17"
    }
   },
@@ -9980,8 +9980,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 7.62,
-    "chgPct": -0.26,
+    "price": 7.6,
+    "chgPct": -0.52,
     "date": "2026-12-17"
    }
   },
@@ -10012,8 +10012,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 1.59,
-    "chgPct": -2.45,
+    "price": 1.6,
+    "chgPct": -1.84,
     "date": "2026-12-17"
    }
   },
@@ -10104,8 +10104,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 0.8,
-    "chgPct": -3.61,
+    "price": 0.81,
+    "chgPct": -2.41,
     "date": "2026-12-17"
    }
   },
@@ -10264,8 +10264,8 @@
    "confirmed": true,
    "newTags": [],
    "live": {
-    "price": 19.15,
-    "chgPct": -2.54,
+    "price": 19.2,
+    "chgPct": -2.29,
     "date": "2026-12-17"
    }
   },
@@ -10392,8 +10392,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 0.04,
-    "chgPct": -20.0,
+    "price": 0.05,
+    "chgPct": 0.0,
     "date": "2026-12-17"
    }
   },
@@ -10424,8 +10424,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 8.58,
-    "chgPct": -0.23,
+    "price": 8.6,
+    "chgPct": 0.0,
     "date": "2026-12-17"
    }
   },
@@ -10456,8 +10456,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 0.1,
-    "chgPct": -9.09,
+    "price": 0.11,
+    "chgPct": 0.0,
     "date": "2026-12-17"
    }
   },
@@ -10520,8 +10520,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 8.58,
-    "chgPct": -0.92,
+    "price": 8.6,
+    "chgPct": -0.69,
     "date": "2026-12-17"
    }
   },
@@ -10616,8 +10616,8 @@
    "confirmed": true,
    "newTags": [],
    "live": {
-    "price": 6.98,
-    "chgPct": -0.29,
+    "price": 6.96,
+    "chgPct": -0.57,
     "date": "2026-12-17"
    }
   },
@@ -10682,8 +10682,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 37.4,
-    "chgPct": -0.27,
+    "price": 37.5,
+    "chgPct": 0.0,
     "date": "2026-12-17"
    }
   },
@@ -10714,8 +10714,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 140.0,
-    "chgPct": 0.36,
+    "price": 139.5,
+    "chgPct": 0.0,
     "date": "2026-12-17"
    }
   },
@@ -10782,8 +10782,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 3.76,
-    "chgPct": -0.53,
+    "price": 3.78,
+    "chgPct": 0.0,
     "date": "2026-12-17"
    }
   },
@@ -10878,8 +10878,8 @@
    "confirmed": true,
    "newTags": [],
    "live": {
-    "price": 4.82,
-    "chgPct": -0.41,
+    "price": 4.8,
+    "chgPct": -0.83,
     "date": "2026-12-17"
    }
   },
@@ -10942,8 +10942,8 @@
    "confirmed": true,
    "newTags": [],
    "live": {
-    "price": 21.05,
-    "chgPct": -1.17,
+    "price": 21.1,
+    "chgPct": -0.94,
     "date": "2026-12-17"
    }
   },
@@ -10974,8 +10974,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 34.2,
-    "chgPct": -4.2,
+    "price": 34.1,
+    "chgPct": -4.48,
     "date": "2026-12-17"
    }
   },
@@ -11006,8 +11006,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 5.06,
-    "chgPct": -3.07,
+    "price": 5.02,
+    "chgPct": -3.83,
     "date": "2026-12-17"
    }
   },
@@ -11038,8 +11038,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 37.8,
-    "chgPct": -0.53,
+    "price": 37.9,
+    "chgPct": -0.26,
     "date": "2026-12-17"
    }
   },
@@ -11070,8 +11070,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 18.1,
-    "chgPct": -1.36,
+    "price": 18.15,
+    "chgPct": -1.09,
     "date": "2026-12-17"
    }
   },
@@ -11194,8 +11194,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 0.11,
-    "chgPct": -15.38,
+    "price": 0.13,
+    "chgPct": 0.0,
     "date": "2026-12-17"
    }
   },
@@ -11226,8 +11226,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 5.52,
-    "chgPct": 0.0,
+    "price": 5.5,
+    "chgPct": -0.36,
     "date": "2026-12-17"
    }
   },
@@ -11290,8 +11290,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 0.38,
-    "chgPct": -2.56,
+    "price": 0.39,
+    "chgPct": 0.0,
     "date": "2026-12-17"
    }
   },
@@ -11322,8 +11322,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 0.13,
-    "chgPct": 8.33,
+    "price": 0.12,
+    "chgPct": 0.0,
     "date": "2026-12-17"
    }
   },
@@ -11354,8 +11354,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 0.53,
-    "chgPct": 3.92,
+    "price": 0.54,
+    "chgPct": 5.88,
     "date": "2026-12-17"
    }
   },
@@ -11418,8 +11418,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 6.7,
-    "chgPct": -3.46,
+    "price": 6.62,
+    "chgPct": -4.61,
     "date": "2026-12-17"
    }
   },
@@ -11514,8 +11514,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 3.08,
-    "chgPct": -0.65,
+    "price": 3.1,
+    "chgPct": 0.0,
     "date": "2026-12-17"
    }
   },
@@ -11578,8 +11578,8 @@
    "confirmed": true,
    "newTags": [],
    "live": {
-    "price": 3.16,
-    "chgPct": 1.28,
+    "price": 3.12,
+    "chgPct": 0.0,
     "date": "2026-12-17"
    }
   },
@@ -11610,8 +11610,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 0.98,
-    "chgPct": -1.01,
+    "price": 1.0,
+    "chgPct": 1.01,
     "date": "2026-12-17"
    }
   },
@@ -11706,8 +11706,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 11.9,
-    "chgPct": -1.24,
+    "price": 11.95,
+    "chgPct": -0.83,
     "date": "2026-12-17"
    }
   },
@@ -11770,8 +11770,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 1.84,
-    "chgPct": -1.08,
+    "price": 1.85,
+    "chgPct": -0.54,
     "date": "2026-12-17"
    }
   },
@@ -11834,8 +11834,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 150.5,
-    "chgPct": -0.33,
+    "price": 151.0,
+    "chgPct": 0.0,
     "date": "2026-12-17"
    }
   },
@@ -11870,8 +11870,8 @@
     "flow"
    ],
    "live": {
-    "price": 236.0,
-    "chgPct": 0.43,
+    "price": 237.0,
+    "chgPct": 0.85,
     "date": "2026-12-17"
    }
   },
@@ -11902,8 +11902,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 153.0,
-    "chgPct": 0.0,
+    "price": 153.5,
+    "chgPct": 0.33,
     "date": "2026-12-17"
    }
   },
@@ -11934,8 +11934,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 6.98,
-    "chgPct": -1.13,
+    "price": 7.02,
+    "chgPct": -0.57,
     "date": "2026-12-17"
    }
   },
@@ -11970,8 +11970,8 @@
     "flow"
    ],
    "live": {
-    "price": 24.1,
-    "chgPct": -3.41,
+    "price": 24.2,
+    "chgPct": -3.01,
     "date": "2026-12-17"
    }
   },
@@ -12098,8 +12098,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 2.52,
-    "chgPct": -2.33,
+    "price": 2.54,
+    "chgPct": -1.55,
     "date": "2026-12-17"
    }
   },
@@ -12162,8 +12162,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 13.25,
-    "chgPct": -1.85,
+    "price": 13.4,
+    "chgPct": -0.74,
     "date": "2026-12-17"
    }
   },
@@ -12226,8 +12226,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 1.26,
-    "chgPct": -0.79,
+    "price": 1.27,
+    "chgPct": 0.0,
     "date": "2026-12-17"
    }
   },
@@ -12322,8 +12322,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 1.56,
-    "chgPct": -0.64,
+    "price": 1.55,
+    "chgPct": -1.27,
     "date": "2026-12-17"
    }
   },
@@ -12386,8 +12386,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 7.86,
-    "chgPct": -0.76,
+    "price": 7.82,
+    "chgPct": -1.26,
     "date": "2026-12-17"
    }
   },
@@ -12482,8 +12482,8 @@
    "confirmed": true,
    "newTags": [],
    "live": {
-    "price": 1.58,
-    "chgPct": 0.0,
+    "price": 1.56,
+    "chgPct": -1.27,
     "date": "2026-12-17"
    }
   },
@@ -12578,8 +12578,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 22.6,
-    "chgPct": -1.31,
+    "price": 22.5,
+    "chgPct": -1.75,
     "date": "2026-12-17"
    }
   },
@@ -12674,8 +12674,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 10.95,
-    "chgPct": -2.23,
+    "price": 11.05,
+    "chgPct": -1.34,
     "date": "2026-12-17"
    }
   },
@@ -12802,8 +12802,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 0.55,
-    "chgPct": 0.0,
+    "price": 0.56,
+    "chgPct": 1.82,
     "date": "2026-12-17"
    }
   },
@@ -12862,8 +12862,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 2.58,
-    "chgPct": -0.77,
+    "price": 2.6,
+    "chgPct": 0.0,
     "date": "2026-12-17"
    }
   },
@@ -12926,8 +12926,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 5.54,
-    "chgPct": 2.97,
+    "price": 5.52,
+    "chgPct": 2.6,
     "date": "2026-12-17"
    }
   },
@@ -12958,8 +12958,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 6.28,
-    "chgPct": 0.0,
+    "price": 6.3,
+    "chgPct": 0.32,
     "date": "2026-12-17"
    }
   },
@@ -13142,8 +13142,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 1.15,
-    "chgPct": -2.54,
+    "price": 1.16,
+    "chgPct": -1.69,
     "date": "2026-12-17"
    }
   },
@@ -13174,8 +13174,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 15.15,
-    "chgPct": 0.0,
+    "price": 15.1,
+    "chgPct": -0.33,
     "date": "2026-12-17"
    }
   },
@@ -13206,8 +13206,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 9.34,
-    "chgPct": -1.89,
+    "price": 9.36,
+    "chgPct": -1.68,
     "date": "2026-12-17"
    }
   },
@@ -13302,8 +13302,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 0.15,
-    "chgPct": 7.14,
+    "price": 0.14,
+    "chgPct": 0.0,
     "date": "2026-12-17"
    }
   },
@@ -13398,8 +13398,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 5.02,
-    "chgPct": 0.4,
+    "price": 5.0,
+    "chgPct": 0.0,
     "date": "2026-12-17"
    }
   },
@@ -13430,8 +13430,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 7.06,
-    "chgPct": -0.84,
+    "price": 7.16,
+    "chgPct": 0.56,
     "date": "2026-12-17"
    }
   },
@@ -13498,8 +13498,8 @@
     "danger"
    ],
    "live": {
-    "price": 18.1,
-    "chgPct": 0.84,
+    "price": 18.05,
+    "chgPct": 0.56,
     "date": "2026-12-17"
    }
   },
@@ -13530,8 +13530,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 233.0,
-    "chgPct": 0.0,
+    "price": 232.0,
+    "chgPct": -0.43,
     "date": "2026-12-17"
    }
   },
@@ -13686,8 +13686,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 1.12,
-    "chgPct": 0.0,
+    "price": 1.11,
+    "chgPct": -0.89,
     "date": "2026-12-17"
    }
   },
@@ -13750,8 +13750,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 11.8,
-    "chgPct": 0.85,
+    "price": 11.7,
+    "chgPct": 0.0,
     "date": "2026-12-17"
    }
   },
@@ -13782,8 +13782,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 4.16,
-    "chgPct": -1.42,
+    "price": 4.2,
+    "chgPct": -0.47,
     "date": "2026-12-17"
    }
   },
@@ -13814,8 +13814,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 26.8,
-    "chgPct": 0.0,
+    "price": 26.7,
+    "chgPct": -0.37,
     "date": "2026-12-17"
    }
   },
@@ -13846,8 +13846,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 0.12,
-    "chgPct": 9.09,
+    "price": 0.11,
+    "chgPct": 0.0,
     "date": "2026-12-17"
    }
   },
@@ -13878,8 +13878,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 2.3,
-    "chgPct": 0.88,
+    "price": 2.32,
+    "chgPct": 1.75,
     "date": "2026-12-17"
    }
   },
@@ -14006,8 +14006,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 1.75,
-    "chgPct": -0.57,
+    "price": 1.74,
+    "chgPct": -1.14,
     "date": "2026-12-17"
    }
   },
@@ -14038,8 +14038,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 5.98,
-    "chgPct": -0.33,
+    "price": 6.0,
+    "chgPct": 0.0,
     "date": "2026-12-17"
    }
   },
@@ -14166,8 +14166,8 @@
    "confirmed": true,
    "newTags": [],
    "live": {
-    "price": 8.42,
-    "chgPct": -0.24,
+    "price": 8.44,
+    "chgPct": 0.0,
     "date": "2026-12-17"
    }
   },
@@ -14200,8 +14200,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 77.25,
-    "chgPct": -0.64,
+    "price": 77.75,
+    "chgPct": 0.0,
     "date": "2026-12-17"
    }
   },
@@ -14232,8 +14232,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 0.25,
-    "chgPct": 0.0,
+    "price": 0.26,
+    "chgPct": 4.0,
     "date": "2026-12-17"
    }
   },
@@ -14264,8 +14264,8 @@
    "confirmed": true,
    "newTags": [],
    "live": {
-    "price": 0.31,
-    "chgPct": -6.06,
+    "price": 0.3,
+    "chgPct": -9.09,
     "date": "2026-12-17"
    }
   },
@@ -14296,8 +14296,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 9.77,
-    "chgPct": -0.41,
+    "price": 9.76,
+    "chgPct": -0.51,
     "date": "2026-12-17"
    }
   },
@@ -14328,8 +14328,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 4.7,
-    "chgPct": 0.43,
+    "price": 4.74,
+    "chgPct": 1.28,
     "date": "2026-12-17"
    }
   },
@@ -14508,8 +14508,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 9.44,
-    "chgPct": -1.46,
+    "price": 9.42,
+    "chgPct": -1.67,
     "date": "2026-12-17"
    }
   },
@@ -14572,8 +14572,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 6.0,
-    "chgPct": -0.33,
+    "price": 5.98,
+    "chgPct": -0.66,
     "date": "2026-12-17"
    }
   },
@@ -14668,8 +14668,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 0.38,
-    "chgPct": 2.7,
+    "price": 0.37,
+    "chgPct": 0.0,
     "date": "2026-12-17"
    }
   },
@@ -14732,8 +14732,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 2.0,
-    "chgPct": -1.96,
+    "price": 1.99,
+    "chgPct": -2.45,
     "date": "2026-12-17"
    }
   },
@@ -14764,8 +14764,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 0.73,
-    "chgPct": 1.39,
+    "price": 0.72,
+    "chgPct": 0.0,
     "date": "2026-12-17"
    }
   },
@@ -14920,8 +14920,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 6.44,
-    "chgPct": 0.62,
+    "price": 6.42,
+    "chgPct": 0.31,
     "date": "2026-12-17"
    }
   },
@@ -15048,8 +15048,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 5.5,
-    "chgPct": -2.48,
+    "price": 5.48,
+    "chgPct": -2.84,
     "date": "2026-12-17"
    }
   },
@@ -15112,8 +15112,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 10.05,
-    "chgPct": -6.51,
+    "price": 9.98,
+    "chgPct": -7.16,
     "date": "2026-12-17"
    }
   },
@@ -15144,8 +15144,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 10.45,
-    "chgPct": -0.48,
+    "price": 10.5,
+    "chgPct": 0.0,
     "date": "2026-12-17"
    }
   },
@@ -15176,8 +15176,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 27.1,
-    "chgPct": 0.0,
+    "price": 26.9,
+    "chgPct": -0.74,
     "date": "2026-12-17"
    }
   },
@@ -15368,8 +15368,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 7.14,
-    "chgPct": 0.28,
+    "price": 7.12,
+    "chgPct": 0.0,
     "date": "2026-12-17"
    }
   },
@@ -15500,8 +15500,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 0.77,
-    "chgPct": -1.28,
+    "price": 0.78,
+    "chgPct": 0.0,
     "date": "2026-12-17"
    }
   },
@@ -15532,8 +15532,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 1.37,
-    "chgPct": -1.44,
+    "price": 1.36,
+    "chgPct": -2.16,
     "date": "2026-12-17"
    }
   },
@@ -15660,9 +15660,9 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 0.03,
-    "chgPct": 0.0,
-    "date": "2026-12-15"
+    "price": 0.02,
+    "chgPct": -33.33,
+    "date": "2026-12-17"
    }
   },
   {
@@ -15724,8 +15724,8 @@
    "confirmed": true,
    "newTags": [],
    "live": {
-    "price": 9.9,
-    "chgPct": -2.94,
+    "price": 9.86,
+    "chgPct": -3.33,
     "date": "2026-12-17"
    }
   },
@@ -16042,8 +16042,8 @@
    "confirmed": true,
    "newTags": [],
    "live": {
-    "price": 9.94,
-    "chgPct": 0.4,
+    "price": 9.9,
+    "chgPct": 0.0,
     "date": "2026-12-17"
    }
   },
@@ -16078,8 +16078,8 @@
     "accum"
    ],
    "live": {
-    "price": 13.7,
-    "chgPct": -1.44,
+    "price": 13.75,
+    "chgPct": -1.08,
     "date": "2026-12-17"
    }
   },
@@ -16302,8 +16302,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 1.01,
-    "chgPct": -0.98,
+    "price": 1.0,
+    "chgPct": -1.96,
     "date": "2026-12-17"
    }
   },
@@ -16430,8 +16430,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 0.31,
-    "chgPct": -3.12,
+    "price": 0.32,
+    "chgPct": 0.0,
     "date": "2026-12-17"
    }
   },
@@ -16462,8 +16462,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 8.48,
-    "chgPct": 0.47,
+    "price": 8.46,
+    "chgPct": 0.24,
     "date": "2026-12-17"
    }
   },
@@ -16494,8 +16494,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 0.79,
-    "chgPct": -1.25,
+    "price": 0.78,
+    "chgPct": -2.5,
     "date": "2026-12-17"
    }
   },
@@ -16590,8 +16590,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 0.83,
-    "chgPct": -1.19,
+    "price": 0.84,
+    "chgPct": 0.0,
     "date": "2026-12-17"
    }
   },
@@ -16654,8 +16654,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 8.8,
-    "chgPct": -1.12,
+    "price": 8.82,
+    "chgPct": -0.9,
     "date": "2026-12-17"
    }
   },
@@ -16746,8 +16746,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 0.9,
-    "chgPct": 1.12,
+    "price": 0.89,
+    "chgPct": 0.0,
     "date": "2026-12-17"
    }
   },
@@ -16842,8 +16842,8 @@
    "confirmed": true,
    "newTags": [],
    "live": {
-    "price": 6.24,
-    "chgPct": -1.89,
+    "price": 6.22,
+    "chgPct": -2.2,
     "date": "2026-12-17"
    }
   },
@@ -16906,8 +16906,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 2.94,
-    "chgPct": 2.08,
+    "price": 2.92,
+    "chgPct": 1.39,
     "date": "2026-12-17"
    }
   },
@@ -16966,8 +16966,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 6.74,
-    "chgPct": 0.3,
+    "price": 6.76,
+    "chgPct": 0.6,
     "date": "2026-12-17"
    }
   },
@@ -17150,8 +17150,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 0.12,
-    "chgPct": -7.69,
+    "price": 0.13,
+    "chgPct": 0.0,
     "date": "2026-12-17"
    }
   },
@@ -17182,8 +17182,8 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 15.0,
-    "chgPct": 1.01,
+    "price": 14.7,
+    "chgPct": -1.01,
     "date": "2026-12-17"
    }
   },
@@ -17246,11 +17246,11 @@
    "confirmed": false,
    "newTags": [],
    "live": {
-    "price": 0.76,
-    "chgPct": -1.3,
+    "price": 0.77,
+    "chgPct": 0.0,
     "date": "2026-12-17"
    }
   }
  ],
- "live_at": "17/12/2569 14:45"
+ "live_at": "17/12/2569 15:26"
 }
