@@ -75,3 +75,6 @@ symbol,instrument_id,security_type,sector,valid_from,valid_to,observed_at,source
 - GitHub authenticated profile is `nopakun01-afk`, the repository owner; admin/write permissions confirmed. Main was still `4b4b5d708424465fb79a2e3a46225ef5e9bc5b26`; GitHub accepted the exact prepared source tree `1ae28c217addc5a94fc9befc4226b887bfc2727b`. Earlier connector refusal is historical, not a pending login task.
 - Reran 22 local Quant Lab unit tests: PASS; source audit: 3,044 observations, backtest_ready=false. Existing full regression/smoke suite previously could not be run locally; see GitHub PR checks for CI evidence. No production scanner/workflow/LINE run for this research-only change.
 - When this document is visible on main, Phase 2A–2B source integration is complete (do not reapply the old patch), but there is no deployed/new live signal or validated Edge. Next: historical data acquisition and validation gate; six months minimum.
+
+## Checkpoint — 17 ธ.ค. 2569
+Phase 2A–2B source-only merge สำเร็จบน main (`4a6bff1`, [PR #3](https://github.com/nopakun01-afk/ledger-obscura/pull/3)); 22 unit tests และ GitHub Tests workflow (run 49978181230) ผ่าน. Backtest ยังไม่พร้อม. เจ้าของให้พัก Phase 2C.1 ไว้ก่อน; แผนและเกณฑ์เริ่มงานต่ออยู่ใน `QUANT_PHASE2C.md`. ไม่เริ่มงานหรือเก็บข้อมูลใหม่ด้วย Phase 2C จนกว่าเจ้าของสั่ง; scanner เดิมทำงานตามปกติ.

@@ -82,3 +82,6 @@ Local integration 17 ธ.ค. 2569: verified base main `4b4b5d7`, patch applied 
 
 ### Integration update — 17 ธ.ค. 2569
 เจ้าของเชื่อมบัญชี GitHub `nopakun01-afk` ใหม่: ตรวจ admin/write ผ่านและ GitHub ยอมรับ exact Phase 2A–2B source tree แล้ว (แก้ข้อจำกัด connector ครั้งก่อน). หากข้อความนี้อยู่ใน `main` แสดงว่างาน source-only ถูกนำเข้า repo แล้ว; **ไม่ต้อง apply patch เก่าซ้ำ**. ยังไม่เปิด Quant Lab บน production หรือรับรอง backtest. ดูผลทดสอบและขั้นต่อไปใน QUANT_PHASE2A.md / QUANT_PHASE2B.md และ GitHub PR checks.
+
+## Quant Lab checkpoint — 17 ธ.ค. 2569
+Phase 2A–2B รวมเข้า main แล้ว (`4a6bff1`, PR #3; 22 Quant Lab unit tests และ GitHub Tests workflow ผ่าน). **Phase 2C.1 ยังไม่เริ่ม — เจ้าของขอพักงานจนกว่าจะสั่งต่อ**. เมื่อได้รับคำสั่งให้ทำ `Phase 2C.1 ต่อ` อ่าน `QUANT_PHASE2C.md` แล้วทำเฉพาะการพิสูจน์แหล่งข้อมูลและ pilot ขนาดเล็ก ไม่ backfill ทั้งตลาด/ไม่เปลี่ยนระบบจริง; ใช้เฉพาะแหล่งที่ไม่เสียเงินและได้รับอนุญาต ไม่ขอให้เจ้าของล็อกอินหรือเปลี่ยนรหัสซ้ำ. ทุกการพัฒนาอัปเดตเอกสารตามกฎเดิม.
