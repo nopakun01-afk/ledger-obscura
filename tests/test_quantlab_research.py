@@ -13,5 +13,5 @@ def test_quantlab_research_suite():
     )
     stream = io.StringIO()
     result = unittest.TextTestRunner(stream=stream, verbosity=2).run(suite)
-    assert result.testsRun >= 35
+    assert result.testsRun >= 48
     assert result.wasSuccessful(), stream.getvalue()
