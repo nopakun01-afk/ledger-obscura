@@ -129,3 +129,36 @@ Next: manual pilot 3 report dates แล้วตรวจ headers/units/source 
 - OHLCV public historical page for PTT has real values on all 3 dates; captured only three visible rows as private web observation (not official Excel export; date_evidence=`web_row_observed`, checksum of inspection snapshot, actual time 17 ธ.ค. 16:41 BKK). Exact symbol/date PTT candidate joins 3/3 with full flow/short fields, but all late retrieval; no eligible original-vintage next-open backtest and price observation does not pass export/header evidence contract. Verified readback 3 price rows; Capture_Log 9 entries total.
 - Data gate remains **NOT PASSED**. NVDR historical gap is now concrete: public UI ~one month, not enough for 6 months. Need seek authorized historical source for remaining months or accumulate verified forward vintages now. Short/SI revision risk, full OHLCV/benchmark universe/corporate actions/calendar still require validation. User-selected Sheets staging is working but no automated data refresh, Sheets-to-warehouse adapter, schedule or production changes.
 - Next recommended scope: implement isolated SET XLSX parse adapter and private Sheets-to-warehouse import requiring original checksum/observed_at/date evidence; continue verified forward capture and explore authorized longer NVDR history. Only aggregate metadata committed. No production tests rerun (L0 docs only); prior 35 research unit tests and regression/smoke green as noted above.
+
+
+## Phase 2C.3 — SET Export Adapter & Private Sheets Bridge (17 ธ.ค. 2569 · ChatGPT/Codex)
+**L2 isolated research preparation; source-only, ไม่เปลี่ยน production.** Owner สั่งทำต่อจาก actual 3-date pilot. ไม่มี automated SET/API acquisition, ไม่สร้าง service account, ไม่แชร์ Google Sheet, ไม่ลง schedule, ไม่แตะ scanner/LINE/formula/config/workflow/web/production data. สิทธิ์ automate/redistribution ยังต้องพิสูจน์.
+
+### Implementation
+- `quantlab/set_export.py`: read-only bounded ZIP/OOXML adapter สำหรับรูปแบบ NVDR/Short Sales XLSX ที่ตรวจใน pilot. ตรวจก่อนอ่าน: workbook/sheet/relationship, exact two-tier headers, symbol/duplicate, report date จาก As of หรือทั้ง trading/outstanding report headers, explicit units and percent formats, footer boundary, numeric/flow validity. อ่าน shared/inline strings และ XML ตัวเลขโดยไม่ repair decorative styles; ปฏิเสธ formula/invalid style or ambiguous layout; preserved blank vs measured zero. NVDR volume/share columns ไม่สับสน value/baht; Short/SI fraction % แปลงเป็น canonical percentage points.
+- `quantlab/sheets_bridge.py`: local snapshot JSON contract (read-only native Sheets connector values หรือ authorized export; no network credentials embedded). ระบุ schema_version=1, tabs NVDR/Short_SI/OHLCV/Capture_Log, header row 5/column B ตาม staging schema; capture_id จาก Sheet อ้าง Capture_Log. ตรวจ exact metadata, source URL, date, actual observed_at, original basename/hash, unique symbol/count/vintage และทุกตัวเลขกับ **ต้นฉบับ**. Comparisons tolerate tiny spreadsheet decimal serialization only; persisted values come from XLSX, not editable Sheet. Empty vs zero/duplicated/edited/missing data/unknown capture fail closed before writes. Price rows (รวม web observations) quarantine จนมี original price-export adapter.
+- Default bridge check = read-only; `--apply --attest-rights` ต้องยืนยัน private use/retention แยกจาก editable Sheet cell. เก็บ original bytes + canonical Phase 2A import + Phase 2C2 SHA-256 manifest ใน `quantlab_work` เท่านั้น; capture idempotent, actual retrieval timestamps normalized to UTC. Optional `--build-warehouse` rebuilds existing Phase 2B private SQLite; original first publication not certified. Canonical imports label export_attested หลังตรวจ explicit date header; do not promote late observed_at to original historical vintage.
+- `quantlab/tests/test_set_bridge.py`: 13 synthetic tests; includes malformed decorative style fixture, two-tier layout, percentages, dates, missing zero, identity/duplicate/formula, hash/path/Sheet mutation, no-write without rights, quarantine, idempotent/warehouse build. Research CI wrapper minimum now 48 tests (35 prior + 13 new); no changed workflow.
+
+### Actual validation
+Read native private Sheet (owner-only permission verified again) via connector; scoped rows B5 onward snapshot kept in private local `quantlab_work` only. Reconciled to 6 original XLSX files already downloaded in previous pilot. Dry-run matched all 2,137 rows (1,429 NVDR + 708 short); no Sheet/original mismatch, 3 PTT web-only price rows quarantined. Applied only previously obtained private research pilot to isolated local warehouse; 2,137 observations, 6 verified capture manifests, no input/manifest errors. Repeat apply + build: still 2,137 observations and 6 manifests (idempotent). `backtest_ready=false`, 0 three-source complete keys, missing verified calendar/decision cutoffs, price export and benchmark. Source rows observed 17 Dec later than relevant next entry; no claim of point-in-time edge. No raw market records, workbook IDs, local DB/exports/snapshot or secrets committed. Local research suite **48 PASS** using short Windows TEMP path (long sandbox TEMP path hit Windows path limit; no production code modified for this).
+
+### Usage (private local checkout, no direct Google authentication integration)
+A trusted connector/export step reads native Sheet values for each tab starting at B5, keeps the header as first row, converts to JSON:
+```json
+{"schema_version":1,"tabs":{"NVDR":[["...exact headers..."]],"Short_SI":[["..."]],"OHLCV":[["..."]],"Capture_Log":[["..."]]}}
+```
+Placeholder only: actual headers must match staging schema exactly; save snapshot in private `quantlab_work`, do not include Sheet ID or credentials in source files. The corresponding original authorized files must be present in a private directory.
+
+```sh
+python -m quantlab.set_export authorized.xlsx --kind nvdr --report-date 2026-11-16 --observed-at 2026-12-17T16:33:55+07:00
+python -m quantlab.sheets_bridge quantlab_work/sheet_snapshot.json --originals-dir /path/to/private/originals
+# Only after checking right to retain/use the data privately:
+python -m quantlab.sheets_bridge quantlab_work/sheet_snapshot.json --originals-dir /path/to/private/originals --apply --attest-rights --build-warehouse
+python -m quantlab.forward readiness --as-of "<actual timezone-aware cutoff>"
+python -m unittest discover -s quantlab/tests -v
+```
+These are shell command examples; observed_at must match actual retrieval, not the example unless that is the actual report capture.
+
+### Next milestone (proposed Phase 2C.4)
+Continue licensed forward collection and backfill in parallel: public NVDR UI earlier pilot approx one month only; confirm longer authorized historical source and explicit rights for automation; no bypass of public date selector. Design private ingestion schedule only with authorized source and durable private archive/credentials. Add authorized full-market OHLCV export/benchmark adapter/master/CA/calendar; collect actual PIT vintages/coverage and validate minimum 6 months before real event study. No new signals before PROTOCOL.md.
