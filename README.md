@@ -256,4 +256,6 @@ Secrets ใน GitHub: `LINE_CHANNEL_TOKEN`, `LINE_TARGET_ID` (กลุ่ม�
 
 | 17 ธ.ค. 2569 | ChatGPT/Codex | Phase 2C.2 L2 research preparation: private manual forward capture + checksum manifests + exact-date readiness / optional next-session decision cutoff · source-only, ไม่เปิด automated acquisition · 13 synthetic unit tests + 22 เดิม PASS (35 underlying unit tests; 10 pytest checks PASS, run 50018117996; merge `78f2962`, PR #4) · backtest_ready=false · `quantlab/forward.py`, `quantlab/tests/test_forward.py`, `tests/test_quantlab_research.py`, docs · ไม่แก้ Scanner/LINE/formula/production/workflow |
 
+| 17 ธ.ค. 2569 | ChatGPT/Codex | L0: สร้าง private Google Sheets staging (8 tabs, owner-only verified, header/formula readback) เพื่อเดิน Backfill/Forward Collection คู่ขนาน · input tabs ว่าง, ยังไม่ auto-fetch/import market rows หรือ certify backtest · schema/next steps ใน QUANT_PHASE2C.md; ไม่มี Sheet ID/credential ใน repo · ไม่แก้ production |
+
 เอกสารส่งต่องาน Quant Lab: [QUANT_PHASE2A.md](QUANT_PHASE2A.md) · [QUANT_PHASE2B.md](QUANT_PHASE2B.md) · [QUANT_PHASE2C.md](QUANT_PHASE2C.md)

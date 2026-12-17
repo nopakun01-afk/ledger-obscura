@@ -92,3 +92,22 @@ python -m unittest discover -s quantlab/tests -v
 
 ### Integration verified — 17 ธ.ค. 2569
 Phase 2C.2 source-only merge เข้า `main` แล้วที่ `78f296211db58e0157dfca072d342a83fc9ffacd` ([PR #4](https://github.com/nopakun01-afk/ledger-obscura/pull/4)). [GitHub Tests run 50018117996](https://github.com/nopakun01-afk/ledger-obscura/actions/runs/50018117996) PASS: 10 pytest checks (research wrapper รวม 35 Phase 2A/2B/2C unit tests: 22 เดิม + 13 ใหม่; 3 regression รวม LINE text; 6 web smoke). ตรวจว่า main มี source ตรงกับ commit ที่ทดสอบแล้ว. ไม่ได้รัน production scanner/ส่ง LINE หรือนำ market inputs ใหม่เข้าระบบ. Phase 2C.2 implementation = COMPLETE (source-only); data acquisition gate = NOT PASSED. Next: authorized 3-date pilot และ private inputs ตามรายการด้านบนก่อน schedule/event study.
+
+
+## Phase 2C.2 follow-up — Google Sheets private staging (17 ธ.ค. 2569)
+เจ้าของเลือกเดิน Backfill และ Forward Collection คู่ขนาน โดยใช้ private Google Sheets เป็น staging/control layer ก่อนเข้า Quant Lab. สร้าง native spreadsheet ใน My Drive/ChatGPT แล้ว ตรวจสิทธิ์ owner-only (ไม่แชร์ public) และ readback 8 tabs / header / summary formula จาก Google Sheets connector สำเร็จ. ไม่บันทึก private Sheet ID/URL หรือ credentials ใน public repository.
+
+| Tab | Header (row 5 unless Overview) / purpose |
+|---|---|
+| Overview | สรุป metadata จาก snapshot ที่ตรวจแล้ว (3,044 observations, 0 validated complete keys); source links/plan. ไม่ใช่ข้อมูลราคาหุ้นจริงที่นำเข้าใหม่ |
+| NVDR | trade_date, symbol, observed_at, capture_id, date_evidence, track, buy_shares, sell_shares, total_shares, net_shares, nvdr_pct |
+| Short_SI | trade_date, symbol, observed_at, capture_id, date_evidence, track, short_shares, outstanding_shares, optional split/value/pct fields |
+| OHLCV | trade_date, symbol, observed_at, capture_id, date_evidence, track, open, high, low, close, volume, adjusted_close |
+| Benchmark | trade_date, benchmark_id, observed_at, capture_id, date_evidence, track, OHLC/index_type |
+| Calendar | trade_date, next_session, decision_cutoff, observed_at, source_url, date_evidence |
+| Instrument | symbol, instrument_id, security_type, sector, valid_from, valid_to, observed_at, source_url |
+| Capture_Log | capture_id, kind, report_date, observed_at, source_url, original_file, original_sha256, row_count, date_evidence, track, rights_attested, status |
+
+Raw input tabs intentionally empty; ไม่ได้ import market rows, ไม่เปิด auto download หรือ schedule. Data from SET public page: NVDR date selector + Excel Export; Short/SI public page ระบุย้อนหลัง 6 เดือน + Excel Export. ตรวจเงื่อนไข [SET Terms §1.3](https://www.set.or.th/th/terms-and-conditions): การใช้ส่วนตัวและการเผยแพร่ต่อเป็นคนละขอบเขต; ต้องยืนยันสิทธิ์ automated retrieval/storage และ publication ก่อนใช้งานจริง. ไม่ใช้ public share link เป็น data API; หากต้อง automation ให้ใช้ private read-only Sheets API/authorized service identity โดยไม่ commit credentials และเฉพาะ source ที่มีสิทธิ์. ใช้ capture_id อ้างกลับไป Capture_Log และไฟล์เดิมที่ checksum ตรง; Google Sheet ที่แก้ไขได้ไม่ทดแทน immutable archive. Join ด้วย trade_date + symbol/instrument ID + observed_at as-of, ไม่ใช้ row order. 
+
+Next: manual pilot 3 report dates แล้วตรวจ headers/units/source date/checksum/rights; preserve original exports privately, stage via forward capture CLI and populate Sheet with matching capture manifest + actual observations. Forward collection ในทางเดียวกัน append vintages ไม่ overwrite; เมื่อทดสอบและสิทธิ์ผ่าน ค่อยทำ isolated Sheets-to-warehouse importer และ schedule (ไม่แตะ production). Google Sheet เป็น staging ไม่ใช่ proof of data access/backtest-ready. L0 documentation only + private Sheet creation; no production changes.
