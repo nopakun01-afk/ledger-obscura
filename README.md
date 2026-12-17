@@ -262,4 +262,6 @@ Secrets ใน GitHub: `LINE_CHANNEL_TOKEN`, `LINE_TARGET_ID` (กลุ่ม�
 
 | 17 ธ.ค. 2569 | ChatGPT/Codex | Phase 2C.3 L2 research: read-only SET OOXML adapter + private Sheet-to-original bridge · actual 2,137 matched flow observations/6 manifests private SQLite, repeat idempotent, 3 PTT web price rows quarantined · 48 local research tests PASS, 10 pytest checks PASS in GitHub run 50025627006; PR #5 merge `ff8f0e2` · backtest_ready=false · `quantlab/set_export.py`, `quantlab/sheets_bridge.py`, research tests/docs · no network/schedule/production data/Scanner/LINE/formulas/workflow/web changes |
 
+| 17 ธ.ค. 2569 | ChatGPT/Codex | L0 checkpoint: Phase 2C.3 COMPLETE (PR #5 / 48 research tests + 10 pytest checks PASS / 2,137 private observations) · Phase 2C.4 PAUSED/NOT STARTED ตามคำสั่งเจ้าของ กลับมาต่อ 18 ธ.ค. · resume checklist ใน QUANT_PHASE2C.md · data gate NOT PASSED; ไม่เปลี่ยน production/เปิด schedule |
+
 เอกสารส่งต่องาน Quant Lab: [QUANT_PHASE2A.md](QUANT_PHASE2A.md) · [QUANT_PHASE2B.md](QUANT_PHASE2B.md) · [QUANT_PHASE2C.md](QUANT_PHASE2C.md)

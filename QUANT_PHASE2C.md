@@ -165,3 +165,13 @@ Continue licensed forward collection and backfill in parallel: public NVDR UI ea
 
 ### Integration verified — 17 ธ.ค. 2569
 Phase 2C.3 source-only merge เข้า main สำเร็จที่ `ff8f0e2179e6a991a0801feabc2599bff4e1efed` ([PR #5](https://github.com/nopakun01-afk/ledger-obscura/pull/5)). [GitHub Tests run 50025627006](https://github.com/nopakun01-afk/ledger-obscura/actions/runs/50025627006) PASS: 10 pytest checks including underlying research suite 48 unit cases (35 + 13), 3 regression including LINE text and 6 web smoke. Main source checked byte-equivalent to tested code. Local actual 2,137 original-matched private warehouse records / 6 verified captures, repeat idempotent; 3 price web observations quarantined. Phase 2C.3 implementation COMPLETE (offline connection tested), automated acquisition and backtest gate NOT PASSED. Next Phase 2C.4 as described; no production scanner run or LINE messages.
+
+## Checkpoint — PAUSED (17 ธ.ค. 2569)
+เจ้าของขอพักงานไว้และจะกลับมาทำต่อวันศุกร์ 18 ธ.ค. 2569; **Phase 2C.4 = PAUSED / NOT STARTED** จนกว่าจะได้รับคำสั่งต่อ. Phase 2C.3 = COMPLETE, merged main `ff8f0e2`, PR #5, 48 research unit tests + 10 pytest checks PASS. Private Sheet → original verified → SQLite pilot: 2,137 observations, 6 manifests, idempotent, 3 PTT web price samples quarantined. Data gate NOT PASSED; public NVDR UI ย้อน ~1 เดือนตาม pilot. No automated acquisition or schedule activated, no new data purchased, no scanner/LINE/website change.
+
+### Resume checklist — Phase 2C.4
+1. อ่าน AGENTS.md, PROTOCOL.md และ checkpoint นี้; ตรวจ main ล่าสุด ไม่ apply Phase 2C.3 ซ้ำ.
+2. เดิน Backfill และ Forward Collection คู่ขนาน: พิสูจน์ช่องทางที่อนุญาตให้ดึง/เก็บ NVDR ยาวกว่า ~1 เดือน; Short/SI หน้าเว็บมีช่วงย้อนหลัง 6 เดือนแต่ต้องเก็บ revision/vintage. ไม่จ่ายเงิน, ไม่ใช้ public share link, ไม่ฝ่าขอบเขต date picker, ไม่ถาม password/token ใน chat.
+3. วาง private forward capture และ schedule เมื่อสิทธิ์แหล่งข้อมูลและ private storage ชัดเจน; archive original + report date + actual observed_at + checksum; แยก from production scanner. ทดสอบ small authorized sample ก่อน bulk.
+4. เพิ่ม authorized OHLCV/benchmark, instrument master/corporate actions, calendar/cutoffs; ตรวจ point-in-time coverage ≥6 เดือนตาม PROTOCOL.md. ไม่สรุป Edge/ผล backtest จนผ่าน data gate.
+5. อัปเดต README/AGENTS/Phase MD และทดสอบก่อน merge ทุกครั้ง. เอกสารรอบพักเท่านั้น (L0; ไม่ได้รัน test ใหม่เพราะไม่มี code change).
