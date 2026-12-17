@@ -132,3 +132,23 @@ def test_web_formula_matches_python(site):
         browser.close()
     diffs = [f"{k}: python={py[k]} web={js.get(k)}" for k in py if py[k] != js.get(k)]
     assert not diffs, f"{len(diffs)} stocks differ, first 20:\n" + "\n".join(diffs[:20])
+
+
+def test_dashboard_text_size_preference(site):
+    """The reader can enlarge text, return to compact and persist a local preference."""
+    with playwright.sync_playwright() as p:
+        browser, page, errors = _open(p, site + "/")
+        assert page.locator("#textSizeSelect").input_value() == "comfortable"
+        size = lambda: page.locator("#searchInput").evaluate("e => parseFloat(getComputedStyle(e).fontSize)")
+        medium = size()
+        page.locator("#textSizeSelect").select_option("large")
+        assert size() > medium
+        assert page.evaluate("localStorage.getItem('lo_text_size')") == "large"
+        page.reload()
+        page.wait_for_function("() => typeof state !== 'undefined' && state.stocks.length > 0", timeout=15000)
+        assert page.locator("#textSizeSelect").input_value() == "large"
+        assert size() > medium
+        page.locator("#textSizeSelect").select_option("compact")
+        assert size() < medium
+        assert not errors, errors
+        browser.close()
