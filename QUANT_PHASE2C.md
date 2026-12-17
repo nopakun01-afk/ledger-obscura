@@ -89,3 +89,6 @@ python -m unittest discover -s quantlab/tests -v
 ### สถานะและ next
 - Source-only implementation; ไม่ได้เริ่มเก็บ live market data หรือเผยแพร่ backtest. ไม่มีการเปลี่ยน production.
 - ขั้นถัดไป: พิสูจน์สิทธิ์/ตัวอย่าง export 3 sessions จริงและรัน private capture/readiness ขนาดเล็ก พร้อม calendar/cutoffs/master/benchmark ที่ได้รับอนุญาต; ยังไม่ดึงทั้งตลาดหรือตั้ง schedule. เมื่อผ่าน feasibility จึงออกแบบ private forward collection แบบอัตโนมัติ (ต้องมีช่องทางและสิทธิ์) และครบ 6 เดือนก่อน event-study ตาม PROTOCOL.md.
+
+### Integration verified — 17 ธ.ค. 2569
+Phase 2C.2 source-only merge เข้า `main` แล้วที่ `78f296211db58e0157dfca072d342a83fc9ffacd` ([PR #4](https://github.com/nopakun01-afk/ledger-obscura/pull/4)). [GitHub Tests run 50018117996](https://github.com/nopakun01-afk/ledger-obscura/actions/runs/50018117996) PASS: 10 pytest checks (research wrapper รวม 35 Phase 2A/2B/2C unit tests: 22 เดิม + 13 ใหม่; 3 regression รวม LINE text; 6 web smoke). ตรวจว่า main มี source ตรงกับ commit ที่ทดสอบแล้ว. ไม่ได้รัน production scanner/ส่ง LINE หรือนำ market inputs ใหม่เข้าระบบ. Phase 2C.2 implementation = COMPLETE (source-only); data acquisition gate = NOT PASSED. Next: authorized 3-date pilot และ private inputs ตามรายการด้านบนก่อน schedule/event study.

@@ -91,3 +91,5 @@ Phase 2A–2B รวมเข้า main แล้ว (`4a6bff1`, PR #3; 22 Quan
 
 ## Quant Lab Phase 2C.2 — 17 ธ.ค. 2569
 เริ่ม private forward-capture/readiness CLI source-only (`quantlab/forward.py`) + tests และเชื่อม research unit suite เข้า CI เดิมผ่าน test wrapper. อ่าน QUANT_PHASE2C.md ส่วน Phase 2C.2. Capture เฉพาะไฟล์ authorized ที่ attest วันที่/สิทธิ์ โดยเก็บ private checksummed original/import/manifest และ actual observed_at; readiness exact-date/no-lookahead candidate diagnostics, ไม่รับรอง Backtest. ไม่เปิด network, schedule, workflow/Scanner/LINE/formula/website/production changes; `backtest_ready=false`. ยังต้องพิสูจน์ 3-date exports, calendar/cutoffs, universe/CA/benchmark และ 6 เดือนก่อน event study; ห้าม commit private data.
+
+Phase 2C.2 merged verified: `78f2962`, PR #4, GitHub Tests run 50018117996 passed (10 pytest checks including all 35 research unit tests). Implementation complete/source-only; no acquisition activated and gate remains NOT PASSED. ไม่ apply ซ้ำ; ขั้นถัดไป authorized pilot + data acquisition gate.
