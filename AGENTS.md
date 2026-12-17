@@ -70,3 +70,15 @@ Ledger Obscura: สแกนหุ้น SET จากข้อมูล NVDR + 
 
 ## ส่งต่องาน (Handoff)
 เมื่อทำงานเสร็จ ให้เพิ่มบรรทัดใน `README.md` หัวข้อ "บันทึกการเปลี่ยนแปลง" ว่า วันที่ · ใคร (Claude/ChatGPT/Codex) · แก้อะไร · ไฟล์ไหน
+
+## Quant Lab handoff (17 ธ.ค. 2569)
+อ่าน `QUANT_PHASE2A.md` ก่อนทำ Quant/Backfill. งานวิจัยอยู่ใน `quantlab/`; outputs และ licensed exports อยู่ใน `quantlab_work/` (gitignored). ห้ามโยนข้อมูลวิจัยเข้า production history หรือ LINE. Phase 2A ยังไม่ได้รับรองข้อมูลย้อนหลัง 6 เดือน; ห้ามเรียก signal ว่า Edge จนผ่าน PROTOCOL.md.
+ทุกครั้งที่พัฒนา ให้เพิ่มบันทึกใน README ข้อ 12 และอัปเดต Markdown ของ Phase ที่เกี่ยวข้อง: วันที่, Agent, scope, files, tests/results, blockers และ next step; ระบุชัดเจนหากยังไม่ merge/deploy.
+
+## Quant Lab Phase 2B (17 ธ.ค. 2569)
+อ่าน `QUANT_PHASE2B.md` ก่อนทำ Warehouse/Backtesting. `quantlab/warehouse.py` สร้าง private SQLite prototype + as-of panel, ห้ามนำค่าจาก future vintage, folder-only date หรือ legacy price ที่ไม่มี observed_at ไปใช้เป็นสัญญาณ. Archive raw verified inputs ใน `quantlab_work/archive/` เท่านั้น; อย่า commit/เปิดเผย archive, exports, DB. ไม่มีผล backtest พร้อมใช้จน Phase 2A data gate ครบและผ่าน PROTOCOL.md. สิทธิ์ Repo Write สำหรับ numfcx ได้รับการยืนยัน 17 ธ.ค. 2569 แต่ ChatGPT GitHub Integration ตอบ 403 ต่อการสร้าง tree/branch; ยังไม่ merge ให้ใช้ Desktop Codex local Git checkout ที่ authenticated. โค้ดวิจัย source-only ไม่เปิดใช้งาน production. ตรวจ main ล่าสุดก่อน apply patch ซ้ำ.
+
+Local integration 17 ธ.ค. 2569: verified base main `4b4b5d7`, patch applied + 22 unit tests / 3 offline golden assertions PASS. ดูรายละเอียดและข้อจำกัดใน QUANT_PHASE2B.md. ถ้าอยู่ใน main แล้วห้าม apply ซ้ำ; ถ้ายังไม่อยู่ให้ใช้ Git checkout ที่ authenticated และตรวจ fast-forward ก่อน push. ห้ามใช้ credential/token ใน chat หรือปิด certificate verification. อัปเดต README/Phase Markdown ทุกครั้ง.
+
+### Integration update — 17 ธ.ค. 2569
+เจ้าของเชื่อมบัญชี GitHub `nopakun01-afk` ใหม่: ตรวจ admin/write ผ่านและ GitHub ยอมรับ exact Phase 2A–2B source tree แล้ว (แก้ข้อจำกัด connector ครั้งก่อน). หากข้อความนี้อยู่ใน `main` แสดงว่างาน source-only ถูกนำเข้า repo แล้ว; **ไม่ต้อง apply patch เก่าซ้ำ**. ยังไม่เปิด Quant Lab บน production หรือรับรอง backtest. ดูผลทดสอบและขั้นต่อไปใน QUANT_PHASE2A.md / QUANT_PHASE2B.md และ GitHub PR checks.
