@@ -62,3 +62,30 @@ Audit จริง: 3,044 observations จาก 7 raw/history files; 1,082 symb
 - **Phase 2C.1 = source feasibility/pilot initial research done, acquisition gate BLOCKED / not passed** (ไม่ใช่ PAUSED และไม่ใช่ backtest complete). ขอบเขต pilot ถูกจำกัดตามสิทธิ์/ข้อมูลและต้นทุน; ต้องทำ manual authorized 3-date exports ต่อเมื่อแหล่งได้รับอนุญาตจริง. ค่า `backtest_ready=false` ยังคงเดิม.
 - **Phase 2C.2 (ข้อเสนอ next scope)**: เตรียม isolated private forward-capture/readiness CLI + validation tests (ไม่เชื่อม production, ไม่ตั้ง schedule, ไม่ auto-fetch SET โดยยังไม่มีสิทธิ์); ใช้ fixture และ existing authorized inputs ก่อน. เลือก export route ที่พิสูจน์แล้วและ run small manual pilot. ห้าม bulk backfill หรือ event-study ผลจริงจน data gate ผ่าน. งานเปลี่ยน scanner/LINE/workflow/formula ต้องดำเนินตาม PROTOCOL.md แยกต่างหาก.
 - ผลทดสอบรอบนี้: source/metadata inspection เท่านั้น, 7 files checked; 3 dry symbol-date intersections; ไม่มีการแก้โค้ดจึงไม่อ้างผล test ใหม่. เปลี่ยนเฉพาะ QUANT_PHASE2C.md, AGENTS.md, README.md; ไม่เปลี่ยนไฟล์สาธารณะ, production system หรือใช้บริการเสียเงิน.
+
+
+## Phase 2C.2 — Private Forward Capture & Readiness (17 ธ.ค. 2569 · ChatGPT/Codex)
+**L2 research preparation (source-only; ไม่เชื่อม production)**. เจ้าของอนุมัติเริ่ม Phase 2C.2 หลัง source discovery. Data acquisition gate ของ Phase 2C.1 ยังไม่ผ่าน. ไม่เปิด automated collection, ไม่ดึงข้อมูลจาก SET/Yahoo/API, ไม่สมัครบริการ, ไม่ลง schedule, ไม่ทำ event study และไม่เปลี่ยน Scanner/LINE/สูตร/web/production data/workflow.
+
+### สิ่งที่สร้าง
+- `quantlab/forward.py` CLI สองคำสั่ง: `capture` สำหรับไฟล์ CSV/XLSX ที่ผู้ใช้มีสิทธิ์เก็บ/ใช้เป็น private research (XLSX ใช้ optional openpyxl ตาม Phase 2A), `readiness` สำหรับวัด candidate coverage จาก existing staging/raw observations โดยไม่รับรอง readiness.
+- Capture ต้องระบุ report date, actual retrieval timestamp พร้อม timezone, source HTTPS landing URL (ไม่เก็บ query/credential), mapping ของ fields, attest date และ attest private rights. รองรับ date-column เพื่อเทียบวันที่ในทุกแถวกับ report-date; ถ้าไม่มี ต้องตรวจ header ด้วยตนเองก่อน attest. ปฏิเสธ future timestamp, report date หลัง retrieval, วันที่ใน row ไม่ตรง, duplicate/invalid fields. หนึ่ง export ต่อหนึ่ง session; ไม่เติม '-' เป็น 0.
+- เก็บ frozen original + canonical import ใน `quantlab_work/` เท่านั้น; SHA-256 original/import/manifest, actual timezone timestamp, source/mapping/attestation. Manifest เขียนท้ายสุด เป็น completion marker; เก็บ revision ด้วย retrieval timestamp ใหม่ ไม่ overwrite vintage เดิม; repeated identical capture idempotent. หากไฟล์ขาด/เสียหรือ manifest/hash ไม่ตรง diagnostic invalid และไม่สรุป completeness. ไม่ยืนยันเวลาประกาศครั้งแรกจาก retrieval timestamp.
+- Readiness joins exact date/symbol แยก latest as-retrieved ณ as-of และ latest ก่อน decision cutoff (strictly earlier; ไม่ใช้ revision ภายหลังหรือ fallback vintage เก่าเมื่ออันใหม่ขาด). ตรวจ NVDR buy/sell/total/net identity, short/SI shares, valid full OHLCV/positive volume; legacy close และ folder-only date ไม่ผ่าน. แสดง missing/core gaps ต่อ session รวม session ไม่มี records จาก calendar. Candidate symbol union ไม่ใช่ actual historical universe coverage. `backtest_ready=false` เสมอใน prototype.
+- Optional user-supplied `quantlab_work/calendar.csv` (exchange sessions) + `quantlab_work/forward/cutoffs.csv` (conservative deadline ก่อน next-session entry). ไม่มีการเดา weekday/open time; ต้องมี official source และ cutoff date ตรง session ถัดไปที่ปฏิทินระบุ. ไม่มี cutoff = ไม่อ้าง PIT timing. การ attest ไม่ใช่ independent verification.
+- `quantlab/tests/test_forward.py` 13 synthetic tests; `tests/test_quantlab_research.py` เชื่อม Phase 2A/2B/2C unit tests รวม 35 cases เข้า existing CI โดยไม่แก้ workflow. Tests ผ่านก่อน merge ตาม PR checks. Fixtures ไม่มีข้อมูลตลาดจริง.
+
+### วิธีใช้เมื่อมีไฟล์ที่อนุญาตให้เก็บ
+ตัวอย่าง command เท่านั้น (ชื่อ column/date/source ต้องตรวจตาม report จริง; example.invalid และวันเวลาในตัวอย่างไม่ใช่ข้อมูลจริง ห้ามนำไป attest):
+```sh
+python -m quantlab.forward capture authorized.csv --kind nvdr --source https://example.invalid/report --report-date 2026-06-01 --observed-at 2026-06-01T18:00:00+07:00 --field symbol=Symbol --field buy_shares=Buy --field sell_shares=Sell --field total_shares=Total --field net_shares=Net --attest-date --attest-rights
+python -m quantlab.forward readiness --as-of 2026-06-03T12:00:00+07:00 --write-report
+python -m quantlab.warehouse build
+python -m unittest discover -s quantlab/tests -v
+```
+สำหรับ short ต้องมี mapping symbol, short_shares, outstanding_shares; price ต้องมี symbol, open, high, low, close, volume. ใช้ `--date-column` เมื่อตารางมีวันที่; capture จะตรวจทุก row กับ report-date. ใช้ timestamp ณ การได้ไฟล์จริง แม้ย้อนหลังหลายเดือน; ไม่ backdate ให้ตรง session. ห้ามวาง private input ใน repo public หรือ Git history. Readiness ปกติพิมพ์ JSON ไม่เขียนอะไร; `--write-report` เขียน private `quantlab_work/forward/readiness.json`. สำหรับ Phase 2B ใช้ private warehouse build หลัง capture; no production scanner.
+`calendar.csv` header: `trade_date`; `cutoffs.csv` header: `trade_date,decision_cutoff,source_url`. ใส่ session dates จริงรวม next session; cutoff เป็น timezone-aware deadline ก่อน auction/entry จากหลักฐานที่ตรวจแล้ว. ไม่มี data rows ตัวอย่างเพื่อไม่ให้เผลอใช้เป็นจริง.
+
+### สถานะและ next
+- Source-only implementation; ไม่ได้เริ่มเก็บ live market data หรือเผยแพร่ backtest. ไม่มีการเปลี่ยน production.
+- ขั้นถัดไป: พิสูจน์สิทธิ์/ตัวอย่าง export 3 sessions จริงและรัน private capture/readiness ขนาดเล็ก พร้อม calendar/cutoffs/master/benchmark ที่ได้รับอนุญาต; ยังไม่ดึงทั้งตลาดหรือตั้ง schedule. เมื่อผ่าน feasibility จึงออกแบบ private forward collection แบบอัตโนมัติ (ต้องมีช่องทางและสิทธิ์) และครบ 6 เดือนก่อน event-study ตาม PROTOCOL.md.
