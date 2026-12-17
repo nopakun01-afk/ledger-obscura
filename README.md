@@ -252,4 +252,6 @@ Secrets ใน GitHub: `LINE_CHANNEL_TOKEN`, `LINE_TARGET_ID` (กลุ่ม�
 
 | 17 ธ.ค. 2569 | ChatGPT/Codex | Checkpoint L0: Phase 2A–2B merge เข้า main `4a6bff1` (PR #3; 22 unit tests และ GitHub Tests ผ่าน) · Phase 2C.1 ยังไม่เริ่มตามคำสั่งพักของเจ้าของ · บันทึกแผนทดสอบแหล่งข้อมูลย้อนหลังและการสะสมต่อเนื่องใน `QUANT_PHASE2C.md` · แก้ MD เท่านั้น ไม่เปลี่ยน scanner/สูตร/LINE/เว็บ/ข้อมูล |
 
+| 17 ธ.ค. 2569 | ChatGPT/Codex | L0 Phase 2C.1 resumed: official SET source discovery + initial read-only pilot; 7 files / 3 sessions / 3,044 observations / 0 validated complete keys, NVDR live page As of observed, raw header date gap, SI revision risk และข้อจำกัดสิทธิ์ · data gate NOT PASSED · แผน private forward capture/backfill; ยังไม่ซื้อ/ไม่ bulk/ไม่ backtest/schedule · QUANT_PHASE2C.md, AGENTS.md, README.md; ไม่แก้ production |
+
 เอกสารส่งต่องาน Quant Lab: [QUANT_PHASE2A.md](QUANT_PHASE2A.md) · [QUANT_PHASE2B.md](QUANT_PHASE2B.md) · [QUANT_PHASE2C.md](QUANT_PHASE2C.md)

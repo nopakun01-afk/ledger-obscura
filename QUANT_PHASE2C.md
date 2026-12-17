@@ -1,5 +1,5 @@
 # Quant Lab — Phase 2C.1: Data Acquisition Gate
-วันที่ 17 ธันวาคม 2569 · **สถานะ: PAUSED / NOT STARTED (เจ้าของขอพัก รอคำสั่ง)**
+วันที่ 17 ธันวาคม 2569 · **สถานะ: RESUMED — ทำ source discovery + pilot เบื้องต้นแล้ว; DATA GATE NOT PASSED (ยังไม่รับรอง Backtest)**
 
 ## Checkpoint
 Phase 2A–2B source-only รวมใน main แล้วที่ `4a6bff1` ([PR #3](https://github.com/nopakun01-afk/ledger-obscura/pull/3)). 22 local unit tests PASS; GitHub Tests workflow PASS (run 49978181230). ไม่มีการปรับ Scanner, สูตร, LINE, production data หรือหน้าเว็บ.
@@ -15,3 +15,50 @@ Audit จริง: 3,044 observations จาก 7 raw/history files; 1,082 symb
 
 ## ผลงาน checkpoint
 เอกสาร L0 เท่านั้น; ไม่ได้รันทดสอบใหม่หรือดึงข้อมูลใหม่ เพราะไม่มีการเปลี่ยนโค้ด. ระบบเดิมทำงานตามปกติ. 
+
+
+## Update — 17 ธ.ค. 2569 · ChatGPT/Codex · L0 (เอกสารการวิจัย)
+เจ้าของสั่งให้ดำเนิน Phase 2C.1 ต่อหลังพักงาน. ตรวจ GitHub main snapshot `4a0546e` และหน้าเว็บ/เอกสารทางการ SET. ยังไม่ซื้อข้อมูล ไม่ลงทะเบียน API ไม่ขอ credential ไม่ทำ bulk acquisition. ข้อมูลผลตรวจด้านล่างเป็น metadata/aggregate เท่านั้น ไม่บันทึกแถวข้อมูลตลาดใหม่ใน GitHub.
+
+### 1. Source feasibility matrix (ตรวจ 17 ธ.ค. 2569)
+
+| Required source | ช่องทาง / ช่วงเวลาที่แหล่งระบุ | สิ่งที่ยืนยันได้จริง | Gap / สิทธิ์ / ต้นทุน |
+|---|---|---|---|
+| NVDR Trading | [SET Trading by Stock](https://www.set.or.th/th/market/statistics/nvdr/trading-by-stock); [Historical catalogue](https://www.set.or.th/en/services/connectivity-and-data/data/data-request) ระบุบริการตั้งแต่ 2 ม.ค. 2003 | เปิดหน้าจริงผ่าน browser โดยไม่ login; มีตัวเลือกวันที่, Export Excel, รายงาน As of 15 Dec 2026, 477 รายการ. แยก volume/value; buy/sell/total/net และ % เทียบ underlying volume. | ยืนยัน access สำหรับหน้าวันตัวอย่าง ไม่ใช่การทดสอบ Excel หรือ archive 6 เดือน; วันเก่าสุดที่เปิดจากหน้า public ยังไม่ทราบ. สิทธิ์ automate / redistribute ยังไม่ยืนยัน. |
+| Short Sales | [SET Short Sales](https://www.set.or.th/en/market/statistics/short-sales/total-short-sales); catalogue ระบุบริการตั้งแต่ 27 ก.พ. 2004 | หน้า public ระบุย้อนหลัง 6 เดือนและ Export Excel; header ของ raw repo 14/15 ธ.ค. ระบุ trade date ชัด. แยก Local/NVDR/Total; shares, baht, % turnover. | ยังไม่ทดสอบ export 3 วัน/วันเก่าสุด และไม่รับรอง coverage ทั้งตลาด. ต้องตรวจ exclusion/eligible universe. |
+| Short Interest (Outstanding Short Positions) | หน้าเดียวกับ Short Sales; [SET Short/NVDR API specification V1.1](https://media.set.or.th/set/Documents/2024/Jul/14_1_SMART_Marketplace_Short_Sales_NVDR_Specification.pdf) | เป็นจำนวนหุ้นคงค้าง ไม่ใช่ปริมาณชอร์ตของวัน; API documentation ระบุผล daily และข้อมูล outstanding ย้อน 30 วันทำการ. | สมาชิกแก้ไขรายงานได้ตามการแจ้งซื้อคืน/เงื่อนไขอายุรายการ; historical retrieval ไม่ใช่ first publication. ต้องเก็บทุก vintage. API เป็น subscription ต้องใช้ key; ไม่ได้สมัคร. |
+| OHLCV | [PTT Historical Trading](https://www.set.or.th/en/market/product/stock/quote/PTT/historical-trading) ระบุ 6 เดือน; [EOD](https://www.set.or.th/en/services/connectivity-and-data/data/end-of-day) | หน้า public ระบุ Date, O/H/L/C, volume และ value; price เฉพาะ auto matching แต่ volume รวม trading methods. | Text retrieval ไม่ได้แถวจริง; ยังไม่ยืนยัน historical exports หรือทั้ง universe, adjusted prices/dividends/splits/delisted. Legacy history มีเพียง close ไม่ใช่ OHLCV. |
+| SET / sector benchmarks | [Historical catalogue](https://www.set.or.th/en/services/connectivity-and-data/data/data-request) ระบุ index/industry/sector statistics ตั้งแต่ 30 เม.ย. 1975 และ TRI ตั้งแต่ 2 ม.ค. 2002; [EOD](https://www.set.or.th/en/services/connectivity-and-data/data/end-of-day) | มี product/service official; เลือก price index หรือ total return index ให้สอดคล้องกับ return definition. | ยังไม่มี historical series ที่ validate แล้ว; ไม่อ้างว่าฟรี. ต้องมี next-session entry/exit และ benchmark dates ตรงกัน. |
+| Trading calendar | [SET holidays 2026](https://www.set.or.th/en/about/event-calendar/holiday?year=2026) | Official holiday list/การแก้ไข; 16 ธ.ค. 2026 เป็นวันหยุดเพิ่มเติมตามประกาศ 19 พ.ย. 2026. | ต้อง version calendar และจับคู่ session dates จริง; ยังไม่ได้สร้าง verified calendar.csv. ไม่ใช้ weekdays อย่างเดียว. |
+| Instrument master + corporate actions | [Reference data](https://www.set.or.th/app/online-data/reference-data?lang=en), historical catalogue | มี profile และ corporate action product; catalogue ระบุ corporate action ตั้งแต่ปี 1990. | ไม่ได้ subscription; ยังไม่มี effective-dated instrument master, sector history, delisting/rename/split/dividend data. Current list ไม่ใช่ historical universe. |
+
+**สิทธิ์และต้นทุน:** [SET Terms §1.3](https://www.set.or.th/en/terms-and-conditions) จำกัดการใช้งานทั่วไปเป็นส่วนตัว/ไม่เชิงพาณิชย์ และการเผยแพร่ต่อ/ส่งต่อข้อมูลต้องตรวจสิทธิ์และขออนุญาตเมื่อจำเป็น. ช่องทาง [Short/NVDR API](https://www.set.or.th/app/online-data/short-sales-nvdr) แยก internal use กับ redistribution และต้องติดต่อ SET เรื่องราคา; [Historical Data Request](https://www.set.or.th/en/services/connectivity-and-data/data/historical) เป็นบริการภายในแบบมีค่าใช้จ่าย (ตัวอย่างค่าบริการ EOD securities data USD 400 ต่อข้อมูล 1 ปี ไม่ใช่ราคา NVDR/Short bundle). ไม่ถือว่าปุ่ม Export อนุญาต bulk scrape/API หรือเผยแพร่ผ่าน Ledger Obscura/LINE. **ไม่ใช้บริการเสียเงินใน Phase นี้** และไม่ดึง records เพิ่มปริมาณมาก. สิทธิ์สำหรับ private research/forward storage และการเผยแพร่ผล aggregate ต้องประเมินแยกกันก่อนเปิดใช้งานใด ๆ.
+
+### 2. Pilot metadata: 3 sessions จาก snapshot จริง (read-only)
+ตรวจ 7 ไฟล์จาก GitHub ที่ pin ด้วย commit `4a0546e0db9c74d91da658bfe14ad94d1f8bf1a8` (ยืนยัน file SHAs ตรงกับ snapshot ที่อ่าน). จำนวน rows และ exact symbol intersection โดยไม่นับ missing เป็น 0; ไม่มีการเปลี่ยน evidence หรือไฟล์.
+
+| Trade date label | NVDR raw | Short/SI raw | legacy history stocks | ชื่อย่อตรงกัน NVDR ∩ Short ∩ legacy | ครบแบบ date+core+vintage |
+|---|---:|---:|---:|---:|---:|
+| 2026-12-11 | ไม่มีไฟล์ | ไม่มีไฟล์ | 536 | 0 | 0 |
+| 2026-12-14 | 475 | 237 | 539 | 173 | 0 |
+| 2026-12-15 | 477 | 237 | 543 | 171 | 0 |
+| รวม observations แยกชนิด | 952 | 474 | 1,618 | 344 candidate keys | 0 |
+
+- รวม 3,044 observations; ไม่รวม live page เป็น observations ใหม่. Intersection เป็นเพียง key ตาม folder/report label (ยังไม่ใช่ data gate).
+- 14 ธ.ค. raw ทั้งสองชุดถูกดึง 15 ธ.ค. 18:34:19 +07:00; 15 ธ.ค. ถูกดึง 17 ธ.ค. 15:26:16 +07:00. ทั้งสองหลังเวลาเปิด session ถัดไป (16 ธ.ค. วันหยุด). เป็น latest captured vintages; ไม่ใช้ย้อนเวลาในการเข้า position ที่ next open.
+- NVDR raw header เก็บเฉพาะ table/pagination ไม่เก็บ As of date; แม้ browser ครั้งนี้เห็น report date 15 ธ.ค. และ 477 รายการตรงกับ snapshot label ก็ **ห้ามยกระดับ raw เดิมย้อนหลัง** เป็น verified. Short headers ระบุทั้ง trading date และ outstanding date ตรง 14/15 ธ.ค.; ไม่พิสูจน์ว่า value ไม่ถูก revised.
+- Legacy history มี symbol, flow fields, close, tags แต่ไม่มี OHLCV เต็มและราคาไม่มี observed_at/date evidence ที่ Phase 2B ต้องการ. ไม่มี verified calendar/master/benchmark/corporate actions ใน repo.
+- [API specification](https://media.set.or.th/set/Documents/2024/Jul/14_1_SMART_Marketplace_Short_Sales_NVDR_Specification.pdf) กล่าวถึง availability 04:00 BKK วันถัดไปสำหรับสมาชิก; เวลานี้ **ไม่ใช่** หลักฐานว่า public website หรือ raw snapshot เผยแพร่ครั้งแรกเวลาเดียวกัน. actual observed_at ต้องบันทึกตามเวลาที่เก็บจริง.
+- สรุป pilot: ยืนยันหน้ารายงาน NVDR แบบ interactive 1 วัน, ตรวจ 3 session labels ใน repo, ตรวจ official service catalogue/terms/calendar. **ยังไม่ได้ download/parse Excel ตัวอย่างสามวันจริง**; access/retention/redistribution, 6-month earliest coverage และ benchmark/universe ยังไม่ผ่าน. ไม่สรุปว่าดึงย้อนหลังฟรีครบได้.
+
+### 3. Data acquisition decision — Backfill และ Forward Collection (แผน ยังไม่เปิด)
+| Track | Safe next step | Acceptance |
+|---|---|---|
+| Backfill (exploratory only จนพิสูจน์ original vintage) | ทดสอบ manual export ขนาดเล็กจากช่องทางที่อนุญาต: 3 sessions (ล่าสุด, กลางช่วง, ใกล้ 6 เดือน), NVDR volume + short/SI + OHLCV PTT/ตัวอย่าง, benchmark. เก็บไฟล์เดิม private; stage โดย mapping และ actual retrieved_at. | date/columns/units/hash/จำนวน rows/coverage ผ่าน; source authorization ชัด; ไม่ backdate observed_at, ไม่แปลง dash เป็น zero หาก semantics ไม่ชัด; ติด label as-retrieved/revised. |
+| Forward collection (point-in-time) | ออกแบบ explicit report-date capture (เก็บส่วน As of + ตาราง), ปฏิทิน/ID/sector และ full OHLCV/benchmark; validate source date ก่อนรับ; เก็บ immutable vintage ใน private storage โดยใช้ Phase 2B archive + actual observed_at. ไม่แตะ production scanner/workflow. | ทุก session มี evidence, timestamp timezone, original source URL/hash, exact join, missing report; เก็บวันซ้ำเป็น revision; ไม่เรียกว่า ณ เวลาเปิดหาก capture หลัง open. ทดสอบตัวอย่างและสิทธิ์ก่อน schedule. |
+| Data gate | สะสม ≥ 6 เดือนของ verified sessions + historical universe, corporate actions, benchmark, costs, next-open entry และ no-lookahead. | ประเมิน coverage ตามวัน/สัญลักษณ์/ประเภทหลักทรัพย์; ใช้ PROTOCOL.md §4; ไม่อนุญาต Edge/backtest production จนผ่าน. |
+
+### 4. Handoff / phase boundary
+- **Phase 2C.1 = source feasibility/pilot initial research done, acquisition gate BLOCKED / not passed** (ไม่ใช่ PAUSED และไม่ใช่ backtest complete). ขอบเขต pilot ถูกจำกัดตามสิทธิ์/ข้อมูลและต้นทุน; ต้องทำ manual authorized 3-date exports ต่อเมื่อแหล่งได้รับอนุญาตจริง. ค่า `backtest_ready=false` ยังคงเดิม.
+- **Phase 2C.2 (ข้อเสนอ next scope)**: เตรียม isolated private forward-capture/readiness CLI + validation tests (ไม่เชื่อม production, ไม่ตั้ง schedule, ไม่ auto-fetch SET โดยยังไม่มีสิทธิ์); ใช้ fixture และ existing authorized inputs ก่อน. เลือก export route ที่พิสูจน์แล้วและ run small manual pilot. ห้าม bulk backfill หรือ event-study ผลจริงจน data gate ผ่าน. งานเปลี่ยน scanner/LINE/workflow/formula ต้องดำเนินตาม PROTOCOL.md แยกต่างหาก.
+- ผลทดสอบรอบนี้: source/metadata inspection เท่านั้น, 7 files checked; 3 dry symbol-date intersections; ไม่มีการแก้โค้ดจึงไม่อ้างผล test ใหม่. เปลี่ยนเฉพาะ QUANT_PHASE2C.md, AGENTS.md, README.md; ไม่เปลี่ยนไฟล์สาธารณะ, production system หรือใช้บริการเสียเงิน.
