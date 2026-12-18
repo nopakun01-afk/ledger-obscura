@@ -107,3 +107,6 @@ Phase 2C.3 merged verified: `ff8f0e2` PR #5; GitHub Tests run 50025627006 PASS (
 
 ## Checkpoint / PAUSED — 17 ธ.ค. 2569
 เจ้าของสั่งพักงานหลัง Phase 2C.3 เสร็จ และจะกลับมาทำต่อวันศุกร์ 18 ธ.ค. 2569. **Phase 2C.4 ยังไม่เริ่ม; รอคำสั่งเจ้าของในเซสชันถัดไป**. ห้ามเปิด automated research collection/schedule, ซื้อข้อมูล, เปลี่ยน production หรือทำ backtest ระหว่างพัก. อ่าน checkpoint ท้าย QUANT_PHASE2C.md ก่อนเริ่มต่อ; Phase 2C.3 อยู่บน main แล้ว ไม่ต้องทำซ้ำ. Existing Scanner/LINE ทำงานตามเดิม.
+
+## Product roadmap and member/Edge policy — 18 ธ.ค. 2569
+อ่าน [PRODUCT_ROADMAP.md](PRODUCT_ROADMAP.md) ก่อนพัฒนา Phase 2C.4 เป็นต้นไป; ใช้เลข Phase ในนั้นเป็น product roadmap ล่าสุด. 2C.4 ยัง PAUSED/NOT STARTED จนเจ้าของสั่งเริ่ม; 2C.5 membership, 2C.6 hidden banner infrastructure, 2D–2I intelligence/backtest รวม Phase 3–4 เป็นแผน. Public free scanner, member-facing validated intelligence, owner-only formula/warehouse. Public repo ไม่เก็บ proprietary engine, member data หรือ secret; server-side entitlement, private archive/backup/restore, default-off banner. ไม่เปิด paid services/ads/payment/tracking/automation หรือเปลี่ยน production ในรอบเอกสารนี้. อ่าน storage risk/target และ gate ใน roadmap.
