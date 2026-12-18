@@ -14949,7 +14949,11 @@
    "tags": [],
    "confirmed": false,
    "newTags": [],
-   "live": null
+   "live": {
+    "price": 0.46,
+    "chgPct": 0.0,
+    "date": "2026-12-18"
+   }
   },
   {
    "symbol": "TIDLOR",
@@ -15013,11 +15017,7 @@
    "tags": [],
    "confirmed": false,
    "newTags": [],
-   "live": {
-    "price": 1.38,
-    "chgPct": 0.73,
-    "date": "2026-12-18"
-   }
+   "live": null
   },
   {
    "symbol": "TIPCO",
@@ -17251,5 +17251,5 @@
    }
   }
  ],
- "live_at": "18/12/2569 18:34"
+ "live_at": "18/12/2569 18:38"
 }
